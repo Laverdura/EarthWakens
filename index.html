@@ -79,7 +79,6 @@
   .composition { flex: 1; display: flex; flex-direction: column; }
   .footer { margin-block-start: auto; padding-block: 3cqw 3cqw; align-items: end; }
   .footer-copy { transform: none; }
-  .portfolio-lock { transform: translateX(8px); }
 }
 /* Move the entire lower section by two game-copy lines, without reflowing chapters. */
 @media (max-width: 480px) {
@@ -103,23 +102,16 @@
   .composition { position: static; flex: none; }
   .scene { min-height: calc(100vw * 2048 / 696); box-sizing: content-box; }
   .footer { position: absolute; inset: auto 0 2cqw; margin: 0; padding-block: 0; z-index: 2; }
-  .portfolio-lock { transform: translateX(8px); }
 }
 
 /* Lower the reading area while leaving the masthead and artwork in place. */
 .chapters { padding-block-start: calc(63cqw + var(--prelude-drop) + 6cqw); }
 .footer { padding-inline-start: 18cqw; }
 .footer-copy { transform: translateY(3.5cqw); }
-.portfolio-lock { transform: translate(-4cqw, 4cqw); }
-.portfolio-lock > svg {
-  transform: none;
-  filter: grayscale(1) brightness(1.25) contrast(1.12) drop-shadow(0 2px 3px #071013) drop-shadow(0 0 4px #ffffff85);
-}
 @media (max-width: 480px) {
   .scene { padding-bottom: 7vw; }
   .footer { inset-block-end: 0; padding-block-end: 2cqw; }
   .footer-copy { transform: none; }
-  .portfolio-lock { transform: translate(-4cqw, 2cqw); }
 }
 </style>
 <style>
@@ -137,11 +129,9 @@
 .game h1 { align-self: end; font-size: clamp(1.05rem, 3.8cqw, 1.52rem); transform: none; }
 .game p { align-self: start; width: auto; margin: 0; transform: none; }
 .footer-copy { transform: translateY(5cqw); }
-.portfolio-lock { transform: translate(-7cqw, 6cqw); }
 @media (max-width: 480px) {
   .scene { padding-bottom: 9vw; }
   .footer-copy { transform: translateY(1cqw); }
-  .portfolio-lock { transform: translate(-7cqw, 3cqw); }
 }
 </style>
 <style>
@@ -201,7 +191,21 @@
 .game .game-link :is(h1, .game-card-edge) {
   margin-inline-start: calc(24.5cqw - 2 * clamp(58.5px, 18cqw, 105px));
 }
-.game .game-link p span { display: block; }
+.game .game-card-edge {
+  align-self: start;
+  transform: translateY(calc(-1 * var(--game-copy-line))) scale(1.1);
+  transform-origin: top left;
+}
+.game .game-link p { text-wrap: pretty; }
+.game-gallery-link {
+  display: block;
+  margin-block-start: .5em;
+  margin-inline-start: 30.5cqw;
+  color: inherit;
+  font-size: var(--game-copy-size);
+  line-height: var(--game-copy-line);
+  text-align: center;
+}
 </style>
 <style>
 .composition { position: static; }
@@ -214,12 +218,6 @@
   align-items: end;
   transform: translateY(-100%);
 }
-.footer .portfolio-lock {
-  display: block;
-  justify-self: end;
-  transform: none;
-}
-.footer .portfolio-lock span { display: block; }
 </style>
 <style>
 .scene { --foreground-rise: calc(-2 * var(--game-copy-line)); }
@@ -227,7 +225,7 @@
 .scene .chapters {
   transform: translateY(calc(var(--foreground-rise) + var(--chapter-alignment-y, 0px)));
 }
-.scene :is(.game, .footer .portfolio-lock) {
+.scene .game {
   transform: translateY(var(--foreground-rise));
 }
 </style>
@@ -392,8 +390,9 @@
       <a class="game-link hit" href="game.html#playing-deck" aria-label="The Card Game">
         <span class="game-card-edge"><img class="game-card-preview" src="https://raw.githubusercontent.com/Laverdura/EarthWakens/e4620d111c0b72f3a7ef58d79fee4b66a0a33132/static/cards/playing-deck/card-8.webp" width="540" height="723" alt="Paranormal card" loading="lazy" decoding="async"></span>
         <h1 id="game-heading">The Card Game</h1>
-        <p><span>As you read the story imagine</span> <span>yourself being The Earth</span> <span>Spirit. Collect all the Cards to</span> <span>find the enlightenment</span> <span>The Earth Spirit</span> <span>shared with The</span> <span>Spiritual Realm.</span></p>
+        <p>As you read the story,<br>imagine yourself as the Earth Spirit. Collect all the cards and find the enlightenment the Earth Spirit shared with the Spiritual Realm.</p>
       </a>
+      <a class="game-gallery-link" href="portfolio.html">Unlock the gallery</a>
     </section>
 
     <footer class="footer" id="site-footer">
@@ -401,19 +400,13 @@
         <a href="mailto:EarthWakens@gmail.com">EarthWakens@gmail.com</a>
         <span>© 2026 Earth Wakens. All Rights Reserved.</span>
       </div>
-      <a class="portfolio-lock" href="portfolio.html" aria-label="Unlock the Earth Wakens gallery">
-        <svg viewBox="115 120 237 366" aria-hidden="true" focusable="false">
-          <image href="static/landing-refresh/portfolio-lock.png" width="475" height="641"/>
-        </svg>
-        <span>Unlock the Gallery</span>
-      </a>
     </footer>
   </div>
 </main>
 <script>
   const landing = chapters.closest('.scene');
   const game = landing.querySelector('.game');
-  const gameCopy = game.querySelector('p');
+  const galleryLink = game.querySelector('.game-gallery-link');
   const email = landing.querySelector('.footer-copy a');
   let addedGap = 0;
   let gapCut = 0;
@@ -428,7 +421,7 @@
     const gameGap = game.getBoundingClientRect().top
       - descriptions.at(-1).getBoundingClientRect().bottom - gameAdjustment - line / 2
       + (parseFloat(chapters.style.getPropertyValue('--chapter-alignment-y')) || 0);
-    const available = email.getBoundingClientRect().top - gameCopy.getBoundingClientRect().bottom
+    const available = email.getBoundingClientRect().top - galleryLink.getBoundingClientRect().bottom
       + 5 * (addedGap - gapCut) + gameAdjustment + line;
     const gapDifference = chapterGap - gameGap;
     const nextGap = Math.max(0, Math.min(line, Math.floor((available - gapDifference - 8) / 6)));
@@ -444,7 +437,7 @@
   }
 
   const gapObserver = new ResizeObserver(matchGameSpacing);
-  [chapters, gameCopy, email].forEach(element => gapObserver.observe(element));
+  [chapters, galleryLink, email].forEach(element => gapObserver.observe(element));
   matchGameSpacing();
 </script>
 <script>
