@@ -422,7 +422,12 @@
     const gameGap = game.getBoundingClientRect().top
       - descriptions.at(-1).getBoundingClientRect().bottom - gameAdjustment - line / 2
       + (parseFloat(chapters.style.getPropertyValue('--chapter-alignment-y')) || 0);
-    const available = email.getBoundingClientRect().top - parseFloat(getComputedStyle(footerCopyForSpacing()).lineHeight) - galleryLink.getBoundingClientRect().bottom
+    // Keep the chapter spacing independent of the added space within the game section.
+    const galleryType = getComputedStyle(galleryLink);
+    const galleryLine = parseFloat(galleryType.lineHeight);
+    const cardHeight = game.querySelector('.game-card-edge').getBoundingClientRect().height;
+    const extraGameSpace = 2 * galleryLine + cardHeight / 11 - .35 * parseFloat(galleryType.fontSize);
+    const available = extraGameSpace + email.getBoundingClientRect().top - parseFloat(getComputedStyle(footerCopyForSpacing()).lineHeight) - galleryLink.getBoundingClientRect().bottom
       + 5 * (addedGap - gapCut) + gameAdjustment + line;
     const gapDifference = chapterGap - gameGap;
     const nextGap = Math.max(0, Math.min(line, Math.floor((available - gapDifference - 8) / 6)));
