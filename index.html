@@ -143,7 +143,7 @@
   gap: .25em;
   min-width: 0;
   transform: none;
-  translate: calc((var(--footer-copy-x, -2.7em) - 18cqw) / 2) -1lh;
+  translate: calc((var(--footer-copy-x, -2.7em) - 18cqw) / 2) 0;
 }
 .footer .footer-copy a { flex: none; }
 @media (max-width: 480px) {
@@ -414,6 +414,7 @@
   let gapCut = 0;
   let gameAdjustment = 0;
 
+  function footerCopyForSpacing() { return landing.querySelector(".footer-copy"); }
   function matchGameSpacing() {
     if (matchMedia('(max-width: 480px)').matches) return;
     const line = parseFloat(getComputedStyle(descriptions[0]).lineHeight);
@@ -423,7 +424,7 @@
     const gameGap = game.getBoundingClientRect().top
       - descriptions.at(-1).getBoundingClientRect().bottom - gameAdjustment - line / 2
       + (parseFloat(chapters.style.getPropertyValue('--chapter-alignment-y')) || 0);
-    const available = email.getBoundingClientRect().top - galleryLink.getBoundingClientRect().bottom
+    const available = email.getBoundingClientRect().top - parseFloat(getComputedStyle(footerCopyForSpacing()).lineHeight) - galleryLink.getBoundingClientRect().bottom
       + 5 * (addedGap - gapCut) + gameAdjustment + line;
     const gapDifference = chapterGap - gameGap;
     const nextGap = Math.max(0, Math.min(line, Math.floor((available - gapDifference - 8) / 6)));
