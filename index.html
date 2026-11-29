@@ -193,14 +193,16 @@
 }
 .game .game-card-edge {
   align-self: start;
-  transform: translateY(calc(-1 * var(--game-copy-line))) scale(1.1);
+  transform: translate(-2ch, .12em) scale(1.1);
   transform-origin: top left;
 }
 .game .game-link p { text-wrap: pretty; }
 .game-gallery-link {
   display: block;
   margin-block-start: .5em;
-  margin-inline-start: 30.5cqw;
+  width: fit-content;
+  margin-inline: auto;
+  translate: 3cqw var(--game-copy-line);
   color: inherit;
   font-size: var(--game-copy-size);
   line-height: var(--game-copy-line);
