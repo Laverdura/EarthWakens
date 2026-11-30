@@ -297,7 +297,7 @@
 /* Preserve the approved fifth-row hand anchor; spread neighboring rows
    symmetrically without changing the anchor's layout coordinates. */
 .scene .game .game-link .game-card-edge { align-self: center; }
-.scene .game .game-link p { align-self: center; justify-content: center; margin-block: 0; font-size: max(calc(3.05cqw - 3pt), 2.45cqw); }
+.scene .game .game-link p { align-self: center; justify-content: center; margin-block: 0; font-size: max(calc(3.05cqw - 3pt), 2.1cqw); }
 @media (max-width: 480px) {
   .scene .chapters { row-gap: 3cqw; --anchor-spread: 1.5cqw; }
   .scene .chapters > .chapter:nth-child(n) { translate: 0 calc(var(--anchor-spread) * var(--anchor-step, 0)); }
@@ -308,8 +308,14 @@
   .scene .chapters > .chapter:nth-child(5) { --anchor-step: 0; }
   .scene .chapters > .chapter:nth-child(6) { --anchor-step: 1; }
   .scene .chapters > .chapter:nth-child(7) { --anchor-step: 2; }
-  .scene .game { margin-block-start: 12cqw; }
+  .scene .game { margin-block-start: 9cqw; }
 }
+</style>
+<style>
+.scene .game > .game-link { width: 90.909%; margin-inline: auto; scale: 1.1; transform-origin: top center; }
+.scene .game .game-link .game-card-edge, .scene .game .game-link p { translate: none; }
+.scene .game .game-link { grid-template-columns: 18cqw max-content; justify-content: center; }
+.scene .game .game-link h1 { justify-self: stretch; }
 </style></head>
 <body>
 <main class="scene" aria-label="Earth Wakens">
