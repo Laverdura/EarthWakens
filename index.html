@@ -555,7 +555,7 @@
     // Place the right edge of the button in the opening between the fingers.
     handX += scene.left + scene.width * 190 / 696 - button.right
       + (parseFloat(getComputedStyle(earthWakensButton).translate) - handX || 0);
-    handY += earthWakensCopy.getBoundingClientRect().top - button.top;
+    handY += earthWakensCopy.getBoundingClientRect().top + 5 - button.top;
     earthWakensButton.style.setProperty('--hand-x', handX + 'px');
     earthWakensButton.style.setProperty('--hand-y', handY + 'px');
   }
