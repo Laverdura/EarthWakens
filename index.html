@@ -235,7 +235,19 @@
 }
 .chapter .hit[href="story.html#fissure"] { translate: -1.12em 0; }
 </style>
-</head>
+<style>
+.scene .masthead { translate: 0 3cqw; }
+.scene .chapters { transform: translateY(3cqw); }
+.scene .game { transform: none; translate: none; margin-block-start: 5cqw; padding-inline: 8%; }
+.scene .game .game-link { grid-template-columns: 24cqw minmax(0,1fr); gap: 2cqw 3cqw; }
+.scene .game .game-link h1 { grid-column: 1 / -1; grid-row: 1; margin: 0; white-space: normal !important; font-size: 6.3cqw !important; }
+.scene .game .game-card-edge { grid-column: 1; grid-row: 2; width: 100%; margin: 0; transform: none; aspect-ratio: auto; }
+.scene .game-card-edge .game-card-preview { position: static; width: 100%; height: auto; clip-path: none; }
+.scene .game .game-link p { grid-column: 2; grid-row: 2; margin: 0; font-size: 3.6cqw; line-height: 1.15; }
+.scene .game-gallery-link { font-size: calc(2 * var(--game-copy-size)); line-height: 1.15; margin-block-start: 3cqw; }
+.scene .footer { position: relative; inset: auto; transform: none; margin-block-start: 4cqw; padding-block: 0 2cqw; }
+.scene { padding-bottom: 0; }
+</style></head>
 <body>
 <main class="scene" aria-label="Earth Wakens">
   <header class="masthead">
@@ -486,29 +498,6 @@
   [chapters, landing, earthWakensButton].forEach(element => handObserver.observe(element));
   document.fonts.ready.then(alignEarthWakensButton);
 </script>
-<script>
-  // Center the complete game block between the final chapter and email.
-  function centerGameBlock() {
-    const heading = game.querySelector('h1');
-    const card = game.querySelector('.game-card-edge');
-    const copy = game.querySelector('p');
-    const bounds = [heading, card, copy, galleryLink].map(el => el.getBoundingClientRect());
-    const top = Math.min(...bounds.map(b => b.top));
-    const bottom = Math.max(...bounds.map(b => b.bottom));
-    const chapterEnd = Math.max(descriptions.at(-1).getBoundingClientRect().bottom, chapterButtons.at(-1).getBoundingClientRect().bottom);
-    const footerStart = email.getBoundingClientRect().top;
-    const delta = Math.max(chapterEnd + 8 - top, (chapterEnd + footerStart - top - bottom) / 2);
-    const current = parseFloat(game.style.getPropertyValue('--game-center-offset')) || 0;
-    if (Math.abs(delta) > .25) game.style.setProperty('--game-center-offset', (current + delta) + 'px');
-  }
-  const centerObserver = new ResizeObserver(() => requestAnimationFrame(centerGameBlock));
-  [chapters, game, email].forEach(el => centerObserver.observe(el));
-  window.addEventListener('resize', centerGameBlock);
-  window.addEventListener('load', centerGameBlock);
-  document.fonts.ready.then(() => requestAnimationFrame(centerGameBlock));
-</script>
-<style>
-.scene .game { transform: translateY(calc(var(--foreground-rise) + var(--game-center-offset, 0px))); }
-</style>
+
 </body>
 </html>
