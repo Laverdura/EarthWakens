@@ -318,6 +318,12 @@
 .scene .game .game-link h1 { grid-column: 1 / -1; }
 .scene .game .game-link .game-card-edge { grid-column: 2; translate: none; }
 .scene .game .game-link p { grid-column: 3; translate: none; margin-inline-start: 3cqw; }
+</style>
+<style>
+/* Move upper chapter copy to the approved hand-button baseline. */
+.scene .chapters > .chapter:nth-child(-n+4) { position: relative; top: var(--hand-copy-align, 5px); }
+.scene .chapters > .chapter:nth-child(5) > p { position: relative; top: var(--hand-copy-align, 5px); }
+.scene .game > .game-link { position: relative; top: calc(-2 * var(--game-copy-line)); }
 </style></head>
 <body>
 <main class="scene" aria-label="Earth Wakens">
@@ -581,7 +587,8 @@
     // Place the right edge of the button in the opening between the fingers.
     handX += scene.left + scene.width * 190 / 696 - button.right
       + (parseFloat(getComputedStyle(earthWakensButton).translate) - handX || 0);
-    handY += earthWakensCopy.getBoundingClientRect().top + 5 - button.top;
+    handY += earthWakensCopy.getBoundingClientRect().top - (parseFloat(getComputedStyle(earthWakensCopy).top) || 0) + 5 - button.top;
+    chapters.style.setProperty('--hand-copy-align', '5px');
     earthWakensButton.style.setProperty('--hand-x', handX + 'px');
     earthWakensButton.style.setProperty('--hand-y', handY + 'px');
   }
