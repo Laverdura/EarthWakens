@@ -280,7 +280,7 @@
 .scene .masthead { translate: 0 -1cqw; }
 .scene .footer { position: absolute; inset: auto 0 calc(3cqw + 10px); margin: 0; padding-block: 0; translate: none; }
 </style><style>
-.scene .game { translate: 10px 0; }
+.scene .game { translate: 10px var(--game-section-drop, 0px); }
 .scene .game > .game-link { translate: none; }
 .scene .game .game-card-edge { filter: drop-shadow(0 0 5px #000) drop-shadow(0 0 8px #000b); }
 .scene .game-title { display: block; font-size: .25em; }
@@ -460,6 +460,20 @@
   const game = landing.querySelector('.game');
   const galleryLink = game.querySelector('.game-gallery-link');
   const email = landing.querySelector('.footer-copy a');
+  const gameHeading = game.querySelector('#game-heading');
+  const gameCopy = game.querySelector('.game-link p');
+  let gameSectionDrop = 0;
+
+  function lowerGameSection() {
+    gameSectionDrop = gameCopy.firstElementChild.getBoundingClientRect().top
+      - gameHeading.getBoundingClientRect().top;
+    game.style.setProperty('--game-section-drop', gameSectionDrop + 'px');
+  }
+
+  const gameLayoutObserver = new ResizeObserver(lowerGameSection);
+  [gameHeading, gameCopy].forEach(element => gameLayoutObserver.observe(element));
+  lowerGameSection();
+
   let addedGap = 0;
   let gapCut = 0;
   let gameAdjustment = 0;
@@ -473,14 +487,14 @@
     const chapterGap = descriptions[1].getBoundingClientRect().top
       - descriptions[0].getBoundingClientRect().bottom - addedGap + gapCut + tightening;
     const gameGap = game.getBoundingClientRect().top
-      - descriptions.at(-1).getBoundingClientRect().bottom - gameAdjustment - line / 2
+      - descriptions.at(-1).getBoundingClientRect().bottom - gameAdjustment - line / 2 - gameSectionDrop
       + (parseFloat(chapters.style.getPropertyValue('--chapter-alignment-y')) || 0);
     // Keep the chapter spacing independent of the added space within the game section.
     const galleryType = getComputedStyle(galleryLink);
     const galleryLine = parseFloat(galleryType.lineHeight);
     const cardHeight = game.querySelector('.game-card-edge').getBoundingClientRect().height;
     const extraGameSpace = parseFloat(getComputedStyle(game.querySelector('p')).lineHeight) + 2 * galleryLine + cardHeight / 11 - .35 * parseFloat(galleryType.fontSize);
-    const available = extraGameSpace + email.getBoundingClientRect().top - parseFloat(getComputedStyle(footerCopyForSpacing()).lineHeight) - galleryLink.getBoundingClientRect().bottom
+    const available = extraGameSpace + gameSectionDrop + email.getBoundingClientRect().top - parseFloat(getComputedStyle(footerCopyForSpacing()).lineHeight) - galleryLink.getBoundingClientRect().bottom
       + 5 * (addedGap - gapCut) + gameAdjustment + line - 6 * tightening;
     const gapDifference = chapterGap - gameGap;
     const nextGap = Math.max(0, Math.min(line, Math.floor((available - gapDifference - 8) / 6)));
