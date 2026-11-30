@@ -281,7 +281,12 @@
 .scene .footer { position: absolute; inset: auto 0 calc(3cqw + 10px); margin: 0; padding-block: 0; translate: none; }
 </style><style>
 .scene .game { translate: calc(10px - 3cqw) var(--game-section-drop, 0px); }
-.scene .game > .game-link { translate: none; }
+.scene .game > .game-link {
+  --game-link-scale: 1.1;
+  translate: 0 calc(-1.05 * (3.05cqw - 4pt));
+  scale: var(--game-link-scale);
+  transform-origin: top left;
+}
 .scene .game .game-card-edge { filter: drop-shadow(0 0 5px #000) drop-shadow(0 0 8px #000b); }
 .scene .game-title { display: block; font-size: .75em; }
 .scene .game-prompt { display: block; font-size: .5625em; font-weight: 400; text-decoration: underline; }
@@ -465,8 +470,9 @@
   let gameSectionDrop = 0;
 
   function lowerGameSection() {
-    gameSectionDrop = gameCopy.firstElementChild.getBoundingClientRect().top
-      - gameHeading.getBoundingClientRect().top;
+    const scale = parseFloat(getComputedStyle(gameHeading.closest('.game-link')).getPropertyValue('--game-link-scale')) || 1;
+    gameSectionDrop = (gameCopy.firstElementChild.getBoundingClientRect().top
+      - gameHeading.getBoundingClientRect().top) / scale;
     game.style.setProperty('--game-section-drop', gameSectionDrop + 'px');
   }
 
