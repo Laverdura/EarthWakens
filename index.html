@@ -324,6 +324,11 @@
 .scene .chapters > .chapter:nth-child(-n+4) { position: relative; top: var(--hand-copy-align, 5px); }
 .scene .chapters > .chapter:nth-child(5) > p { position: relative; top: var(--hand-copy-align, 5px); }
 .scene .game > .game-link { position: relative; top: calc(-2 * var(--game-copy-line)); }
+</style>
+<style>
+.scene .game .game-link p { line-height: var(--fitted-card-leading, 1.12); }
+.scene .game-gallery-link { position: relative; top: var(--gallery-gap-offset, 0px); }
+.scene .footer .footer-copy { position: relative; top: -1lh; }
 </style></head>
 <body>
 <main class="scene" aria-label="Earth Wakens">
@@ -598,5 +603,32 @@
   document.fonts.ready.then(alignEarthWakensButton);
 </script>
 
+<script>
+(() => {
+  const card = game.querySelector('.game-card-preview');
+  const prompt = game.querySelector('.game-prompt');
+  const link = game.querySelector('.game-link');
+  function balanceCardSpacing() {
+    const scale = parseFloat(getComputedStyle(link).getPropertyValue('--game-link-scale')) || 1;
+    const cardHeight = card.getBoundingClientRect().height / scale;
+    const fontSize = parseFloat(getComputedStyle(gameCopy).fontSize);
+    const spans = [...gameCopy.children];
+    const lines = spans.reduce((n, span) => n + Math.max(1, Math.round(span.getBoundingClientRect().height / (scale * parseFloat(getComputedStyle(span).lineHeight)))), 0);
+    const leading = Math.min(1.18, Math.max(1, (cardHeight - fontSize * .2) / Math.max(1, lines) / fontSize));
+    gameCopy.style.setProperty('--fitted-card-leading', String(leading));
+    const cardRect = card.getBoundingClientRect();
+    const upperGap = Math.max(0, cardRect.top - prompt.getBoundingClientRect().bottom);
+    const currentOffset = parseFloat(getComputedStyle(galleryLink).top) || 0;
+    const offset = cardRect.bottom + upperGap - (galleryLink.getBoundingClientRect().top - currentOffset);
+    galleryLink.style.setProperty('--gallery-gap-offset', offset.toFixed(2) + 'px');
+  }
+  const observer = new ResizeObserver(() => requestAnimationFrame(balanceCardSpacing));
+  [card, prompt, gameCopy, link].forEach(el => observer.observe(el));
+  document.fonts.ready.then(balanceCardSpacing);
+  window.addEventListener('resize', balanceCardSpacing);
+  card.addEventListener('load', balanceCardSpacing);
+  balanceCardSpacing();
+})();
+</script>
 </body>
 </html>
