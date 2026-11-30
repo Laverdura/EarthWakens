@@ -223,7 +223,15 @@
 }
 .deck-grid figcaption { background: none; border: 0; box-shadow: none; }
 </style>
-</head><body class="ew-site-theme"><header><a href="index.html" aria-label="Earth Wakens home"><img src="static/earth-wakens-silver-wordmark.png" alt="Earth Wakens" width="2170" height="725"></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="game.html">Game</a></nav></header><main id="collectible-cards">
+<style>
+#playing-deck .deck-grid > li { min-width: 0; }
+#playing-deck .deck-grid figure { width: 100%; min-width: 0; }
+#playing-deck .deck-grid .realm-frame { width: 100%; min-width: 0; }
+#playing-deck .deck-grid .realm-frame-slot { grid-template-columns: minmax(0,1fr); }
+#playing-deck .deck-grid figure > a { display: block; width: 100%; }
+#playing-deck .deck-grid figure > a > img { display: block !important; position: static !important; width: 100% !important; height: auto !important; opacity: 1 !important; visibility: visible !important; }
+#playing-deck button.card-enlarge { background: transparent !important; background-image: none !important; box-shadow: none !important; border: 0 !important; }
+</style></head><body class="ew-site-theme"><header><a href="index.html" aria-label="Earth Wakens home"><img src="static/earth-wakens-silver-wordmark.png" alt="Earth Wakens" width="2170" height="725"></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="game.html">Game</a></nav></header><main id="collectible-cards">
 <section id="playing-deck" class="playing-deck" aria-labelledby="playing-deck-title">
 
   
