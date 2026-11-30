@@ -292,6 +292,16 @@
 .scene .game-prompt { display: block; font-size: .5625em; font-weight: 400; text-decoration: underline; }
 .scene .game .game-link p { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; text-wrap: wrap; margin-block: .525em; }
 .scene .game-gallery-link { translate: 0 calc(1.05 * (3.05cqw - 4pt)); }
+</style>
+<style>
+/* Keep chapter separation and card-copy alignment consistent on phones. */
+.scene .game .game-link .game-card-edge { align-self: center; }
+.scene .game .game-link p { align-self: center; justify-content: center; margin-block: 0; }
+@media (max-width: 480px) {
+  .scene .chapters { row-gap: 3cqw; }
+  .scene .chapters > .chapter { translate: none; }
+  .scene .chapters > .chapter:nth-child(n) { translate: none; }
+}
 </style></head>
 <body>
 <main class="scene" aria-label="Earth Wakens">
