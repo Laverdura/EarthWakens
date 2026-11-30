@@ -283,6 +283,10 @@
 .scene .game { translate: 10px 0; }
 .scene .game > .game-link { translate: none; }
 .scene .game .game-card-edge { filter: drop-shadow(0 0 5px #000) drop-shadow(0 0 8px #000b); }
+.scene .game-title { display: block; font-size: .25em; }
+.scene .game-prompt { display: block; font-size: .5625em; font-weight: 400; text-decoration: underline; }
+.scene .game .game-link p { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; text-wrap: wrap; }
+.scene .game-gallery-link { translate: 0 calc(1.05 * (3.05cqw - 4pt)); }
 </style></head>
 <body>
 <main class="scene" aria-label="Earth Wakens">
@@ -437,8 +441,8 @@
     <section class="game" aria-labelledby="game-heading">
       <a class="game-link hit" href="game.html#playing-deck" aria-label="The Card Game">
         <span class="game-card-edge"><img class="game-card-preview" src="https://raw.githubusercontent.com/Laverdura/EarthWakens/fdaeb5de24263e7f19da87df45744192b32f81f6/static/cards/playing-deck/paranormal-collector-card.webp" width="1070" height="1470" alt="Paranormal Collector Card" loading="lazy" decoding="async"></span>
-        <h1 id="game-heading" style="white-space:nowrap;font-size:clamp(.65rem,3.15cqw,1.3rem)">The Card Game <span style="font-size:.5625em;font-weight:400;white-space:nowrap"> <span style="text-decoration:underline">Click to see cards</span></span></h1>
-        <p>The story Earth Wakens will take the Earth Spirit character on a journey to discover different realms.<br>Collector Cards are<br>the way the player<br>reaches the Spiritual<br>Realm and wins<br>the game.</p>
+        <h1 id="game-heading" style="white-space:nowrap;font-size:clamp(.65rem,3.15cqw,1.3rem)"><span class="game-title">The Card Game</span> <span class="game-prompt">Click to see cards</span></h1>
+        <p><span>The story Earth Wakens</span> <span>will take the Earth Spirit</span> <span>character on a journey to</span> <span>discover different realms.</span> <span>Collector Cards are</span> <span>the way the player</span> <span>reaches the Spiritual</span> <span>Realm and wins</span> <span>the game.</span></p>
       </a>
       <a class="game-gallery-link" href="portfolio.html">Unlock the gallery</a>
     </section>
@@ -475,7 +479,7 @@
     const galleryType = getComputedStyle(galleryLink);
     const galleryLine = parseFloat(galleryType.lineHeight);
     const cardHeight = game.querySelector('.game-card-edge').getBoundingClientRect().height;
-    const extraGameSpace = 2 * galleryLine + cardHeight / 11 - .35 * parseFloat(galleryType.fontSize);
+    const extraGameSpace = parseFloat(getComputedStyle(game.querySelector('p')).lineHeight) + 2 * galleryLine + cardHeight / 11 - .35 * parseFloat(galleryType.fontSize);
     const available = extraGameSpace + email.getBoundingClientRect().top - parseFloat(getComputedStyle(footerCopyForSpacing()).lineHeight) - galleryLink.getBoundingClientRect().bottom
       + 5 * (addedGap - gapCut) + gameAdjustment + line - 6 * tightening;
     const gapDifference = chapterGap - gameGap;
