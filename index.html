@@ -280,10 +280,10 @@
 .scene .masthead { translate: 0 -1cqw; }
 .scene .footer { position: absolute; inset: auto 0 calc(3cqw + 10px); margin: 0; padding-block: 0; translate: none; }
 </style><style>
-.scene .game { translate: 10px var(--game-section-drop, 0px); }
+.scene .game { translate: calc(10px - 3cqw) var(--game-section-drop, 0px); }
 .scene .game > .game-link { translate: none; }
 .scene .game .game-card-edge { filter: drop-shadow(0 0 5px #000) drop-shadow(0 0 8px #000b); }
-.scene .game-title { display: block; font-size: .25em; }
+.scene .game-title { display: block; font-size: .75em; }
 .scene .game-prompt { display: block; font-size: .5625em; font-weight: 400; text-decoration: underline; }
 .scene .game .game-link p { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; text-wrap: wrap; }
 .scene .game-gallery-link { translate: 0 calc(1.05 * (3.05cqw - 4pt)); }
