@@ -27,7 +27,7 @@
 }
 .chapters {
   translate: 0 calc(var(--copy-block-drop, 0px) - .5 * var(--chapter-copy-line));
-  row-gap: calc(var(--fitted-row-gap, var(--original-row-gap)) + var(--extra-row-gap) + var(--even-gap-adjustment, 0px) + .25 * var(--chapter-copy-line) + var(--chapter-gap-increase, 0px) - var(--chapter-gap-cut, 0px));
+  row-gap: calc(var(--fitted-row-gap, var(--original-row-gap)) + var(--extra-row-gap) + var(--even-gap-adjustment, 0px) + .25 * var(--chapter-copy-line) + var(--chapter-gap-increase, 0px) - var(--chapter-gap-cut, 0px) - var(--chapter-tightening, 0px));
 }
 .game {
   margin-block-start: max(calc(var(--game-start-gap) - 5 * var(--extra-row-gap) + var(--game-gap-adjustment, 0px)), calc(1rem - var(--game-top-offset)));
@@ -59,7 +59,7 @@
     --chapter-copy-size: 3.05cqw;
     --chapter-copy-line: calc(1.22 * var(--chapter-copy-size));
     translate: none;
-    row-gap: 3cqw;
+    row-gap: calc(3cqw - var(--chapter-tightening, 0px));
     padding-block-end: 2cqw;
   }
   .chapters > .chapter:nth-child(-n+3) { translate: none; }
@@ -465,8 +465,9 @@
     if (matchMedia('(max-width: 480px)').matches) return;
     const line = parseFloat(getComputedStyle(descriptions[0]).lineHeight);
     landing.style.setProperty('--copy-block-drop', line + 'px');
+    const tightening = parseFloat(chapters.style.getPropertyValue('--chapter-tightening')) || 0;
     const chapterGap = descriptions[1].getBoundingClientRect().top
-      - descriptions[0].getBoundingClientRect().bottom - addedGap + gapCut;
+      - descriptions[0].getBoundingClientRect().bottom - addedGap + gapCut + tightening;
     const gameGap = game.getBoundingClientRect().top
       - descriptions.at(-1).getBoundingClientRect().bottom - gameAdjustment - line / 2
       + (parseFloat(chapters.style.getPropertyValue('--chapter-alignment-y')) || 0);
@@ -476,7 +477,7 @@
     const cardHeight = game.querySelector('.game-card-edge').getBoundingClientRect().height;
     const extraGameSpace = 2 * galleryLine + cardHeight / 11 - .35 * parseFloat(galleryType.fontSize);
     const available = extraGameSpace + email.getBoundingClientRect().top - parseFloat(getComputedStyle(footerCopyForSpacing()).lineHeight) - galleryLink.getBoundingClientRect().bottom
-      + 5 * (addedGap - gapCut) + gameAdjustment + line;
+      + 5 * (addedGap - gapCut) + gameAdjustment + line - 6 * tightening;
     const gapDifference = chapterGap - gameGap;
     const nextGap = Math.max(0, Math.min(line, Math.floor((available - gapDifference - 8) / 6)));
     const nextAdjustment = Math.round((gapDifference + nextGap) * 4) / 4;
@@ -517,14 +518,19 @@
 
   function alignEarthWakensButton() {
     const scene = landing.getBoundingClientRect();
-    const targetCenter = scene.top + scene.width * 1261 / 696;
     const buttonHeight = earthWakensButton.getBoundingClientRect().height;
-    chapterAlignmentY += targetCenter - buttonHeight / 2 - earthWakensCopy.getBoundingClientRect().top;
+    const line = parseFloat(getComputedStyle(earthWakensCopy).lineHeight);
+    const originalCopyTop = scene.top + scene.width * 1261 / 696 - buttonHeight / 2;
+    const targetTop = scene.top + scene.width * 1199 / 696 + buttonHeight / 2 - line;
+    const precedingGaps = chapterRows.indexOf(earthWakensButton.closest('.chapter'));
+    const tightening = Math.max(0, (originalCopyTop - targetTop) / precedingGaps);
+    chapters.style.setProperty('--chapter-tightening', tightening + 'px');
+    chapterAlignmentY += originalCopyTop - precedingGaps * tightening - earthWakensCopy.getBoundingClientRect().top;
     chapters.style.setProperty('--chapter-alignment-y', chapterAlignmentY + 'px');
     const button = earthWakensButton.getBoundingClientRect();
     // Place the right edge of the button in the opening between the fingers.
     handX += scene.left + scene.width * 190 / 696 - button.right;
-    handY += scene.top + scene.width * 1199 / 696 + button.height - (button.top + button.height / 2);
+    handY += earthWakensCopy.getBoundingClientRect().top - button.top;
     earthWakensButton.style.setProperty('--hand-x', handX + 'px');
     earthWakensButton.style.setProperty('--hand-y', handY + 'px');
   }
