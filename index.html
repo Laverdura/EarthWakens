@@ -329,6 +329,10 @@
 .scene .game .game-link p { line-height: var(--fitted-card-leading, 1.12); }
 .scene .game-gallery-link { position: relative; top: var(--gallery-gap-offset, 0px); }
 .scene .footer .footer-copy { position: relative; top: -1lh; }
+</style>
+<style>
+.scene .game > .game-link { --game-link-scale: 1.265; scale: var(--game-link-scale); transform-origin: top center; top: calc(-1 * var(--game-copy-line)); left: 10px; }
+.scene .footer .footer-copy { top: 0; }
 </style></head>
 <body>
 <main class="scene" aria-label="Earth Wakens">
