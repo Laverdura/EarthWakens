@@ -294,13 +294,21 @@
 .scene .game-gallery-link { translate: 0 calc(1.05 * (3.05cqw - 4pt)); }
 </style>
 <style>
-/* Keep chapter separation and card-copy alignment consistent on phones. */
+/* Preserve the approved fifth-row hand anchor; spread neighboring rows
+   symmetrically without changing the anchor's layout coordinates. */
 .scene .game .game-link .game-card-edge { align-self: center; }
-.scene .game .game-link p { align-self: center; justify-content: center; margin-block: 0; }
+.scene .game .game-link p { align-self: center; justify-content: center; margin-block: 0; font-size: max(calc(3.05cqw - 3pt), 2.45cqw); }
 @media (max-width: 480px) {
-  .scene .chapters { row-gap: 3cqw; }
-  .scene .chapters > .chapter { translate: none; }
-  .scene .chapters > .chapter:nth-child(n) { translate: none; }
+  .scene .chapters { row-gap: 3cqw; --anchor-spread: 1.5cqw; }
+  .scene .chapters > .chapter:nth-child(n) { translate: 0 calc(var(--anchor-spread) * var(--anchor-step, 0)); }
+  .scene .chapters > .chapter:nth-child(1) { --anchor-step: -4; }
+  .scene .chapters > .chapter:nth-child(2) { --anchor-step: -3; }
+  .scene .chapters > .chapter:nth-child(3) { --anchor-step: -2; }
+  .scene .chapters > .chapter:nth-child(4) { --anchor-step: -1; }
+  .scene .chapters > .chapter:nth-child(5) { --anchor-step: 0; }
+  .scene .chapters > .chapter:nth-child(6) { --anchor-step: 1; }
+  .scene .chapters > .chapter:nth-child(7) { --anchor-step: 2; }
+  .scene .game { margin-block-start: 12cqw; }
 }
 </style></head>
 <body>
