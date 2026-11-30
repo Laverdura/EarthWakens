@@ -312,10 +312,12 @@
 }
 </style>
 <style>
-.scene .game > .game-link { width: 90.909%; margin-inline: auto; scale: 1.1; transform-origin: top center; }
-.scene .game .game-link .game-card-edge, .scene .game .game-link p { translate: none; }
-.scene .game .game-link { grid-template-columns: 18cqw max-content; justify-content: center; }
-.scene .game .game-link h1 { justify-self: stretch; }
+/* Keep the title, prompt and gallery at their original coordinates.
+   Center only the card and description under the heading. */
+.scene .game .game-link { grid-template-columns: minmax(0,1fr) 18cqw max-content minmax(0,1fr); column-gap: 0; }
+.scene .game .game-link h1 { grid-column: 1 / -1; }
+.scene .game .game-link .game-card-edge { grid-column: 2; translate: none; }
+.scene .game .game-link p { grid-column: 3; translate: none; margin-inline-start: 3cqw; }
 </style></head>
 <body>
 <main class="scene" aria-label="Earth Wakens">
