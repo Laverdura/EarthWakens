@@ -290,7 +290,7 @@
 .scene .game .game-card-edge { filter: drop-shadow(0 0 5px #000) drop-shadow(0 0 8px #000b); }
 .scene .game-title { display: block; font-size: .75em; }
 .scene .game-prompt { display: block; font-size: .5625em; font-weight: 400; text-decoration: underline; }
-.scene .game .game-link p { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; text-wrap: wrap; }
+.scene .game .game-link p { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; text-wrap: wrap; margin-block: .525em; }
 .scene .game-gallery-link { translate: 0 calc(1.05 * (3.05cqw - 4pt)); }
 </style></head>
 <body>
@@ -471,7 +471,7 @@
 
   function lowerGameSection() {
     const scale = parseFloat(getComputedStyle(gameHeading.closest('.game-link')).getPropertyValue('--game-link-scale')) || 1;
-    gameSectionDrop = (gameCopy.firstElementChild.getBoundingClientRect().top
+    gameSectionDrop = (gameCopy.getBoundingClientRect().top - parseFloat(getComputedStyle(gameCopy).marginBlockStart) * scale
       - gameHeading.getBoundingClientRect().top) / scale;
     game.style.setProperty('--game-section-drop', gameSectionDrop + 'px');
   }
