@@ -331,7 +331,7 @@
 .scene .footer .footer-copy { position: relative; top: -1lh; }
 </style>
 <style>
-.scene .game > .game-link { --game-link-scale: 1.265; scale: var(--game-link-scale); transform-origin: top center; top: calc(-1 * var(--game-copy-line)); left: 10px; }
+.scene .game > .game-link { --game-link-scale: 1.265; scale: var(--game-link-scale); transform-origin: top center; top: calc(-2 * var(--game-copy-line)); left: 10px; }
 .scene .footer .footer-copy { top: 0; }
 </style>
 <style>
@@ -630,7 +630,7 @@
     const cardRect = card.getBoundingClientRect();
     const upperGap = Math.max(0, cardRect.top - prompt.getBoundingClientRect().bottom);
     const currentOffset = parseFloat(getComputedStyle(galleryLink).top) || 0;
-    const offset = cardRect.bottom + upperGap - (galleryLink.getBoundingClientRect().top - currentOffset);
+    const offset = cardRect.bottom + upperGap + parseFloat(getComputedStyle(galleryLink).lineHeight) - (galleryLink.getBoundingClientRect().top - currentOffset);
     galleryLink.style.setProperty('--gallery-gap-offset', offset.toFixed(2) + 'px');
   }
   const observer = new ResizeObserver(() => requestAnimationFrame(balanceCardSpacing));
