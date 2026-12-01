@@ -340,7 +340,12 @@
 <style>
 .scene .game .game-card-edge .game-card-preview { scale: .96; transform-origin: top left; }
 .scene .game-gallery-link { white-space: normal; }
-</style></head>
+</style><style>
+.scene .game-gallery-link { transform: translateX(-15px); }
+.scene .game .game-link .game-card-edge,
+.scene .game .game-link p { translate: calc(-15px / var(--game-link-scale, 1)) 0; }
+</style>
+</head>
 <body>
 <main class="scene" aria-label="Earth Wakens">
   <header class="masthead">
