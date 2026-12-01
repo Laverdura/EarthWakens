@@ -19,11 +19,13 @@
     html[data-book-layout="chapter"] .portfolio-page .chapter-heading h1 { margin-block-start: 0; }
     .portfolio-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 760px;
+      margin-inline: auto;
       align-items: center;
       gap: 1.2rem;
     }
-    .portfolio-grid figure { margin: 0; }
+    .portfolio-grid figure { margin: 0; width: 100%; }
     .portfolio-landscape { grid-column: 1 / -1; }
     .portfolio-portrait-single { grid-column: 1 / -1; width: min(100%, 420px); justify-self: center; }
     .portfolio-grid img {
@@ -33,7 +35,7 @@
       border-radius: 8px;
     }
     @media (max-width: 600px) {
-      .portfolio-grid { gap: .65rem; }
+      .portfolio-grid { gap: 1rem; }
     }
   </style>
 
