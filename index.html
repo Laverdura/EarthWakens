@@ -345,6 +345,10 @@
 .scene .game .game-link .game-card-edge,
 .scene .game .game-link p { translate: calc(-15px / var(--game-link-scale, 1)) 0; }
 </style>
+<style>
+.earth-previous-copy { position:absolute; inset:0 0 auto; visibility:hidden; pointer-events:none; }
+.scene .chapters { padding-block-start: calc(63cqw + var(--prelude-drop) + 6cqw - var(--earth-copy-growth, 0px)); }
+</style>
 </head>
 <body>
 <main class="scene" aria-label="Earth Wakens">
@@ -419,7 +423,7 @@
         <a class="hit" aria-label="Earth" href="story.html#earth">
           Earth
         </a>
-        <p class="description-with-baseline">In Earth Wakens, everything that exists is part of the Spiritual Realm and has a spirit. Even when Earth was a lifeless rock, it had a spirit.<span class="description-baseline" aria-hidden="true">The Spiritual Realm and Existence are the same. Anything that exists, such as a rock, has a spirit and is part of The Spiritual Realm.</span></p>
+        <p class="description-with-baseline">In the story Earth Wakens, everything that exists belongs to the spiritual realm. Spirit does not depend on life. An inanimate object can have a spirit.<br>The Earth was a rock which had a spirit.<span class="earth-previous-copy" aria-hidden="true">In Earth Wakens, everything that exists is part of the Spiritual Realm and has a spirit. Even when Earth was a lifeless rock, it had a spirit.</span><span class="description-baseline" aria-hidden="true">The Spiritual Realm and Existence are the same. Anything that exists, such as a rock, has a spirit and is part of The Spiritual Realm.</span></p>
       </div>
       <div class="chapter">
         <a class="hit" aria-label="The Living World" href="story.html#living-world">
@@ -460,7 +464,15 @@
       const baselineCopies = descriptions.map(copy => copy.querySelector('.description-baseline'));
 
       function fitChapterSpacing() {
-        if (matchMedia('(max-width: 480px)').matches) return;
+        const earthCopy = descriptions[1];
+        const previousCopy = earthCopy.querySelector('.earth-previous-copy');
+        const previousHeight = previousCopy.getBoundingClientRect().height;
+        const newHeight = earthCopy.getBoundingClientRect().height;
+        const earthButton = chapterButtons[1];
+        const mobile = matchMedia('(max-width: 480px)').matches;
+        const minimum = mobile ? earthButton.offsetHeight : Math.max(0, earthButton.offsetHeight - .095 * chapters.closest('.scene').clientWidth);
+        chapters.style.setProperty('--earth-copy-growth', Math.max(0, Math.max(minimum,newHeight)-Math.max(minimum,previousHeight))+'px');
+        if (mobile) return;
         const leadingChange = 2 * 96 / 72;
         const sceneWidth = chapters.closest('.scene').clientWidth;
         const originalGap = Math.min(1.15 * parseFloat(getComputedStyle(document.documentElement).fontSize),
@@ -469,7 +481,7 @@
         const heights = descriptions.map((copy, index) => {
           const button = chapterButtons[index];
           const minimum = Math.max(.095 * sceneWidth, button.offsetHeight);
-          const current = copy.getBoundingClientRect().height;
+          const current = index === 1 ? previousHeight : copy.getBoundingClientRect().height;
           const lineHeight = parseFloat(getComputedStyle(copy).lineHeight);
           const previous = current + Math.round(current / lineHeight) * leadingChange;
           const baseline = baselineCopies[index]?.getBoundingClientRect().height;
