@@ -4,659 +4,278 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Earth Wakens</title>
+<meta name="description" content="Explore the Earth Wakens story and its illustrated card game.">
 <link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="static/landing-refresh/landing.css?v=approved-background">
 <style>
-.scene {
-  position: relative;
-  isolation: isolate;
-  background: #083540;
-}
-.scene::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: -1;
-  aspect-ratio: 696 / 2048;
-  background: url("https://raw.githubusercontent.com/Laverdura/EarthWakens/a604a673f7f37e7803f55ac2004f3ff5511d411e/static/landing-refresh/landing-raised-hand.webp") center top / 100% auto no-repeat;
+* { box-sizing: border-box; }
+html { color-scheme: dark; --backdrop: url("static/earth-wakens-landing-backdrop.webp"); }
+body { margin: 0; background: #171912; color: #fff5eb; font-family: Arial, sans-serif; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.scene { position: relative; aspect-ratio: 2048 / 941; container-type: inline-size; }
+.art, .repair, .contact-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.repair { clip-path: url(#pill-cutouts); }
+.art, .repair, .contact-art { pointer-events: none; }
+.subtitle-shade { position: absolute; left: 57.03125%; top: 68.11902%; width: 17.52930%; height: 4.25080%; pointer-events: none; }
+.contact-art { clip-path: inset(90% 78% 2.1% 2.9%); transform: translate(-5px, -10px); }
+.sky-shade {
+  position: absolute; inset: 0 0 auto; height: 32%;
+  background: linear-gradient(180deg, #221b225c 0%, #2d20264d 36%, #321e2621 72%, transparent 100%);
   pointer-events: none;
 }
-.composition::before, .composition::after { content: none; }
-.chapters, .game {
-  translate: 0 var(--copy-block-drop, 0px);
+.phone-art { display: none; }
+nav ol { margin: 0; padding: 0; list-style: none; }
+nav li { position: absolute; left: var(--left); width: var(--width); top: calc(1.1% + 5px); }
+.pill, .prelude {
+  --glass-fill: linear-gradient(180deg, #fff4db77 0%, #ffecd324 23%, #fff2d215 53%, #7a321920 57%, #ffdb9122 90%, #fff0bd7a 100%);
 }
-.chapters {
-  translate: 0 calc(var(--copy-block-drop, 0px) - .5 * var(--chapter-copy-line));
-  row-gap: calc(var(--fitted-row-gap, var(--original-row-gap)) + var(--extra-row-gap) + var(--even-gap-adjustment, 0px) + .25 * var(--chapter-copy-line) + var(--chapter-gap-increase, 0px) - var(--chapter-gap-cut, 0px) - var(--chapter-tightening, 0px));
+.pill {
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid #ffeed194; border-radius: 999px; text-decoration: none;
+  height: 1.94cqw; color: #fff8ee;
+  background: var(--glass-fill);
+  backdrop-filter: blur(.55px) saturate(1.08);
+  box-shadow: inset 0 1px 1px #fff9, inset 0 -1px 2px #421a1640, 0 1px 2px #29150c45;
+  font-size: 1.27cqw; letter-spacing: .11em; font-weight: 800;
+  text-transform: uppercase; white-space: nowrap;
+  text-shadow: 0 1px 3px #10140c;
 }
-.game {
-  margin-block-start: max(calc(var(--game-start-gap) - 5 * var(--extra-row-gap) + var(--game-gap-adjustment, 0px)), calc(1rem - var(--game-top-offset)));
+.pill:hover { filter: brightness(1.16); }
+nav p {
+  margin: .48cqw 0 0 .84cqw; width: max-content;
+  font-size: 1.04cqw; line-height: 1.19; letter-spacing: .095em; font-weight: 700;
+  color: #261810; text-shadow: 0 0 3px #ffdb9bb3, 0 1px 1px #ffdfa26e;
 }
-.game-link {
-  font-size: var(--game-copy-size);
-  translate: 6ch 0;
+.hero-title, footer span, footer small {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; margin: 0;
 }
-.footer {
-  margin-block-start: calc(max(0px, clamp(5.75rem, 18cqw, 7rem) - var(--art-bottom-trim)) - 5 * var(--chapter-gap-increase, 0px) - var(--game-gap-adjustment, 0px) + 5 * var(--chapter-gap-cut, 0px));
+.prelude {
+  position: absolute; left: calc(3.65% - 5px); top: calc(83.7% - 60px); min-height: 1.94cqw; transform: translateY(5px);
+  display: inline-flex; align-items: center; color: #fff8ee;
+  padding: 0 .8em; border: 1px solid #ffeed194; border-radius: 999px;
+  background: var(--glass-fill); backdrop-filter: blur(.55px) saturate(1.08);
+  box-shadow: inset 0 1px 1px #fff9, inset 0 -1px 2px #421a1640, 0 1px 2px #29150c45;
+  text-decoration: none; text-transform: uppercase;
+  font-weight: 700; font-size: clamp(10px, 1.02cqw, 17px); letter-spacing: .09em;
+  text-shadow: 0 1px 3px #10140c;
 }
-.footer-copy {
-  align-self: end;
-  transform: translateY(5px);
+.prelude:hover { background-color: #fff5d42b; }
+.game, footer a[href^="mailto:"] { position: absolute; border-radius: 4px; }
+.game { inset: 57.3% 15.15% 13.45% 57%; text-decoration: none; }
+.game-caption {
+  position: absolute; top: 3.16cqw; left: .22cqw; display: block;
+  color: #fff8ee; white-space: nowrap; text-shadow: 0 1px 4px #223123;
 }
-.chapter .hit {
-  translate: none;
-  transform: translateX(calc(-1 * var(--button-nudge)));
-  padding-inline: max(0px, calc(3.5cqw - 1ch));
+.game-caption strong { font-size: 1.5cqw; letter-spacing: .11em; }
+.game-caption strong, .phone-game strong {
+  text-shadow: 0 1px 2px #202b23e0, 0 0 4px #fff9e9a8, 0 0 10px #fff9e955;
 }
-.chapters > .chapter:nth-child(-n+3) {
-  translate: 0 calc(-.5 * var(--chapter-copy-line));
-}
-
-/* Mobile-only composition; keep the original full-width artwork undistorted. */
-@media (max-width: 480px) {
-  .scene { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  .chapters {
-    --chapter-copy-size: 3.05cqw;
-    --chapter-copy-line: calc(1.22 * var(--chapter-copy-size));
-    translate: none;
-    row-gap: calc(3cqw - var(--chapter-tightening, 0px));
-    padding-block-end: 2cqw;
+footer a[href^="mailto:"] { inset: calc(89.8% - 10px) calc(79.1% + 5px) calc(5.9% + 10px) calc(3.65% - 5px); }
+@media (max-width: 760px) {
+  .scene { display: flex; flex-direction: column; aspect-ratio: auto; }
+  .art, .repair, .contact-art, .subtitle-shade { display: none; }
+  .sky-shade { display: none; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0 0 64%; pointer-events: none;
+    background: linear-gradient(#221b225c, #2d20264d 36%, transparent);
   }
-  .chapters > .chapter:nth-child(-n+3) { translate: none; }
-  .chapter:not(:last-child) .hit { margin-block-end: 0; }
-  .chapter:nth-child(4) { min-height: 0; }
-  .chapter:last-child { min-height: 0; }
-  .game { --game-copy-size: 3.05cqw; top: 0; translate: none; margin-block-start: max(.6rem, 3cqw); }
-  .game h1 { font-size: 4.8cqw; }
-  .footer { margin-block-start: 5cqw; }
-  .footer-copy a { font-size: 3.2cqw; overflow-wrap: anywhere; }
-  .footer-copy { font-size: 3cqw; }
+  nav {
+    order: 2; background: linear-gradient(#28362c, #1c271f);
+    color: #f6e9d9; padding: calc(1rem + 5px) 1rem 1rem;
+  }
+  nav ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem .75rem; max-width: 52rem; margin: auto; }
+  nav li { position: static; width: auto; min-width: 0; }
+  .pill {
+    height: auto; min-height: 44px; padding: .35rem .5rem; font-size: .8rem;
+    white-space: normal; text-align: center;
+  }
+  nav p, .hero-title, footer span, footer small {
+    position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
+  }
+  nav p { margin: .38rem .2rem 0; font-size: .875rem; line-height: 1.3; letter-spacing: normal; font-weight: 500; color: #f6e9d9; text-shadow: none; }
+  nav p br { display: none; }
+  .phone-art { display: block; width: 100%; height: auto; }
+  .hero { position: relative; order: 0; }
+  .hero-title { position: absolute; inset: 26.9% 4% auto 13%; margin: 0; text-align: center; text-shadow: 0 2px 5px #21120e; }
+  .hero-title h1 { margin: 0; font-size: 8.6cqw; line-height: 1.04; letter-spacing: .08em; }
+  .hero-title p { margin: 1.05cqw 0 0; font-size: clamp(9px, 1.78cqw, 15px); font-weight: 700; letter-spacing: .1em; }
+  .game { inset: 57.5% 14.7% 12.7% auto; width: max(44px, 10.2%); }
+  .game-caption { display: none; }
+  .prelude { position: static; min-height: 44px; font-size: .875rem; }
+  .phone-game { order: 1; display: flex; justify-content: center; align-items: center; gap: .5rem; min-height: 44px; padding: .5rem; background: #28362c; text-underline-offset: .2em; }
+  .phone-game span { color: color-mix(in srgb, currentColor 90%, black); }
+  footer { order: 3; padding: calc(.85rem - 10px) 1rem .85rem calc(1rem - 5px); }
+  footer a[href^="mailto:"] { position: static; display: flex; width: max-content; min-height: 44px; align-items: center; }
+  footer small { display: block; }
+}
+@media (width > 760px) {
+  .phone-game { display: none; }
+  .pill[href$="angels.html"] { letter-spacing: .075em; }
+  .pill::after { content: ""; position: absolute; inset: -3px 0 -4px; }
+}
+@media (max-width: 580px) { nav ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+body { min-height: 100vh; background: #2b3a2e; }
+.page { min-height: 100vh; }
+.art { display: none; }
+.repair { clip-path: none; }
+.subtitle-art {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  clip-path: inset(68.4% 25.5% 27.1% 56.9%); pointer-events: none;
+}
+.hero-title {
+  position: absolute; inset: 12% 4% auto 13%;
+  width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
+  margin: 0; text-align: center; text-shadow: 0 .26cqw .6cqw #20150fd9;
+}
+.hero-title h1 { margin: 0; font-size: 10.32cqw; line-height: 1.02; letter-spacing: .065em; }
+.hero-title p {
+  display: flex; align-items: center; justify-content: center; gap: .85em;
+  margin: 1.4cqw 0 0; color: #fff5eb; font-size: 2.13cqw;
+  font-weight: 700; letter-spacing: .11em;
+}
+@media (width > 760px) { .hero { display: contents; } }
+.page nav {
+  padding: 1.1rem clamp(14px, 2.3vw, 36px) 1.8rem;
+  background: linear-gradient(transparent, #2b3a2e 105px), linear-gradient(90deg,
+    #1a1d1c, #191a17 18%, #24231e 35%, #272927 50%, #282a26 63%, #41544b 79%, #1e2b1e);
+}
+.page nav ol {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(.6rem, 1.6vw, 1.6rem); margin: 0 auto; max-width: 106rem;
+}
+.page nav li { position: static; width: auto; min-width: 0; }
+.page nav .pill {
+  position: relative; min-height: 38px; height: auto; padding: .32rem .4rem;
+  white-space: normal; text-align: center; font-size: clamp(.68rem, 1.05vw, 1rem);
+}
+.page nav p {
+  width: auto; margin: .6rem .15rem 0; color: #fff8ee;
+  font-size: clamp(.81rem, 1.01vw, 1rem); font-weight: 500; line-height: 1.42;
+  letter-spacing: normal; text-shadow: none;
+}
+.page nav p br { display: none; }
+@media (max-width: 760px) {
+  .subtitle-art { display: none; }
+  .hero-title { inset: 12% 4% auto 7%; }
+  .hero-title p { font-size: clamp(9px, 2.13cqw, 1rem); }
+  .phone-game { background: #272e27; }
+  .page nav ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .page nav .pill { min-height: 44px; }
+}
+@media (max-width: 580px) {
+  .page nav ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* Keep original artwork proportions and anchor the footer near its bottom. */
-@media (max-width: 480px) {
-  .scene { min-height: calc(100cqw * 2048 / 696); display: flex; flex-direction: column; }
-  .composition { flex: 1; display: flex; flex-direction: column; }
-  .footer { margin-block-start: auto; padding-block: 3cqw 3cqw; align-items: end; }
-  .footer-copy { transform: none; }
+@media (width > 760px) {
+  .page nav { padding-inline: 1.6853vw; }
+  .page nav ol {
+    max-width: none;
+    grid-template-columns: minmax(0,120fr) minmax(0,282fr) minmax(0,274fr)
+      minmax(0,273fr) minmax(0,292fr) minmax(0,202fr);
+    gap: 1.6853vw;
+  }
+  .page nav .pill {
+    height: 1.94vw; min-height: 0; padding: 0;
+    font-size: 1.27vw; white-space: nowrap;
+  }
 }
-/* Move the entire lower section by two game-copy lines, without reflowing chapters. */
-@media (max-width: 480px) {
-  .game, .footer { position: relative; translate: 0 calc(2 * 1.3 * 3.05cqw); }
-  .composition { padding-block-end: calc(2 * 1.3 * 3.05cqw); }
+.hero-title { transform: translate(-25px, 18px); }
+.prelude {
+  font-size: clamp(.68rem, 1.05vw, 1rem);
+  font-weight: 800;
+  letter-spacing: .11em;
 }
-/* Extra teal clearance below the root-foot; move only the footer. */
-@media (max-width: 480px) {
-  .footer { translate: 0 calc(4 * 1.3 * 3.05cqw); }
-  .composition { padding-block-end: calc(4 * 1.3 * 3.05cqw); }
-}
-/* Anchor footer beyond the actual artwork boundary, with teal clearance. */
-@media (max-width: 480px) {
-  .scene { background: #083540; }
-  .composition { padding-block-end: 0; }
-  .footer { translate: none; margin-block-start: 0; padding-block: 1cqw 3cqw; }
-}
-/* Anchor mobile footer to the artwork, not to accumulated layout gaps. */
-@media (max-width: 480px) {
-  .scene { min-height: 0; padding-bottom: 2vw; }
-  .composition { position: static; flex: none; }
-  .scene { min-height: calc(100vw * 2048 / 696); box-sizing: content-box; }
-  .footer { position: absolute; inset: auto 0 2cqw; margin: 0; padding-block: 0; z-index: 2; }
+@media (width > 760px) {
+  .prelude { font-size: 1.27vw; }
 }
 
-/* Lower the reading area while leaving the masthead and artwork in place. */
-.chapters { padding-block-start: calc(63cqw + var(--prelude-drop) + 6cqw); }
-.footer { padding-inline-start: 18cqw; }
-.footer-copy { transform: translateY(3.5cqw); }
-@media (max-width: 480px) {
-  .scene { padding-bottom: 7vw; }
-  .footer { inset-block-end: 0; padding-block-end: 2cqw; }
-  .footer-copy { transform: none; }
+.contact-art { display: none; }
+.page { display: flex; flex-direction: column; }
+.contact {
+  margin-top: auto; padding: .75rem 1rem 1rem;
+  color: #fff8ee; letter-spacing: .055em;
 }
-</style>
-<style>
-.game { padding: 2cqw 13% 0; }
-.game .game-link {
-  display: grid;
-  grid-template-columns: clamp(42px, 13cqw, 76px) minmax(0, 1fr);
-  align-items: center;
-  column-gap: 3cqw;
-  text-align: left;
-  transform: none;
-  translate: none;
+.contact a[href^="mailto:"] {
+  position: static; display: inline-block; font-size: clamp(15px, 1.55vw, 24px);
+  text-decoration: none;
 }
-.game-card-preview { width: 100%; height: auto; display: block; grid-row: span 2; }
-.game h1 { align-self: end; font-size: clamp(1.05rem, 3.8cqw, 1.52rem); transform: none; }
-.game p { align-self: start; width: auto; margin: 0; transform: none; }
-.footer-copy { transform: translateY(5cqw); }
-@media (max-width: 480px) {
-  .scene { padding-bottom: 9vw; }
-  .footer-copy { transform: translateY(1cqw); }
+.contact a:hover { text-decoration: underline; }
+.contact span, .contact small {
+  position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
 }
-</style>
-<style>
-.scene { min-height: calc(min(100vw, 603px) * 2048 / 696); }
-.footer .footer-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: .25em;
-  min-width: 0;
-  transform: none;
-  translate: calc((var(--footer-copy-x, -2.7em) - 18cqw) / 2) 0;
+.contact small { display: block; margin-top: .22rem; font-size: clamp(12px, 1.05vw, 17px); }
+.game-caption strong, .phone-game strong {
+  text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px;
 }
-.footer .footer-copy a { flex: none; }
-@media (max-width: 480px) {
-  .footer .footer-copy span { font-size: .85em; }
+@media (max-width: 760px) {
+  .page > .prelude-container { padding: .45rem 1rem; }
+  .phone-game { text-decoration: none; }
 }
-</style>
-<style>
-.game .game-link {
-  grid-template-columns: clamp(58.5px, 18cqw, 105px) minmax(0, 1fr);
-  row-gap: 1.5cqw;
+.below-chapter-art {
+  flex: 1 0 0; position: relative; overflow: hidden;
 }
-.game-card-edge {
-  position: relative;
-  display: block;
-  aspect-ratio: 428 / 640;
-  filter: drop-shadow(0 0 4px #ffffff70);
+.below-chapter-art::before {
+  content: ""; position: absolute; inset: 0;
+  background: url("static/earth-wakens-other-pages.webp") center 48% / cover no-repeat;
+  opacity: .32;
+  mask-image: linear-gradient(transparent, #000 30%, #000 65%, transparent);
 }
-.game-card-edge .game-card-preview {
-  position: absolute;
-  width: 126.17%;
-  max-width: none;
-  left: -13.08%;
-  top: -6.4%;
-  clip-path: inset(5.67% 10.18% 5.81% 10.37% round 3%);
-}
-.game .game-link h1 {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: start;
-  margin: 0;
-}
-.game .game-link p {
-  grid-column: 2;
-  grid-row: 2;
-  align-self: start;
-  margin-block-start: calc(.75cqw + var(--game-copy-line));
-  margin-inline-start: calc(27.5cqw - clamp(58.5px, 18cqw, 105px));
-}
-.game .game-card-edge {
-  grid-column: 2;
-  grid-row: 2;
-  width: calc(1.1 * clamp(58.5px, 18cqw, 105px));
-  margin-block: calc(.75cqw + var(--game-copy-line)) .75cqw;
-}
-.game .game-link :is(h1, .game-card-edge) {
-  margin-inline-start: calc(24.5cqw - 2 * clamp(58.5px, 18cqw, 105px));
-}
-.game .game-card-edge {
-  align-self: start;
-  transform: translateX(-2ch);
-}
-.game .game-link p { text-wrap: pretty; }
-.game-gallery-link {
-  display: block;
-  margin-block-start: calc(2 * var(--game-copy-line));
-  width: fit-content;
-  margin-inline: auto;
-  color: inherit;
-  font-size: var(--game-copy-size);
-  line-height: var(--game-copy-line);
-  text-align: center;
-}
-</style>
-<style>
-.composition { position: static; }
-.scene .footer {
-  position: absolute;
-  inset: calc(100cqw * 2014 / 696) 0 auto;
-  margin: 0;
-  padding-block: 0;
-  padding-inline-end: 2cqw;
-  align-items: end;
-  transform: translateY(-100%);
-}
-</style>
-<style>
-.scene { --foreground-rise: calc(-2 * var(--game-copy-line)); }
-.scene .masthead { translate: 0 max(var(--foreground-rise), -3.8cqw); }
-.scene .chapters {
-  transform: translateY(calc(var(--foreground-rise) + var(--chapter-alignment-y, 0px)));
-}
-.scene .game {
-  transform: translateY(var(--foreground-rise));
-}
-</style>
-<style>
-.chapter .hit[href="story.html#earth-wakens"] {
-  translate: calc(var(--hand-x, 0px) + 3ch) var(--hand-y, 0px);
-}
-.chapter .hit[href="story.html#fissure"] { translate: -1.12em 0; }
-</style>
-<style>
-.scene .masthead { translate: 0 3cqw; }
-.scene .chapters { transform: translateY(3cqw); }
-.scene .game { transform: none; translate: none; margin-block-start: 5cqw; padding-inline: 8%; }
-.scene .game .game-link { grid-template-columns: 24cqw minmax(0,1fr); gap: 2cqw 3cqw; }
-.scene .game .game-link h1 { grid-column: 1 / -1; grid-row: 1; margin: 0; white-space: normal !important; font-size: 6.3cqw !important; }
-.scene .game .game-card-edge { grid-column: 1; grid-row: 2; width: 100%; margin: 0; transform: none; aspect-ratio: auto; }
-.scene .game-card-edge .game-card-preview { position: static; width: 100%; height: auto; clip-path: none; }
-.scene .game .game-link p { grid-column: 2; grid-row: 2; margin: 0; font-size: 3.6cqw; line-height: 1.15; }
-.scene .game-gallery-link { font-size: calc(2 * var(--game-copy-size)); line-height: 1.15; margin-block-start: 3cqw; }
-.scene .footer { position: relative; inset: auto; transform: none; margin-block-start: 4cqw; padding-block: 0 2cqw; }
-.scene { padding-bottom: 0; }
-</style><style>
-.scene .game-gallery-link { font-size: var(--game-copy-size) !important; }
-.scene .game .game-card-edge { overflow: visible; height: auto; aspect-ratio: auto; clip-path: none; }
-.scene .game-card-edge .game-card-preview { position: static !important; width: 100% !important; height: auto !important; max-width: 100%; object-fit: contain; clip-path: none !important; transform: none; }
 
-</style><style>
-.scene .game .game-link h1 { text-align: center !important; justify-self: stretch; }
-</style>
-<style>
-.scene .game .game-link .game-card-edge, .scene .game .game-link p { translate: 9cqw 0; }
-</style>
-<style>
-.scene .game-gallery-link { display: block; width: max-content; max-width: 100%; margin-inline: auto !important; align-self: center; justify-self: center; text-align: center; font-size: 3.54375cqw !important; font-weight: 400; text-decoration: underline; transform: none; translate: none; }
-</style><style>
-.scene .chapters > .chapter:nth-child(1) { translate: 0 -8cqw; }
-.scene .chapters > .chapter:nth-child(2) { translate: 0 -6cqw; }
-.scene .chapters > .chapter:nth-child(3) { translate: 0 -4cqw; }
-.scene .chapters > .chapter:nth-child(4) { translate: 0 -2cqw; }
-.scene .chapters > .chapter:nth-child(6) { translate: 0 2cqw; }
-.scene .chapters > .chapter:nth-child(7) { translate: 0 4cqw; }
-.scene .game .game-link { grid-template-columns: 18cqw minmax(0,1fr); }
-.scene .game .game-link p { font-size: calc(3.05cqw - 4pt); line-height: 1.05; letter-spacing: -.015em; }
-.scene .game { margin-block-start: 9cqw; }
-</style><style>
-.scene .footer { margin-block-start: auto; padding-block-start: 3cqw; padding-block-end: 3cqw; }
-.scene .footer .footer-copy { transform: none; }
-.scene .game .game-link .game-card-edge, .scene .game .game-link p { translate: calc(11cqw + 40px) 0; }
-</style><style>
-.scene::before { background-position: center calc(-3cqw + 10px); background-size: 100% auto; }
-</style><style>
-.scene .masthead { translate: 0 -1cqw; }
-.scene .footer { position: absolute; inset: auto 0 calc(3cqw + 10px); margin: 0; padding-block: 0; translate: none; }
-</style><style>
-.scene .game { translate: calc(10px - 3cqw) var(--game-section-drop, 0px); }
-.scene .game > .game-link {
-  --game-link-scale: 1.1;
-  translate: 0 calc(-1.05 * (3.05cqw - 4pt));
-  scale: var(--game-link-scale);
-  transform-origin: top left;
+.sky-shade {
+  background: linear-gradient(180deg, #221b221a 0%, #2d20263a 40%, #321e2621 72%, transparent 100%);
 }
-.scene .game .game-card-edge { filter: drop-shadow(0 0 5px #000) drop-shadow(0 0 8px #000b); }
-.scene .game-title { display: block; font-size: .75em; }
-.scene .game-prompt { display: block; font-size: .5625em; font-weight: 400; text-decoration: underline; }
-.scene .game .game-link p { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; text-wrap: wrap; margin-block: .525em; }
-.scene .game-gallery-link { translate: 0 calc(1.05 * (3.05cqw - 4pt)); }
-</style>
-<style>
-/* Preserve the approved fifth-row hand anchor; spread neighboring rows
-   symmetrically without changing the anchor's layout coordinates. */
-.scene .game .game-link .game-card-edge { align-self: center; }
-.scene .game .game-link p { align-self: center; justify-content: center; margin-block: 0; font-size: max(calc(3.05cqw - 3pt), 2.1cqw); }
-@media (max-width: 480px) {
-  .scene .chapters { row-gap: 3cqw; --anchor-spread: 1.5cqw; }
-  .scene .chapters > .chapter:nth-child(n) { translate: 0 calc(var(--anchor-spread) * var(--anchor-step, 0)); }
-  .scene .chapters > .chapter:nth-child(1) { --anchor-step: -4; }
-  .scene .chapters > .chapter:nth-child(2) { --anchor-step: -3; }
-  .scene .chapters > .chapter:nth-child(3) { --anchor-step: -2; }
-  .scene .chapters > .chapter:nth-child(4) { --anchor-step: -1; }
-  .scene .chapters > .chapter:nth-child(5) { --anchor-step: 0; }
-  .scene .chapters > .chapter:nth-child(6) { --anchor-step: 1; }
-  .scene .chapters > .chapter:nth-child(7) { --anchor-step: 2; }
-  .scene .game { margin-block-start: 9cqw; }
+@media (max-width: 760px) {
+  .hero::before { background: linear-gradient(#221b221a, #2d202633 50%, transparent); }
+  .hero-title { transform: translate(-25px, 13px); }
 }
-</style>
-<style>
-/* Keep the title, prompt and gallery at their original coordinates.
-   Center only the card and description under the heading. */
-.scene .game .game-link { grid-template-columns: minmax(0,1fr) 18cqw max-content minmax(0,1fr); column-gap: 0; }
-.scene .game .game-link h1 { grid-column: 1 / -1; }
-.scene .game .game-link .game-card-edge { grid-column: 2; translate: none; }
-.scene .game .game-link p { grid-column: 3; translate: none; margin-inline-start: 3cqw; }
-</style>
-<style>
-/* Move upper chapter copy to the approved hand-button baseline. */
-.scene .chapters > .chapter:nth-child(-n+4) { position: relative; top: var(--hand-copy-align, 5px); }
-.scene .chapters > .chapter:nth-child(5) > p { position: relative; top: var(--hand-copy-align, 5px); }
-.scene .game > .game-link { position: relative; top: calc(-2 * var(--game-copy-line)); }
-</style>
-<style>
-.scene .game .game-link p { line-height: var(--fitted-card-leading, 1.12); }
-.scene .game-gallery-link { position: relative; top: var(--gallery-gap-offset, 0px); }
-.scene .footer .footer-copy { position: relative; top: -1lh; }
-</style>
-<style>
-.scene .game > .game-link { --game-link-scale: 1.265; scale: var(--game-link-scale); transform-origin: top center; top: calc(-2 * var(--game-copy-line)); left: 10px; }
-.scene .footer .footer-copy { top: 0; }
-</style>
-<style>
-.scene .game { position: relative; top: -20px; }
-</style>
-<style>
-.scene .game .game-card-edge .game-card-preview { scale: .96; transform-origin: top left; }
-.scene .game-gallery-link { white-space: normal; }
-</style><style>
-.scene .game-gallery-link { transform: translateX(-15px); }
-.scene .game .game-link .game-card-edge,
-.scene .game .game-link p { translate: calc(-15px / var(--game-link-scale, 1)) 0; }
-</style>
-<style>
-.earth-previous-copy { position:absolute; inset:0 0 auto; visibility:hidden; pointer-events:none; }
-.scene .chapters { padding-block-start: calc(63cqw + var(--prelude-drop) + 6cqw - var(--earth-copy-growth, 0px)); }
+
 </style>
 </head>
 <body>
-<main class="scene" aria-label="Earth Wakens">
-  <header class="masthead">
-    <svg class="masthead-filters" width="0" height="0" aria-hidden="true">
-      <filter id="logo-shadow" x="0" y="0" width="1" height="1"
-              filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox"
-              color-interpolation-filters="sRGB">
-        <feColorMatrix in="SourceGraphic" type="matrix" result="letter-luminance"
-          x="0" y="0" width="1" height=".73"
-          values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .299 .587 .114 0 0"/>
-        <feComponentTransfer in="letter-luminance" result="letter-mask">
-          <feFuncA type="linear" slope="4" intercept="-1.75"/>
-        </feComponentTransfer>
-        <feColorMatrix in="SourceGraphic" type="matrix" result="tagline-luminance"
-          x="0" y=".74" width="1" height=".23"
-          values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .299 .587 .114 0 0"/>
-        <feComponentTransfer in="tagline-luminance" result="tagline-mask">
-          <feFuncA type="linear" slope="4.5" intercept="-1.95"/>
-        </feComponentTransfer>
-        <feMerge result="header-lettering">
-          <feMergeNode in="letter-mask"/>
-          <feMergeNode in="tagline-mask"/>
-        </feMerge>
-        <feGaussianBlur in="header-lettering" stdDeviation=".004 .010" result="soft-mask"/>
-        <feOffset in="soft-mask" dx=".001" dy=".006" result="offset-mask"/>
-        <feGaussianBlur in="header-lettering" stdDeviation=".008 .019" result="glow-mask"/>
-        <feMerge result="combined-shadow">
-          <feMergeNode in="glow-mask"/>
-          <feMergeNode in="offset-mask"/>
-        </feMerge>
-        <feComposite in="combined-shadow" in2="header-lettering" operator="out" result="shadow-mask"/>
-        <feFlood flood-color="#050d12" flood-opacity=".92" result="shadow-color"/>
-        <feComposite in="shadow-color" in2="shadow-mask" operator="in" result="shadow"/>
-        <feBlend in="SourceGraphic" in2="shadow" mode="multiply" result="shaded-header"/>
-        <feFlood class="tagline-type" result="letter-color"/>
-        <feComposite in="letter-color" in2="tagline-mask" operator="in" result="tagline"/>
-        <feOffset in="letter-mask" dx=".0025" dy=".009" result="logo-offset"/>
-        <feComposite in="logo-offset" in2="letter-mask" operator="out" result="logo-depth-mask"/>
-        <feFlood flood-color="#070c10" flood-opacity=".92" result="logo-depth-color"/>
-        <feComposite in="logo-depth-color" in2="logo-depth-mask" operator="in" result="logo-depth"/>
-        <feFlood flood-color="#111e24" flood-opacity=".78" result="logo-face-color"/>
-        <feComposite in="logo-face-color" in2="letter-mask" operator="in" result="logo-face"/>
-        <feOffset in="letter-mask" dx=".0015" dy=".004" result="logo-bevel-offset"/>
-        <feComposite in="letter-mask" in2="logo-bevel-offset" operator="out" result="logo-bevel-mask"/>
-        <feFlood flood-color="#77898a" flood-opacity=".45" result="logo-bevel-color"/>
-        <feComposite in="logo-bevel-color" in2="logo-bevel-mask" operator="in" result="logo-bevel"/>
-        <feOffset in="logo-face" dx=".0035" dy=".011" result="logo-backing"/>
-        <feComposite in="SourceGraphic" in2="letter-mask" operator="in" result="original-logo-face"/>
-        <feMerge>
-          <feMergeNode in="shaded-header"/>
-          <feMergeNode in="logo-depth"/>
-          <feMergeNode in="logo-backing"/>
-          <feMergeNode in="logo-bevel"/>
-          <feMergeNode in="original-logo-face"/>
-          <feMergeNode in="tagline"/>
-        </feMerge>
-      </filter>
-    </svg>
-    <img style="filter: url(#logo-shadow)" src="static/landing-refresh/masthead-blended.png" width="1206" height="500"
-         alt="Earth Wakens. What if Humanity wasn’t simply born upon the Earth, but was The Earth Spirit itself reaching towards consciousness.">
-  </header>
-  <div class="composition">
-    <nav class="chapters" aria-label="Story chapters">
-      <div class="chapter">
-        <a class="hit" aria-label="Prelude" href="story-introduction.html">
-          Prelude
-        </a>
-        <p>Read the Story and enjoy playing the card game — Earth Wakens.</p>
-      </div>
-      <div class="chapter">
-        <a class="hit" aria-label="Earth" href="story.html#earth">
-          Earth
-        </a>
-        <p class="description-with-baseline">In the story Earth Wakens, everything that exists belongs to the spiritual realm. Spirit does not depend on life. An inanimate object can have a spirit. The Earth was a lifeless rock which had a spirit billions of years ago.<span class="earth-previous-copy" aria-hidden="true">In Earth Wakens, everything that exists is part of the Spiritual Realm and has a spirit. Even when Earth was a lifeless rock, it had a spirit.</span><span class="description-baseline" aria-hidden="true">The Spiritual Realm and Existence are the same. Anything that exists, such as a rock, has a spirit and is part of The Spiritual Realm.</span></p>
-      </div>
-      <div class="chapter">
-        <a class="hit" aria-label="The Living World" href="story.html#living-world">
-          The Living World
-        </a>
-        <p class="description-with-baseline">Life began on Earth (this lifeless rock) over 3.5 billion years ago.<span class="description-baseline" aria-hidden="true">Life on earth began 4.28 Billion years ago.</span></p>
-      </div>
-      <div class="chapter">
-        <a class="hit" aria-label="The Earth Spirit" href="story.html#earth-spirit">
-          The Earth Spirit
-        </a>
-        <p>The Living World emerges as The Earth Spirit when it becomes aware of its place in the Spiritual Realm and existence.</p>
-      </div>
-      <div class="chapter">
-        <a class="hit" aria-label="Earth Wakens" href="story.html#earth-wakens">
-          Earth Wakens
-        </a>
-        <p>Cognizant and aware of the Spiritual Realm and infinity.</p>
-      </div>
-      <div class="chapter">
-        <a class="hit" href="angels.html">
-          Angels in the Realm
-        </a>
-        <p>Angels belong to the Spiritual Realm, yet their influence can reach into the physical world.</p>
-      </div>
-      <div class="chapter">
-        <a class="hit" aria-label="The Fissure" href="story.html#fissure">
-          The Fissure
-        </a>
-        <p>The Earth Spirit divides in two, carrying its union with the Spiritual Realm into humanity.</p>
-      </div>
-    </nav>
-    <script>
-      const chapters = document.querySelector('.chapters');
-      const chapterRows = Array.from(chapters.querySelectorAll('.chapter'));
-      const chapterButtons = chapterRows.map(row => row.querySelector('.hit'));
-      const descriptions = chapterRows.map(row => row.querySelector('p'));
-      const baselineCopies = descriptions.map(copy => copy.querySelector('.description-baseline'));
-
-      function fitChapterSpacing() {
-        const earthCopy = descriptions[1];
-        const previousCopy = earthCopy.querySelector('.earth-previous-copy');
-        const previousHeight = previousCopy.getBoundingClientRect().height;
-        const newHeight = earthCopy.getBoundingClientRect().height;
-        const earthButton = chapterButtons[1];
-        const mobile = matchMedia('(max-width: 480px)').matches;
-        const minimum = mobile ? earthButton.offsetHeight : Math.max(0, earthButton.offsetHeight - .095 * chapters.closest('.scene').clientWidth);
-        chapters.style.setProperty('--earth-copy-growth', Math.max(0, Math.max(minimum,newHeight)-Math.max(minimum,previousHeight))+'px');
-        if (mobile) return;
-        const leadingChange = 2 * 96 / 72;
-        const sceneWidth = chapters.closest('.scene').clientWidth;
-        const originalGap = Math.min(1.15 * parseFloat(getComputedStyle(document.documentElement).fontSize),
-          Math.max(.7 * parseFloat(getComputedStyle(document.documentElement).fontSize), .03 * sceneWidth));
-
-        const heights = descriptions.map((copy, index) => {
-          const button = chapterButtons[index];
-          const minimum = Math.max(.095 * sceneWidth, button.offsetHeight);
-          const current = index === 1 ? previousHeight : copy.getBoundingClientRect().height;
-          const lineHeight = parseFloat(getComputedStyle(copy).lineHeight);
-          const previous = current + Math.round(current / lineHeight) * leadingChange;
-          const baseline = baselineCopies[index]?.getBoundingClientRect().height;
-          return { copyHeight: current, current: Math.max(minimum, current), previous: Math.max(minimum, previous),
-            original: Math.max(minimum, baseline ?? previous) };
-        });
-
-        const gapCount = heights.length - 1;
-        const earthGrowth = heights[1].previous - heights[1].original;
-        const previousGap = Math.max(0, originalGap - earthGrowth / 5);
-        const changeBeforeFissure = heights.slice(0, -1).reduce((total, row, index) =>
-          total + (index === 2 ? row.original : row.previous) - row.current, 0);
-        chapters.closest('.scene').style.setProperty('--fitted-row-gap', Math.max(0, previousGap + changeBeforeFissure / gapCount) + 'px');
-        const rowSlack = heights.slice(0, -1).reduce((total, row) =>
-          total + row.current - row.copyHeight, 0);
-        chapters.style.setProperty('--even-gap-adjustment', rowSlack / gapCount + 'px');
-        chapters.style.setProperty('--fissure-row-height', heights.at(-1).previous + 'px');
-      }
-
-      const chapterSpacingObserver = new ResizeObserver(fitChapterSpacing);
-      descriptions.forEach(copy => chapterSpacingObserver.observe(copy));
-      chapterButtons.forEach(button => chapterSpacingObserver.observe(button));
-      baselineCopies.filter(Boolean).forEach(copy => chapterSpacingObserver.observe(copy));
-      fitChapterSpacing();
-    </script>
-
-    <section class="game" aria-labelledby="game-heading">
-      <a class="game-link hit" href="game.html#playing-deck" aria-label="The Card Game">
-        <span class="game-card-edge"><img class="game-card-preview" src="https://raw.githubusercontent.com/Laverdura/EarthWakens/fdaeb5de24263e7f19da87df45744192b32f81f6/static/cards/playing-deck/paranormal-collector-card.webp" width="1070" height="1470" alt="Paranormal Collector Card" loading="lazy" decoding="async"></span>
-        <h1 id="game-heading" style="white-space:nowrap;font-size:clamp(.65rem,3.15cqw,1.3rem)"><span class="game-title">The Card Game</span> <span class="game-prompt">Click to see cards</span></h1>
-        <p><span>The story Earth Wakens</span> <span>will take the Earth Spirit</span> <span>character on a journey to</span> <span>discover different realms.</span> <span>Collector Cards are</span> <span>the way the player</span> <span>reaches the Spiritual</span> <span>Realm and wins</span> <span>the game.</span></p>
-      </a>
-      <a class="game-gallery-link" href="portfolio.html"><strong style="font-weight:700">Click here</strong><br>for more scenes</a>
-    </section>
-
-    <footer class="footer" id="site-footer">
-      <div class="footer-copy">
-        <a href="mailto:EarthWakens@gmail.com">EarthWakens@gmail.com</a>
-        <span>© 2026 Earth Wakens. All Rights Reserved.</span>
-      </div>
-    </footer>
+<main class="page">
+<div class="scene">
+  <img class="art" src="static/earth-wakens-landing-art.webp" alt="">
+  <img class="repair" src="static/earth-wakens-landing-backdrop.webp" alt="">
+  <img class="subtitle-art" src="static/earth-wakens-landing-art.webp" alt="">
+  <img class="contact-art" src="static/earth-wakens-landing-art.webp" alt="">
+  <img class="subtitle-shade" src="data:image/png;base64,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" alt="">
+  <div class="sky-shade" aria-hidden="true"></div>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="pill-cutouts" clipPathUnits="objectBoundingBox"><rect x="0.0266667" y="0.0290381" width="0.0775000" height="0.0435572"/>
+<rect x="0.1216667" y="0.0290381" width="0.0633333" height="0.0435572"/>
+<rect x="0.2025000" y="0.0290381" width="0.1458333" height="0.0435572"/>
+<rect x="0.3658333" y="0.0290381" width="0.1408333" height="0.0435572"/>
+<rect x="0.5241667" y="0.0290381" width="0.1408333" height="0.0435572"/>
+<rect x="0.6825000" y="0.0290381" width="0.1691667" height="0.0435572"/>
+<rect x="0.8700000" y="0.0290381" width="0.1050000" height="0.0435572"/><rect x="0" y=".072595" width="1" height=".185118"/><rect x=".029" y=".90" width=".191" height=".079"/><rect x=".569" y=".639" width=".177" height=".045"/></clipPath></defs></svg>
+  <div class="hero">
+    <img class="phone-art" src="static/earth-wakens-landing-backdrop.webp" width="2048" height="941" alt="">
+    <header class="hero-title"><h1>Earth Wakens</h1><p>TO EXISTENCE AND THE SPIRITUAL REALM</p></header>
+    <a class="game" href="game.html" aria-label="The Card Game — Collect Spirit Cards, featuring the Paranormal card"><span class="game-caption"><strong>THE CARD GAME</strong></span></a>
   </div>
+  <a class="phone-game" href="game.html"><strong>The Card Game</strong><span>Collect Spirit Cards</span></a>
+  <div class="prelude-container"><a class="prelude" href="story-introduction.html">Prelude to the Story</a></div>
+</div>
+  <nav aria-label="Story chapters"><ol><li style="--left:1.68530%; --width:7.33496%"><a class="pill" href="story.html#earth">Earth</a><p>Spirit does<br> not depend<br> on life.</p></li>
+<li style="--left:10.70555%; --width:17.23716%"><a class="pill" href="story.html#living-world">The Living World</a><p>Once a lifeless rock. Life<br> began on earth over 3.5<br> billion years ago.</p></li>
+<li style="--left:29.62801%; --width:16.74817%"><a class="pill" href="story.html#earth-spirit">The Earth Spirit</a><p>The Living world<br> emerges as The Earth<br> Spirit when it becomes<br> cognizant and aware of<br> existence and its need to<br> merge with The Spiritual<br> Realm.</p></li>
+<li style="--left:48.06147%; --width:16.68704%"><a class="pill" href="story.html#emergence">The Emergence</a><p>Earth Spirit becomes<br> immortal and infinit. It<br> realizes it is trapped to<br> The Living World and its<br> physical form forever.</p></li>
+<li style="--left:66.43381%; --width:17.84841%"><a class="pill" href="angels.html">What About Angels?</a><p>Angels transend both The<br> Physical Realm and The<br> Spiritual realm. They are the<br> cohesive force that makes<br> existence posible.</p></li>
+<li style="--left:85.96752%; --width:12.34719%"><a class="pill" href="story.html#fissure">The Fissure</a><p>The Earth Spirit<br> divides in two,<br> carrying its union<br> with the Spiritual<br> Realm onto<br> humanity.</p></li></ol></nav>
+  <div class="below-chapter-art" aria-hidden="true"></div>
+  <footer class="contact"><a href="mailto:EarthWakens@gmail.com"><span>EarthWakens@gmail.com</span></a><small>© Copyright 2026, all Rights Reserved</small></footer>
 </main>
 <script>
-  const landing = chapters.closest('.scene');
-  const game = landing.querySelector('.game');
-  const galleryLink = game.querySelector('.game-gallery-link');
-  const email = landing.querySelector('.footer-copy a');
-  const gameHeading = game.querySelector('#game-heading');
-  const gameCopy = game.querySelector('.game-link p');
-  let gameSectionDrop = 0;
-
-  function lowerGameSection() {
-    const scale = parseFloat(getComputedStyle(gameHeading.closest('.game-link')).getPropertyValue('--game-link-scale')) || 1;
-    gameSectionDrop = (gameCopy.getBoundingClientRect().top - parseFloat(getComputedStyle(gameCopy).marginBlockStart) * scale
-      - gameHeading.getBoundingClientRect().top) / scale;
-    game.style.setProperty('--game-section-drop', gameSectionDrop + 'px');
-  }
-
-  const gameLayoutObserver = new ResizeObserver(lowerGameSection);
-  [gameHeading, gameCopy].forEach(element => gameLayoutObserver.observe(element));
-  lowerGameSection();
-
-  let addedGap = 0;
-  let gapCut = 0;
-  let gameAdjustment = 0;
-
-  function footerCopyForSpacing() { return landing.querySelector(".footer-copy"); }
-  function matchGameSpacing() {
-    if (matchMedia('(max-width: 480px)').matches) return;
-    const line = parseFloat(getComputedStyle(descriptions[0]).lineHeight);
-    landing.style.setProperty('--copy-block-drop', line + 'px');
-    const tightening = parseFloat(chapters.style.getPropertyValue('--chapter-tightening')) || 0;
-    const chapterGap = descriptions[1].getBoundingClientRect().top
-      - descriptions[0].getBoundingClientRect().bottom - addedGap + gapCut + tightening;
-    const gameGap = game.getBoundingClientRect().top
-      - descriptions.at(-1).getBoundingClientRect().bottom - gameAdjustment - line / 2 - gameSectionDrop
-      + (parseFloat(chapters.style.getPropertyValue('--chapter-alignment-y')) || 0);
-    // Keep the chapter spacing independent of the added space within the game section.
-    const galleryType = getComputedStyle(galleryLink);
-    const galleryLine = parseFloat(galleryType.lineHeight);
-    const cardHeight = game.querySelector('.game-card-edge').getBoundingClientRect().height;
-    const extraGameSpace = parseFloat(getComputedStyle(game.querySelector('p')).lineHeight) + 2 * galleryLine + cardHeight / 11 - .35 * parseFloat(galleryType.fontSize);
-    const available = extraGameSpace + gameSectionDrop + email.getBoundingClientRect().top - parseFloat(getComputedStyle(footerCopyForSpacing()).lineHeight) - galleryLink.getBoundingClientRect().bottom
-      + 5 * (addedGap - gapCut) + gameAdjustment + line - 6 * tightening;
-    const gapDifference = chapterGap - gameGap;
-    const nextGap = Math.max(0, Math.min(line, Math.floor((available - gapDifference - 8) / 6)));
-    const nextAdjustment = Math.round((gapDifference + nextGap) * 4) / 4;
-    const nextCut = Math.round((chapterGap + nextGap) * 4 / 3) / 4;
-    if (nextGap === addedGap && nextAdjustment === gameAdjustment && nextCut === gapCut) return;
-    gapCut = nextCut;
-    landing.style.setProperty('--chapter-gap-cut', gapCut + 'px');
-    addedGap = nextGap;
-    gameAdjustment = nextAdjustment;
-    landing.style.setProperty('--chapter-gap-increase', addedGap + 'px');
-    landing.style.setProperty('--game-gap-adjustment', gameAdjustment + 'px');
-  }
-
-  const gapObserver = new ResizeObserver(matchGameSpacing);
-  [chapters, galleryLink, email].forEach(element => gapObserver.observe(element));
-  matchGameSpacing();
-</script>
-<script>
-  const footerCopy = landing.querySelector('.footer-copy');
-  const footerTextMeasure = document.createElement('canvas').getContext('2d');
-
-  if (footerTextMeasure) {
-    function alignFooterCopy() {
-      const emailType = getComputedStyle(email);
-      footerTextMeasure.font = emailType.fontWeight + ' ' + emailType.fontSize + ' ' + emailType.fontFamily;
-      footerCopy.style.setProperty('--footer-copy-x', -footerTextMeasure.measureText('Earth').width + 'px');
-    }
-    new ResizeObserver(alignFooterCopy).observe(email);
-    document.fonts.ready.then(alignFooterCopy);
-  }
-</script>
-<script>
-  const earthWakensButton = landing.querySelector('.chapter .hit[href="story.html#earth-wakens"]');
-  const earthWakensCopy = earthWakensButton.closest('.chapter').querySelector('p');
-  let handX = 0;
-  let handY = 0;
-  let chapterAlignmentY = 0;
-
-  function alignEarthWakensButton() {
-    const scene = landing.getBoundingClientRect();
-    const buttonHeight = earthWakensButton.getBoundingClientRect().height;
-    const line = parseFloat(getComputedStyle(earthWakensCopy).lineHeight);
-    const originalCopyTop = scene.top + scene.width * 1261 / 696 - buttonHeight / 2;
-    const targetTop = scene.top + scene.width * 1199 / 696 + buttonHeight / 2 - line;
-    const precedingGaps = chapterRows.indexOf(earthWakensButton.closest('.chapter'));
-    const tightening = Math.max(0, (originalCopyTop - targetTop) / precedingGaps);
-    chapters.style.setProperty('--chapter-tightening', tightening + 'px');
-    chapterAlignmentY += originalCopyTop - precedingGaps * tightening - earthWakensCopy.getBoundingClientRect().top;
-    chapters.style.setProperty('--chapter-alignment-y', chapterAlignmentY + 'px');
-    const button = earthWakensButton.getBoundingClientRect();
-    // Place the right edge of the button in the opening between the fingers.
-    handX += scene.left + scene.width * 190 / 696 - button.right
-      + (parseFloat(getComputedStyle(earthWakensButton).translate) - handX || 0);
-    handY += earthWakensCopy.getBoundingClientRect().top - (parseFloat(getComputedStyle(earthWakensCopy).top) || 0) + 5 - button.top;
-    chapters.style.setProperty('--hand-copy-align', '5px');
-    earthWakensButton.style.setProperty('--hand-x', handX + 'px');
-    earthWakensButton.style.setProperty('--hand-y', handY + 'px');
-  }
-
-  const handObserver = new ResizeObserver(() => requestAnimationFrame(alignEarthWakensButton));
-  [chapters, landing, earthWakensButton].forEach(element => handObserver.observe(element));
-  document.fonts.ready.then(alignEarthWakensButton);
-</script>
-
-<script>
-(() => {
-  const card = game.querySelector('.game-card-preview');
-  const prompt = game.querySelector('.game-prompt');
-  const link = game.querySelector('.game-link');
-  function balanceCardSpacing() {
-    const scale = parseFloat(getComputedStyle(link).getPropertyValue('--game-link-scale')) || 1;
-    const cardHeight = card.getBoundingClientRect().height / scale;
-    const fontSize = parseFloat(getComputedStyle(gameCopy).fontSize);
-    const spans = [...gameCopy.children];
-    const lines = spans.reduce((n, span) => n + Math.max(1, Math.round(span.getBoundingClientRect().height / (scale * parseFloat(getComputedStyle(span).lineHeight)))), 0);
-    const leading = Math.min(1.18, Math.max(1, (cardHeight - fontSize * .2) / Math.max(1, lines) / fontSize));
-    gameCopy.style.setProperty('--fitted-card-leading', String(leading));
-    const cardRect = card.getBoundingClientRect();
-    const upperGap = Math.max(0, cardRect.top - prompt.getBoundingClientRect().bottom);
-    const currentOffset = parseFloat(getComputedStyle(galleryLink).top) || 0;
-    const offset = cardRect.bottom + upperGap + parseFloat(getComputedStyle(galleryLink).lineHeight) - (galleryLink.getBoundingClientRect().top - currentOffset);
-    galleryLink.style.setProperty('--gallery-gap-offset', offset.toFixed(2) + 'px');
-  }
-  const observer = new ResizeObserver(() => requestAnimationFrame(balanceCardSpacing));
-  [card, prompt, gameCopy, link].forEach(el => observer.observe(el));
-  document.fonts.ready.then(balanceCardSpacing);
-  window.addEventListener('resize', balanceCardSpacing);
-  card.addEventListener('load', balanceCardSpacing);
-  balanceCardSpacing();
-})();
+const narrowLayout = window.matchMedia("(max-width: 760px)");
+const page = document.querySelector(".page");
+const scene = document.querySelector(".scene");
+const footer = document.querySelector(".prelude-container");
+function placeFooter() {
+  if (narrowLayout.matches) page.querySelector(".below-chapter-art").before(footer);
+  else scene.append(footer);
+}
+placeFooter();
+narrowLayout.addEventListener("change", placeFooter);
 </script>
 </body>
 </html>

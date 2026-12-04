@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-book-layout="chapter">
+<html id="earth-wakens-chapter-preview" data-sky-page="chapter" lang="en" data-book-layout="chapter">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Angels — Earth Wakens</title>
-<link rel="icon" href="favicon.svg">
+<link rel="icon" href="https://earthwakens.com/favicon.svg">
 <link rel="stylesheet" href="static/story-pages.css">
 <link rel="stylesheet" href="static/redesign-theme.css"><link rel="stylesheet" href="static/earth-wakens-chapter-theme.css"><link rel="stylesheet" href="static/site-wide-theme.css?v=teal-silver"><style>
 #angels-chapters { flex-direction: column; gap: .2rem; }
@@ -38,10 +38,23 @@
 }
 </style>
 </head>
-<body class="ew-site-theme ew-earth-chapters ew-angels-page">
-<nav class="ew-local-top-nav" aria-label="Home"><a href="index.html">Home</a></nav>
+<body class="ew-site-theme ew-earth-chapters ew-angels-page"><div class="chapter-banner"><a class="preview-masthead" href="index.html" aria-label="Earth Wakens home"><strong>Earth Wakens</strong><span>TO EXISTENCE AND THE SPIRITUAL REALM</span></a><nav class="chapter-banner-nav" aria-label="Chapters"><a href="story-introduction.html">Prelude</a><a href="story.html#earth">Earth</a><a href="story.html#living-world">The Living World</a><a href="story.html#earth-spirit">The Earth Spirit</a><a href="story.html#emergence">The Emergence</a><a href="angels.html">What About Angels?</a><a href="story.html#fissure">The Fissure</a></nav><a class="corner-home" href="index.html">Home</a></div><script>
+(() => {
+  const links = document.querySelectorAll(".chapter-banner-nav a");
+  function markChapter() {
+    for (const link of links) {
+      const active = link.pathname === location.pathname && link.hash === (location.hash === "#earth-wakens" ? "#emergence" : location.hash);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  markChapter();
+  window.addEventListener("hashchange", markChapter);
+})();
+</script>
+
 <header class="site-header">
-  <a class="brand" href="index.html" aria-label="Earth Wakens home"><img src="static/earth-wakens-silver-wordmark.png" alt="Earth Wakens" width="505" height="168"></a>
+  
   <button class="menu-toggle" type="button" aria-controls="angels-chapters" aria-expanded="false">Chapters <span aria-hidden="true">☰</span></button>
   <nav id="angels-chapters" aria-label="Chapter navigation">
     <div class="prelude-nav-row">
@@ -49,7 +62,7 @@
       <a href="story.html#earth">Earth</a>
       <a href="story.html#living-world">The Living World</a>
       <a href="story.html#earth-spirit">The Earth Spirit</a>
-      <a href="story.html#earth-wakens">Earth Wakens</a>
+      <a href="story.html#emergence">The Emergence</a>
     </div>
     <div class="prelude-nav-row prelude-nav-final-row">
       <a href="angels.html" aria-current="page">Angels Do Exist</a>
@@ -82,8 +95,176 @@
 <p>The Earth Spirit and The Spiritual Realm are the two counterparts in this story. Neither has a gender. Their union is an encounter with Existence itself.</p>
 <p>Yet The Earth Spirit remained alive. Its physical living form still belonged to The Living World, where birth, death, and renewal continued. It had come to know timeless Existence while remaining bound to a form that could not live forever.</p>
 <p>That is the conflict The Earth Spirit carries forward.</p>
-<nav class="chapters" aria-label="Continue the story"><a class="page-back" href="story.html#earth-wakens">← Earth Wakens</a><br><a class="page-back" href="story.html#fissure">The Fissure →</a></nav>
+<nav class="chapters" aria-label="Continue the story"><a class="page-back" href="story.html#emergence">← The Emergence</a><br><a class="page-back" href="story.html#fissure">The Fissure →</a></nav>
 </main>
 <footer>© 2026 Larry Holtzman · Earth Wakens</footer>
-</body>
+<style>
+#earth-wakens-chapter-preview, #earth-wakens-chapter-preview body.ew-site-theme {
+  background: #23362c !important;
+}
+#earth-wakens-chapter-preview body.ew-site-theme {
+  background-image:
+    radial-gradient(ellipse at 85% 15rem, #59726563, transparent 38rem),
+    radial-gradient(ellipse at 0% 27rem, #98704438, transparent 34rem),
+    linear-gradient(#3c5447 0, #30493b 24rem, #23362c 62rem) !important;
+  background-repeat: no-repeat !important;
+}
+.preview-masthead {
+  position: relative; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: .55rem;
+  min-height: clamp(110px, 20vw, 290px); padding: 1.85rem 1rem 1rem;
+  background:
+    linear-gradient(180deg, transparent 12%, #352a252e 49%, #425548aa 76%, #3c5447 100%),
+    url("static/earth-wakens-landing-backdrop.webp") center top / 100% auto no-repeat;
+  color: #fff8ee !important; text-decoration: none !important; text-align: center;
+  text-shadow: 0 2px 5px #191a16;
+}
+.preview-masthead strong { font: 800 clamp(2rem, 8vw, 7rem)/.99 Arial, sans-serif; letter-spacing: .06em; }
+.preview-masthead span { font: 700 clamp(.58rem, 1.6vw, 1.25rem)/1.2 Arial, sans-serif; letter-spacing: .1em; }
+html[data-sky-page="chapter"] .preview-masthead {
+  background-image:
+    linear-gradient(180deg, #ffbe5b14, #ffe1a30a 17%, transparent 34%),
+    linear-gradient(180deg, transparent 19%, #49393226 43%, #48564888 68%, #405449e6 91%, #3c5447 100%),
+    url("static/earth-wakens-landing-backdrop.webp");
+  background-position: center, center, center top;
+  background-size: auto, auto, 100% auto;
+}
+
+#earth-wakens-chapter-preview[data-sky-page="chapter"] a:is([href="index.html"], [href="./index.html"]):not(.preview-masthead, .brand, :has(img)) {
+  display: inline-flex !important; align-items: center; justify-content: center;
+  height: 27.2px; min-height: 27.2px; padding: 0 .85rem !important; border-radius: 999px !important;
+  border: 1px solid #ffeed194 !important;
+  color: #fff8ee !important; text-decoration: none !important;
+  background: linear-gradient(180deg, #fff4db77, #ffecd324 23%, #fff2d215 53%, #7a321920 57%, #ffdb9122 90%, #fff0bd7a) !important;
+  backdrop-filter: blur(.55px) saturate(1.08);
+  box-shadow: inset 0 1px 1px #fff9, inset 0 -1px 2px #421a1640, 0 1px 2px #29150c45 !important;
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] a:is([href="index.html"], [href="./index.html"]):not(.preview-masthead, .brand, :has(img)):hover {
+  filter: brightness(1.16);
+}
+
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner {
+  position: relative;
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .preview-masthead {
+  min-height: clamp(220px, 40vw, 580px);
+  color: #fff !important;
+  background-image:
+    linear-gradient(180deg, #ffbe5b14, #ffe1a30a 17%, transparent 34%),
+    linear-gradient(180deg, transparent 14%, #49393226 30%, #485648b3 46%, #3c5447 58%, #3c5447 100%),
+    url("static/earth-wakens-landing-backdrop.webp");
+}
+
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner {
+  display: grid; align-content: center; min-height: clamp(220px, 40vw, 580px);
+  background:
+    linear-gradient(180deg, #ffbe5b14, #ffe1a30a 17%, transparent 34%),
+    linear-gradient(180deg, transparent 14%, #49393226 30%, #485648b3 46%, #3c5447 58%, #3c5447 100%),
+    url("static/earth-wakens-landing-backdrop.webp") center top / 100% auto no-repeat;
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner .preview-masthead {
+  min-height: 0; background: none; padding: 0 1rem;
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner-nav {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: .32rem clamp(.6rem, 1.8vw, 1.65rem);
+  margin: .95rem auto 0; padding: 0 .9rem;
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner-nav a {
+  display: inline-flex; align-items: center; min-height: 32px;
+  color: #fff !important; font-weight: 700; font-size: clamp(.77rem, 1.25vw, 1rem);
+  text-decoration: none; text-shadow: 0 1px 4px #151b16;
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner-nav a:is(:hover,[aria-current]) {
+  text-decoration: underline; text-underline-offset: .26em;
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .site-header,
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .ew-local-top-nav {
+  display: none !important;
+}
+@media (max-width: 600px) {
+  #earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner {
+    background-size: auto, auto, auto 130%; padding-top: 2.6rem; padding-bottom: .7rem;
+  }
+  #earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner-nav { margin-top: .65rem; }
+}
+
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner .preview-masthead :is(strong, span) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .preview-masthead span {
+  display: flex; align-items: center; justify-content: center; gap: .75em;
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .preview-masthead span::before,
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .preview-masthead span::after {
+  content: ""; width: clamp(12px, 4.4vw, 68px); height: 3px; flex: none;
+  background: linear-gradient(90deg, #ffffff25, #fff);
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .preview-masthead span::after {
+  transform: scaleX(-1);
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] a:is([href="index.html"], [href="./index.html"]):not(.corner-home, .preview-masthead) {
+  display: none !important;
+}
+
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner .preview-masthead {
+  transform: translateY(-30px);
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner-nav {
+  transform: translateY(25px);
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] body main {
+  position: relative; margin-top: calc(-1 * clamp(24px, 10.5vw, 145px)) !important;
+}
+@media (max-width: 600px) {
+  #earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner {
+    min-height: 310px; padding-bottom: 2.35rem;
+  }
+  #earth-wakens-chapter-preview[data-sky-page="chapter"] body main { margin-top: -24px !important; }
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner > .corner-home {
+  position: absolute; top: .85rem; left: clamp(.85rem, 2.6vw, 2rem); z-index: 2;
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] main :is(h1, .eyebrow, .chapter-kicker, .kicker) {
+  color: #fff !important;
+}
+@media (max-width: 600px) {
+  #earth-wakens-chapter-preview[data-sky-page="chapter"] .preview-masthead {
+    background-size: auto, auto, auto 130%;
+  }
+}
+html[data-sky-page="chapter"] .ew-local-top-nav {
+  background: #3c5447 !important;
+  border-top-color: transparent !important;
+  box-shadow: none !important;
+}
+html[data-sky-page="chapter"] body.ew-site-theme .site-header {
+  border-top-color: transparent !important;
+}
+@media (max-width: 600px) {
+  html[data-sky-page="chapter"] .preview-masthead { background-size: auto, auto, auto 245%; }
+}
+.preview-masthead:focus-visible { outline: 3px solid #ffd4a0; outline-offset: -4px; }
+body.ew-site-theme .site-header {
+  background: linear-gradient(#3c5447, #34493e) !important;
+  min-height: 0 !important;
+  border-color: #b4a07545 !important;
+}
+body.ew-site-theme main.chapter, body.ew-site-theme main#main,
+body.ew-site-theme #root main, body.ew-prelude-page main, body.ew-angels-page main, body.ew-site-theme main#collectible-cards {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+body.ew-site-theme img[src*="earth-wakens-silver-wordmark"],
+body.ew-site-theme img[src*="earthwakens-logo-transparent"],
+body.ew-site-theme .site-header a.brand,
+body.ew-site-theme footer a:has(img[src*="earth-wakens-silver-wordmark"]) {
+  display: none !important;
+}
+@media (max-width: 600px) {
+ .preview-masthead { background-size: auto, auto 245%; background-position: center, center top; }
+}
+</style></body>
 </html>

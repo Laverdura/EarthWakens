@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-book-layout="chapter"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prelude — Earth Wakens</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="static/story-pages.css"><style id="ew-prelude-imagination-20261023">
+<!doctype html><html id="earth-wakens-chapter-preview" data-sky-page="chapter" lang="en" data-book-layout="chapter"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prelude — Earth Wakens</title><link rel="icon" href="https://earthwakens.com/favicon.svg"><link rel="stylesheet" href="static/story-pages.css"><style id="ew-prelude-imagination-20261023">
 .ew-prelude-chapter-link{display:inline-block;margin:6px 0;padding:10px 0;color:#e6d4a6;text-underline-offset:5px}
 .ew-prelude-emphasis{color:#e6d4a6;font-size:1.35em;font-style:italic;text-align:center;margin:30px 0}
 .ew-prelude-background{margin:24px 0;padding:15px 18px;border:1px solid #71849966;border-radius:4px;background:#ffffff03}
@@ -189,9 +189,22 @@ html body.ew-site-theme.ew-prelude-page .prelude-artwork-callout .fissure-artwor
   white-space: normal;
 }
 </style>
-</head><body class="ew-site-theme ew-prelude-page"><nav class="ew-local-top-nav" aria-label="Home"><a href="index.html">Home</a></nav>
+</head><body class="ew-site-theme ew-prelude-page"><div class="chapter-banner"><a class="preview-masthead" href="index.html" aria-label="Earth Wakens home"><strong>Earth Wakens</strong><span>TO EXISTENCE AND THE SPIRITUAL REALM</span></a><nav class="chapter-banner-nav" aria-label="Chapters"><a href="story-introduction.html">Prelude</a><a href="story.html#earth">Earth</a><a href="story.html#living-world">The Living World</a><a href="story.html#earth-spirit">The Earth Spirit</a><a href="story.html#emergence">The Emergence</a><a href="angels.html">What About Angels?</a><a href="story.html#fissure">The Fissure</a></nav><a class="corner-home" href="index.html">Home</a></div><script>
+(() => {
+  const links = document.querySelectorAll(".chapter-banner-nav a");
+  function markChapter() {
+    for (const link of links) {
+      const active = link.pathname === location.pathname && link.hash === (location.hash === "#earth-wakens" ? "#emergence" : location.hash);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  markChapter();
+  window.addEventListener("hashchange", markChapter);
+})();
+</script>
 <header class="site-header">
-  <a class="brand" href="index.html" aria-label="Earth Wakens home"><img src="static/earth-wakens-silver-wordmark.png" alt="Earth Wakens" width="505" height="168"></a>
+  
   <button class="menu-toggle" type="button" aria-controls="prelude-chapters" aria-expanded="false">Chapters <span aria-hidden="true">☰</span></button>
   <nav id="prelude-chapters" aria-label="Chapter navigation">
     <div class="prelude-nav-row">
@@ -199,7 +212,7 @@ html body.ew-site-theme.ew-prelude-page .prelude-artwork-callout .fissure-artwor
       <a href="story.html#earth">Earth</a>
       <a href="story.html#living-world">The Living World</a>
       <a href="story.html#earth-spirit">The Earth Spirit</a>
-      <a href="story.html#earth-wakens">Earth Wakens</a>
+      <a href="story.html#emergence">The Emergence</a>
     </div>
     <div class="prelude-nav-row prelude-nav-final-row">
       <a href="angels.html">Angels in the Realm</a>
@@ -216,7 +229,7 @@ html body.ew-site-theme.ew-prelude-page .prelude-artwork-callout .fissure-artwor
   });
 </script><main>
 <div class="chapter-heading prelude-chapter-heading"><p class="eyebrow">Earth Wakens · The Prelude</p><h1>Prelude</h1></div>
-<blockquote class="prelude-artwork-callout"><span class="fissure-artwork-line"><span>Roots become hands. Twigs become bones, limbs are arms. And the emergence of the Earth Spirit is to follow.</span></span></blockquote><section class="chapters" id="chapters"><h3>Read the story</h3><section class="ew-read-chapters"><h3>Begin with the six chapters</h3><p>Follow the story in order. These links open the chapters.</p><nav aria-label="Read the story in chapter order"><ol class="ew-journey-chapters" role="list"><li><a class="prelude-landing-button" href="story.html#earth">Earth</a><p>Earth before any life. From a lifeless rock to The Living World.</p></li><li><a class="prelude-landing-button" href="story.html#living-world">The Living World</a><p>The essence of life. Growing, evolving, giving birth to, then dying and decaying and returning to the earth.</p></li><li><a class="prelude-landing-button" href="story.html#earth-spirit">The Earth Spirit</a><p>A lifeless Earth, which became a Living World which had waited over billions of years to waken.</p></li><li><a class="prelude-landing-button" href="story.html#earth-wakens">Earth Wakens</a><p>The Earth wakens realizing its imprisoned spirit is trapped in physical form. Wanting to attain The Spiritual Realm.</p></li><li><a class="prelude-landing-button" href="angels.html">Angels in the Realm</a><p>Angels are difficult to describe, so we often give them human form through anthropomorphism. If we imagine their role in physical terms, they are like a gel, the force that holds everything in the Spiritual Realm together.</p></li><li><a class="prelude-landing-button" href="story.html#fissure">The Fissure</a><p>The Earth Spirit has to preserve the union that it has with the spiritual realm. To do that, it must keep its physical form while holding on to what it came to understand as an immortal being through its experience of infinity, immortality, and the depths of the spiritual part of existence.</p></li></ol></nav></section></section><nav aria-label="Explore the story and game"><ul class="ew-info-links"><li><a href="game-spirit.html">Spirit Realm cards</a></li><li><a href="game-earth-spirit.html">Earth Spirit cards</a></li><li><a href="game-stop.html">Stop cards</a></li><li><a href="game.html#collectible-cards">Collectible cards</a></li></ul></nav>
+<blockquote class="prelude-artwork-callout"><span class="fissure-artwork-line"><span>Roots become hands. Twigs become bones, limbs are arms. And the emergence of the Earth Spirit is to follow.</span></span></blockquote><section class="chapters" id="chapters"><h3>Read the story</h3><section class="ew-read-chapters"><h3>Begin with the six chapters</h3><p>Follow the story in order. These links open the chapters.</p><nav aria-label="Read the story in chapter order"><ol class="ew-journey-chapters" role="list"><li><a class="prelude-landing-button" href="story.html#earth">Earth</a><p>Earth before any life. From a lifeless rock to The Living World.</p></li><li><a class="prelude-landing-button" href="story.html#living-world">The Living World</a><p>The essence of life. Growing, evolving, giving birth to, then dying and decaying and returning to the earth.</p></li><li><a class="prelude-landing-button" href="story.html#earth-spirit">The Earth Spirit</a><p>A lifeless Earth, which became a Living World which had waited over billions of years to waken.</p></li><li><a class="prelude-landing-button" href="story.html#emergence">The Emergence</a><p>The Earth wakens realizing its imprisoned spirit is trapped in physical form. Wanting to attain The Spiritual Realm.</p></li><li><a class="prelude-landing-button" href="angels.html">Angels in the Realm</a><p>Angels are difficult to describe, so we often give them human form through anthropomorphism. If we imagine their role in physical terms, they are like a gel, the force that holds everything in the Spiritual Realm together.</p></li><li><a class="prelude-landing-button" href="story.html#fissure">The Fissure</a><p>The Earth Spirit has to preserve the union that it has with the spiritual realm. To do that, it must keep its physical form while holding on to what it came to understand as an immortal being through its experience of infinity, immortality, and the depths of the spiritual part of existence.</p></li></ol></nav></section></section><nav aria-label="Explore the story and game"><ul class="ew-info-links"><li><a href="https://earthwakens.com/game-spirit.html">Spirit Realm cards</a></li><li><a href="https://earthwakens.com/game-earth-spirit.html">Earth Spirit cards</a></li><li><a href="https://earthwakens.com/game-stop.html">Stop cards</a></li><li><a href="game.html#collectible-cards">Collectible cards</a></li></ul></nav>
 <div class="ew-prelude-short"><p>The Spiritual Realm is Existence itself—everything that exists, from a lifeless rock to a living being. If it exists, it has a spirit with no location or spatial dimension.</p>
 <p>Imagine roots gathering into a body, with bark for skin, moss for tissue, and vine-like fingers reaching through the soil. This is The Earth Spirit: a genderless being emerging from The Living World and becoming aware of its connection to Existence.</p>
 <p>It experiences union with The Spiritual Realm while remaining alive. Yet its physical form cannot last forever. Its longing to preserve that union leads toward the Fissure.</p>
@@ -264,7 +277,7 @@ html body.ew-site-theme.ew-prelude-page .prelude-artwork-callout .fissure-artwor
 <p>The Earth Spirit has reached its nirvana. There is nothing more it could want, only the desire never to lose what it has found. It wants to remain this amazing living being while experiencing the infinite and eternity. Its longing for immortality grows from wanting to preserve both.</p>
 <p>Yet the earthly part of itself, which it loves, remains something it does not fully understand. A root can wither. A limb can break. Its living form must eventually die. What becomes of their union then? This uncertainty gives rise to insecurity: the fear of losing the completeness it experiences within The Spiritual Realm.</p>
 <p>In the Earth Wakens chapter, the changing illustrations carry that experience forward. Wooden doors fade into iron-reinforced doors as The Earth Spirit’s awareness grows. Its reaching hands express the longing to preserve a boundless experience through a living body that cannot last forever.</p>
-<p><a class="ew-prelude-chapter-link" href="story.html#earth-wakens">Experience Earth Wakens →</a></p></section>
+<p><a class="ew-prelude-chapter-link" href="story.html#emergence">Experience The Emergence →</a></p></section>
 <section id="toward-the-fissure"><h2>Toward the Fissure</h2>
 <p>In Jewish mourning, the tearing of a garment—or, in some communities, a ribbon—expresses grief for someone close. I draw on that image of tearing to give meaning to the Fissure in this story.</p>
 <p>The possibility of losing its living union with The Spiritual Realm feels like a tearing within The Earth Spirit—a grief for a loss that has not yet happened. So powerful is its desire to preserve that union that it divides itself into two beings: woman and man. This is the Fissure.</p>
@@ -276,4 +289,172 @@ html body.ew-site-theme.ew-prelude-page .prelude-artwork-callout .fissure-artwor
 <p>Bring your own beliefs, questions, and imagination. As you move through the story and its illustrations, picture yourself as that being of roots, bark, and moss—alive within the earth, reaching toward the infinite.</p></section>
 </details><h3 id="reading-picture">Reading the pictures</h3>
 <p>The illustrations invite you to imagine yourself as a Earth Spirit. No single image can appear to illustrate existence itself. The Spiritual Realm is conveyed through The Earth Spirit’s experience of connection, completeness, and allowing to preserve the experience while remaining in its physical alive form.</p>
-<p><strong>Read the story before you play—that is the first rule of the game.</strong></p><p class="ew-prelude-source">References behind the imagery: <a href="https://science.nasa.gov/earth/earth-observatory/saving-a-forest-of-one-151022/" target="_blank" rel="noopener noreferrer">Pando</a> · <a href="https://reformjudaism.org/beliefs-practices/lifecycle-rituals/death-mourning/preparing-jewish-funeral-guide" target="_blank" rel="noopener noreferrer">the mourning custom of tearing</a> · <a href="https://ramakrishna.org/theultimatereality.html" target="_blank" rel="noopener noreferrer">Brahman and existence</a> · <a href="https://plato.stanford.edu/archives/fall2025/entries/spinoza/" target="_blank" rel="noopener noreferrer">Spinoza, G‑d, and Nature</a> · <a href="https://humanorigins.si.edu/evidence/genetics" target="_blank" rel="noopener noreferrer">common ancestry</a> · <a href="https://www.nhm.ac.uk/discover/convergent-evolution.html" target="_blank" rel="noopener noreferrer">convergent evolution</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5031655/" target="_blank" rel="noopener noreferrer">parthenogenesis and automixis</a>. The Earth Spirit’s body, its wakening, and the Fissure belong to the mythology of Earth Wakens. The comparisons offer imagery for the story.</p><p><a href="index.html">← Back to Earth Wakens</a></p><section class="ew-landing-intro"><h2>Earth Wakens · The Card Game — coming soon</h2><p>Read the story of the Earth Spirit before playing the game.</p><p>Card previews, game details, and ordering information will be added here as the game develops.</p><p>For more information: <a href="mailto:earthwakens@gmail.com">earthwakens@gmail.com</a></p></section></main><footer><span style="color: #e7e6e2; font-size: 2em">© 2026 Larry Holtzman · Earth Wakens</span></footer></body></html>
+<p><strong>Read the story before you play—that is the first rule of the game.</strong></p><p class="ew-prelude-source">References behind the imagery: <a href="https://science.nasa.gov/earth/earth-observatory/saving-a-forest-of-one-151022/" target="_blank" rel="noopener noreferrer">Pando</a> · <a href="https://reformjudaism.org/beliefs-practices/lifecycle-rituals/death-mourning/preparing-jewish-funeral-guide" target="_blank" rel="noopener noreferrer">the mourning custom of tearing</a> · <a href="https://ramakrishna.org/theultimatereality.html" target="_blank" rel="noopener noreferrer">Brahman and existence</a> · <a href="https://plato.stanford.edu/archives/fall2025/entries/spinoza/" target="_blank" rel="noopener noreferrer">Spinoza, G‑d, and Nature</a> · <a href="https://humanorigins.si.edu/evidence/genetics" target="_blank" rel="noopener noreferrer">common ancestry</a> · <a href="https://www.nhm.ac.uk/discover/convergent-evolution.html" target="_blank" rel="noopener noreferrer">convergent evolution</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5031655/" target="_blank" rel="noopener noreferrer">parthenogenesis and automixis</a>. The Earth Spirit’s body, its wakening, and the Fissure belong to the mythology of Earth Wakens. The comparisons offer imagery for the story.</p><p><a href="index.html">← Back to Earth Wakens</a></p><section class="ew-landing-intro"><h2>Earth Wakens · The Card Game — coming soon</h2><p>Read the story of the Earth Spirit before playing the game.</p><p>Card previews, game details, and ordering information will be added here as the game develops.</p><p>For more information: <a href="mailto:earthwakens@gmail.com">earthwakens@gmail.com</a></p></section></main><footer><span style="color: #e7e6e2; font-size: 2em">© 2026 Larry Holtzman · Earth Wakens</span></footer><style>
+#earth-wakens-chapter-preview, #earth-wakens-chapter-preview body.ew-site-theme {
+  background: #23362c !important;
+}
+#earth-wakens-chapter-preview body.ew-site-theme {
+  background-image:
+    radial-gradient(ellipse at 85% 15rem, #59726563, transparent 38rem),
+    radial-gradient(ellipse at 0% 27rem, #98704438, transparent 34rem),
+    linear-gradient(#3c5447 0, #30493b 24rem, #23362c 62rem) !important;
+  background-repeat: no-repeat !important;
+}
+.preview-masthead {
+  position: relative; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: .55rem;
+  min-height: clamp(110px, 20vw, 290px); padding: 1.85rem 1rem 1rem;
+  background:
+    linear-gradient(180deg, transparent 12%, #352a252e 49%, #425548aa 76%, #3c5447 100%),
+    url("static/earth-wakens-landing-backdrop.webp") center top / 100% auto no-repeat;
+  color: #fff8ee !important; text-decoration: none !important; text-align: center;
+  text-shadow: 0 2px 5px #191a16;
+}
+.preview-masthead strong { font: 800 clamp(2rem, 8vw, 7rem)/.99 Arial, sans-serif; letter-spacing: .06em; }
+.preview-masthead span { font: 700 clamp(.58rem, 1.6vw, 1.25rem)/1.2 Arial, sans-serif; letter-spacing: .1em; }
+html[data-sky-page="chapter"] .preview-masthead {
+  background-image:
+    linear-gradient(180deg, #ffbe5b14, #ffe1a30a 17%, transparent 34%),
+    linear-gradient(180deg, transparent 19%, #49393226 43%, #48564888 68%, #405449e6 91%, #3c5447 100%),
+    url("static/earth-wakens-landing-backdrop.webp");
+  background-position: center, center, center top;
+  background-size: auto, auto, 100% auto;
+}
+
+#earth-wakens-chapter-preview[data-sky-page="chapter"] a:is([href="index.html"], [href="./index.html"]):not(.preview-masthead, .brand, :has(img)) {
+  display: inline-flex !important; align-items: center; justify-content: center;
+  height: 27.2px; min-height: 27.2px; padding: 0 .85rem !important; border-radius: 999px !important;
+  border: 1px solid #ffeed194 !important;
+  color: #fff8ee !important; text-decoration: none !important;
+  background: linear-gradient(180deg, #fff4db77, #ffecd324 23%, #fff2d215 53%, #7a321920 57%, #ffdb9122 90%, #fff0bd7a) !important;
+  backdrop-filter: blur(.55px) saturate(1.08);
+  box-shadow: inset 0 1px 1px #fff9, inset 0 -1px 2px #421a1640, 0 1px 2px #29150c45 !important;
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] a:is([href="index.html"], [href="./index.html"]):not(.preview-masthead, .brand, :has(img)):hover {
+  filter: brightness(1.16);
+}
+
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner {
+  position: relative;
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .preview-masthead {
+  min-height: clamp(220px, 40vw, 580px);
+  color: #fff !important;
+  background-image:
+    linear-gradient(180deg, #ffbe5b14, #ffe1a30a 17%, transparent 34%),
+    linear-gradient(180deg, transparent 14%, #49393226 30%, #485648b3 46%, #3c5447 58%, #3c5447 100%),
+    url("static/earth-wakens-landing-backdrop.webp");
+}
+
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner {
+  display: grid; align-content: center; min-height: clamp(220px, 40vw, 580px);
+  background:
+    linear-gradient(180deg, #ffbe5b14, #ffe1a30a 17%, transparent 34%),
+    linear-gradient(180deg, transparent 14%, #49393226 30%, #485648b3 46%, #3c5447 58%, #3c5447 100%),
+    url("static/earth-wakens-landing-backdrop.webp") center top / 100% auto no-repeat;
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner .preview-masthead {
+  min-height: 0; background: none; padding: 0 1rem;
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner-nav {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: .32rem clamp(.6rem, 1.8vw, 1.65rem);
+  margin: .95rem auto 0; padding: 0 .9rem;
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner-nav a {
+  display: inline-flex; align-items: center; min-height: 32px;
+  color: #fff !important; font-weight: 700; font-size: clamp(.77rem, 1.25vw, 1rem);
+  text-decoration: none; text-shadow: 0 1px 4px #151b16;
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner-nav a:is(:hover,[aria-current]) {
+  text-decoration: underline; text-underline-offset: .26em;
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .site-header,
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .ew-local-top-nav {
+  display: none !important;
+}
+@media (max-width: 600px) {
+  #earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner {
+    background-size: auto, auto, auto 130%; padding-top: 2.6rem; padding-bottom: .7rem;
+  }
+  #earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner-nav { margin-top: .65rem; }
+}
+
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner .preview-masthead :is(strong, span) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .preview-masthead span {
+  display: flex; align-items: center; justify-content: center; gap: .75em;
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .preview-masthead span::before,
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .preview-masthead span::after {
+  content: ""; width: clamp(12px, 4.4vw, 68px); height: 3px; flex: none;
+  background: linear-gradient(90deg, #ffffff25, #fff);
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .preview-masthead span::after {
+  transform: scaleX(-1);
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] a:is([href="index.html"], [href="./index.html"]):not(.corner-home, .preview-masthead) {
+  display: none !important;
+}
+
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner .preview-masthead {
+  transform: translateY(-30px);
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner-nav {
+  transform: translateY(25px);
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] body main {
+  position: relative; margin-top: calc(-1 * clamp(24px, 10.5vw, 145px)) !important;
+}
+@media (max-width: 600px) {
+  #earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner {
+    min-height: 310px; padding-bottom: 2.35rem;
+  }
+  #earth-wakens-chapter-preview[data-sky-page="chapter"] body main { margin-top: -24px !important; }
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] .chapter-banner > .corner-home {
+  position: absolute; top: .85rem; left: clamp(.85rem, 2.6vw, 2rem); z-index: 2;
+}
+#earth-wakens-chapter-preview[data-sky-page="chapter"] main :is(h1, .eyebrow, .chapter-kicker, .kicker) {
+  color: #fff !important;
+}
+@media (max-width: 600px) {
+  #earth-wakens-chapter-preview[data-sky-page="chapter"] .preview-masthead {
+    background-size: auto, auto, auto 130%;
+  }
+}
+html[data-sky-page="chapter"] .ew-local-top-nav {
+  background: #3c5447 !important;
+  border-top-color: transparent !important;
+  box-shadow: none !important;
+}
+html[data-sky-page="chapter"] body.ew-site-theme .site-header {
+  border-top-color: transparent !important;
+}
+@media (max-width: 600px) {
+  html[data-sky-page="chapter"] .preview-masthead { background-size: auto, auto, auto 245%; }
+}
+.preview-masthead:focus-visible { outline: 3px solid #ffd4a0; outline-offset: -4px; }
+body.ew-site-theme .site-header {
+  background: linear-gradient(#3c5447, #34493e) !important;
+  min-height: 0 !important;
+  border-color: #b4a07545 !important;
+}
+body.ew-site-theme main.chapter, body.ew-site-theme main#main,
+body.ew-site-theme #root main, body.ew-prelude-page main, body.ew-angels-page main, body.ew-site-theme main#collectible-cards {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+body.ew-site-theme img[src*="earth-wakens-silver-wordmark"],
+body.ew-site-theme img[src*="earthwakens-logo-transparent"],
+body.ew-site-theme .site-header a.brand,
+body.ew-site-theme footer a:has(img[src*="earth-wakens-silver-wordmark"]) {
+  display: none !important;
+}
+@media (max-width: 600px) {
+ .preview-masthead { background-size: auto, auto 245%; background-position: center, center top; }
+}
+</style></body></html>
