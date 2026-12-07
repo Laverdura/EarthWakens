@@ -42,6 +42,8 @@ const files=[
   "static/earth-wakens-landing-art.webp",
   "static/earth-wakens-landing-backdrop.webp",
   "static/earth-wakens-other-pages.webp",
+  "static/earth-wakens-iphone-sky.webp",
+  "static/earth-wakens-iphone-landscape.webp",
   "static/earth-wakens-chapter-theme.css",
   "static/earth-wakens-silver-wordmark.png",
   "static/earthwakens-logo-transparent.png",
