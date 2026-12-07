@@ -280,6 +280,8 @@ body { min-height: 100vh; background: #2b3a2e; }
 /* Clear glass reference: slim visible bevel, full touch target. */
 @media (max-width: 600px) {
   .iphone-page .pill { min-width: 0; width: fit-content; padding-inline: .72em; }
+  .iphone-page .pill { white-space: nowrap; }
+  .iphone-page .pill[href$="#earth-spirit"] { font-size: clamp(8px, 2.55vw, 1rem); letter-spacing: 0; padding-inline: .35em; }
   .iphone-page .pill::before {
     inset: 50% 0 auto; height: 1.72em; transform: translateY(-50%);
     border: 1px solid #ffffff85;
