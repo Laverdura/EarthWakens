@@ -59,7 +59,6 @@ const files=[
   "static/portfolio/golden-emergence.webp",
   "static/portfolio/roots-and-shutters.jpg",
   "static/landing-refresh/landing.css",
-  "static/landing-refresh/earth-wakens-background.jpg",
   "static/landing-refresh/portfolio-lock.png",
   "static/nature-root-fingers-20261024.png",
   "static/nature-root-hand-base-20261024.jpeg",
