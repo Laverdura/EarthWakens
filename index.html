@@ -324,11 +324,33 @@ body { min-height: 100vh; background: #2b3a2e; }
   }
 }
 @media (width > 760px) {
-  .page nav { padding-top: 2.2rem; }
+  .page nav { padding-top: calc(1.1rem + 20px); }
+  .page nav .pill {
+    transform: translateY(-10px);
+    border: 1px solid #ffffff85;
+    background: linear-gradient(180deg, #ffffff30, transparent 34%, transparent 72%, #ffffff20);
+    box-shadow: inset 0 1px 2px #ffffffb0, inset 0 -1px 2px #ffffff80, 0 1px 2px #0006;
+  }
+  .hero-title p::before, .hero-title p::after {
+    content: ""; flex: none; width: 4.3cqw; height: .27cqw;
+    background: linear-gradient(90deg, #ffffff26, #fff);
+    clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  }
+  .hero-title p::after { transform: scaleX(-1); }
   .page .game-caption strong { transform: translateX(2.2cqw); }
   .page .spirit-caption { transform: translate(13cqw, 1.15cqw); }
 }
 
+
+.desktop-hero-intro { display: none; }
+@media (width > 760px) {
+  .desktop-hero-intro {
+    display: grid; justify-items: center; gap: .14em;
+    margin: .95cqw auto 0; color: #fff;
+    font-size: 1.43cqw; line-height: 1.15; font-style: italic;
+    font-weight: 650; letter-spacing: .025em; text-shadow: inherit;
+  }
+}
 </style>
 </head>
 <body>
@@ -347,7 +369,11 @@ body { min-height: 100vh; background: #2b3a2e; }
 <rect x="0.8700000" y="0.0290381" width="0.1050000" height="0.0435572"/><rect x="0" y=".072595" width="1" height=".185118"/><rect x=".029" y=".90" width=".191" height=".079"/><rect x=".569" y=".639" width=".177" height=".045"/></clipPath></defs></svg>
   <div class="hero">
     <img class="phone-art" src="static/earth-wakens-desktop-final.webp" width="2048" height="941" alt="">
-    <header class="hero-title"><h1>Earth Wakens</h1><p>TO EXISTENCE AND THE SPIRITUAL REALM</p></header>
+    <header class="hero-title"><h1>Earth Wakens</h1><p>TO EXISTENCE AND THE SPIRITUAL REALM</p><div class="desktop-hero-intro">
+      <span>Play the <strong>Card Game</strong> after reading the story.</span>
+      <span>The Spiritual Realm and Existence are one and the same.</span>
+      <span>Everything that exists has a spirit, even a rock.</span>
+    </div></header>
     <a class="game" href="game.html" aria-label="The Card Game — Collect Spirit Cards"><span class="game-caption"><strong>THE CARD GAME</strong><span class="spirit-caption">Collect Spirit Cards</span></span></a>
   </div>
   <a class="phone-game" href="game.html"><strong>The Card Game</strong><span>Collect Spirit Cards</span></a>
