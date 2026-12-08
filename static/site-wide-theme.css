@@ -793,3 +793,15 @@ html[data-book-chapter="earth-spirit"] .reading .earth-spirit-form-callout {
   text-transform: none;
   text-wrap: balance;
 }
+
+/* Landing master: warm bright sky, continuous dark green reading surface. */
+html:root,html:root[data-book-chapter]{background:#111815!important;--book-ink:#fff5eb;--book-silver:#fff8ee;--book-muted:#d4d9ce;--book-link:#f2e5c9;--book-rule:#a5ad9b80;--book-control:linear-gradient(180deg,#ffffffa6 0%,#ffffff47 12%,#ffffff0a 39%,#00000030 58%,#ffffff06 75%,#ffffff2b 90%,#ffffff5c 100%)}
+html body.ew-site-theme.ew-site-theme.ew-site-theme.ew-site-theme{background:#111815!important;--bg:#111815;--panel:#202b24;--surface:#202b24;--book-control:linear-gradient(180deg,#ffffffa6 0%,#ffffff47 12%,#ffffff0a 39%,#00000030 58%,#ffffff06 75%,#ffffff2b 90%,#ffffff5c 100%)}
+html body.ew-site-theme.ew-site-theme :is(.chapter-banner,.preview-masthead,.portfolio-header){background:none!important}
+html body.ew-site-theme.ew-site-theme :is(.chapter-banner,body > .preview-masthead,.portfolio-header){position:relative;isolation:isolate}
+html body.ew-site-theme.ew-site-theme :is(.chapter-banner,body > .preview-masthead,.portfolio-header)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 30%,#111815 100%),url("earth-wakens-landing-backdrop.webp") center top/cover no-repeat!important;opacity:1!important}
+html body.ew-site-theme.ew-site-theme .preview-masthead{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(100px,19vw,240px);text-align:center;color:#fff8ee!important;text-shadow:0 2px 6px #000b}
+html body.ew-site-theme.ew-site-theme .preview-masthead strong{font-family:Arial,sans-serif;font-weight:700;letter-spacing:.065em;color:#fff8ee!important}
+html body.ew-site-theme.ew-site-theme.ew-site-theme.ew-site-theme :is(.chapter-banner-nav a,.corner-home,.site-header nav a,.deck-nav a,.page-back,.page-turn a,.ew-info-links a,.ew-prelude-chapter-link,.menu-toggle,.button,.chapter-buttons a,.chapter-step-links a,body > header nav a){background:var(--book-control)!important;border:1px solid #ffffff80!important;border-radius:999px!important;color:#fff8ee!important;box-shadow:inset 0 2px 3px #ffffff55,0 3px 5px #0008!important;text-shadow:0 1px 2px #000!important;padding:.28em .8em!important;line-height:1.35!important}
+html body.ew-site-theme.ew-site-theme .site-header::before{background:none!important}
+html body.ew-site-theme.ew-site-theme .chapter-banner-nav{flex-wrap:wrap}
