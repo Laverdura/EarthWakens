@@ -306,6 +306,12 @@ body { min-height: 100vh; background: #2b3a2e; }
  .iphone-contact img { mask-image:linear-gradient(transparent,#000 34%,#000 70%,transparent); }
 }
 
+
+/* Mobile navigation: expand row spacing symmetrically, keeping surrounding artwork fixed. */
+@media (max-width:600px) {
+  .iphone-page nav { --row-shift: clamp(16.4px, 5.4325vw, 32.8px); position: relative; top: calc(-1 * var(--row-shift)); margin-bottom: calc(-2 * var(--row-shift)); padding-inline: clamp(12px, 4.1vw, 25px); }
+  .iphone-page nav ol { width: 100%; margin-inline: auto; gap: calc(.52rem + var(--row-shift) * 2 / 7); }
+}
 </style>
 </head>
 <body>
