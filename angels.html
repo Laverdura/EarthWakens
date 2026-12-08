@@ -266,5 +266,26 @@ body.ew-site-theme footer a:has(img[src*="earth-wakens-silver-wordmark"]) {
 @media (max-width: 600px) {
  .preview-masthead { background-size: auto, auto 245%; background-position: center, center top; }
 }
-</style></body>
+</style>
+<style id="ew-landing-background-match-20261208">
+html#earth-wakens-chapter-preview[data-sky-page="chapter"],
+html#earth-wakens-chapter-preview[data-sky-page="chapter"] body.ew-site-theme.ew-site-theme.ew-site-theme {
+ background: #1a1c18 !important;
+}
+html#earth-wakens-chapter-preview[data-sky-page="chapter"] body.ew-site-theme .chapter-banner {
+ background: linear-gradient(to bottom, transparent 0%, transparent 18%, #1a1c1833 38%, #1a1c18bb 70%, #1a1c18 100%), url("static/earth-wakens-landing-backdrop.webp") center top / cover no-repeat !important;
+}
+html#earth-wakens-chapter-preview[data-sky-page="chapter"] body.ew-site-theme .chapter-banner .preview-masthead,
+html#earth-wakens-chapter-preview[data-sky-page="chapter"] body.ew-site-theme :is(main, #root, .chapter-heading, .reading, .image-reading, .home-intro, footer, .ew-local-top-nav) {
+ background: transparent !important;
+}
+@media(max-width:600px){
+ html#earth-wakens-chapter-preview[data-sky-page="chapter"],
+ html#earth-wakens-chapter-preview[data-sky-page="chapter"] body.ew-site-theme.ew-site-theme.ew-site-theme {background:#111815 !important;}
+ html#earth-wakens-chapter-preview[data-sky-page="chapter"] body.ew-site-theme .chapter-banner {
+ background:linear-gradient(to bottom,transparent 0%,transparent 18%,#11181533 38%,#111815bb 70%,#111815 100%),url("static/earth-wakens-landing-backdrop.webp") center top / auto 130% no-repeat !important;
+ }
+}
+</style>
+</body>
 </html>
