@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.svg">
 <style>
 * { box-sizing: border-box; }
-html { color-scheme: dark; --backdrop: url("static/earth-wakens-landing-backdrop.webp"); }
+html { color-scheme: dark; --backdrop: url("static/earth-wakens-desktop-final.webp"); }
 body { margin: 0; background: #171912; color: #fff5eb; font-family: Arial, sans-serif; }
 a { color: inherit; }
 a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
@@ -276,12 +276,46 @@ body { min-height: 100vh; background: #2b3a2e; }
     color: #fff; font-size: .79rem;
   }
 }
+@media (width > 600px) {
+  body, main.page, .page nav, .page > .contact, .page .phone-game {
+    background: #1a1c18;
+  }
+  .below-chapter-art::before { content: none; }
+}
+@media (width > 760px) {
+}
 
+@media (width > 600px) {
+  .game-caption strong, .phone-game strong {
+    text-decoration: none;
+    text-shadow: 0 .13em .04em #141d19, 0 .21em .3em #101712, 0 0 .45em #fff7db75;
+  }
+}
+@media (width > 760px) {
+  .game { inset: 63.8% auto auto 57.2%; min-width: 26.5%; padding: .12cqw 1cqw .72cqw 0; }
+  .game-caption { position: relative; inset: auto; }
+  .game-caption strong { position: relative; display: block; width: max-content; }
+  .spirit-caption {
+    position: relative; isolation: isolate; display: block; width: max-content;
+    margin-top: calc(.3cqw + 5px); font-size: 1.95cqw; font-weight: 400; letter-spacing: .13em;
+    line-height: 1.12; color: #effaf1; text-shadow: 0 1px 3px #1e3830, 0 0 .65em #daffedaf;
+  }
+  .spirit-caption::before {
+    content: ""; position: absolute; z-index: -1; inset: -1.05cqw -2.3cqw;
+    background:
+      radial-gradient(ellipse at 31% 49%, #deffeb68, transparent 57%),
+      radial-gradient(ellipse at 63% 62%, #95d8c060, transparent 62%),
+      radial-gradient(ellipse at 76% 34%, #d9ffe958, transparent 53%);
+    filter: blur(.43cqw); transform: rotate(-5deg); pointer-events: none;
+  }
+}
+@media (600px < width <= 760px) {
+  .page .game { display: none; }
+  .phone-game span { color: #effaf1; text-shadow: 0 0 .5em #d9ffe99c; }
+}
 /* Clear glass reference: slim visible bevel, full touch target. */
 @media (max-width: 600px) {
   .iphone-page .pill { min-width: 0; width: fit-content; padding-inline: .72em; }
-  .iphone-page .pill { white-space: nowrap; }
-  .iphone-page .pill[href$="#earth-spirit"] { font-size: clamp(8px, 2.55vw, 1rem); letter-spacing: 0; padding-inline: .35em; }
   .iphone-page .pill::before {
     inset: 50% 0 auto; height: 1.72em; transform: translateY(-50%);
     border: 1px solid #ffffff85;
@@ -289,39 +323,20 @@ body { min-height: 100vh; background: #2b3a2e; }
     box-shadow: inset 0 1px 2px #ffffffb0, inset 0 -1px 2px #ffffff80, 0 1px 2px #0006;
   }
 }
-
-/* Approved slim convex glass — mobile only */
-@media (max-width:600px) {
- .iphone-page nav li { grid-template-columns:minmax(0,42%) minmax(0,1fr); column-gap:clamp(8px,2.5vw,16px); }
- .iphone-page .pill, .iphone-page .pill[href$="#earth-spirit"] {
- font-size:clamp(8px,2.65vw,1rem); letter-spacing:.015em; padding-inline:.65em; white-space:nowrap; }
- .iphone-page .pill::before {
- height:2.05em; border-radius:999px; border:1px solid #ffffff80;
- background:linear-gradient(180deg,#ffffffa6 0%,#ffffff47 12%,#ffffff0a 39%,#00000030 58%,#ffffff06 75%,#ffffff2b 90%,#ffffff5c 100%);
- box-shadow:0 3px 5px #0008;
- }
- .iphone-page .pill::after { content:""; position:absolute; z-index:-1; pointer-events:none; top:calc(50% - .85em); left:6px; right:6px; height:.7em; border-radius:999px; background:linear-gradient(#ffffffd9,transparent); }
- .iphone-header img { mask-image:linear-gradient(#000 65%,transparent 100%); }
- .iphone-contact { background:#111815; }
- .iphone-contact img { mask-image:linear-gradient(transparent,#000 34%,#000 70%,transparent); }
+@media (width > 760px) {
+  .page nav { padding-top: 2.2rem; }
+  .page .game-caption strong { transform: translateX(2.2cqw); }
+  .page .spirit-caption { transform: translate(13cqw, 1.15cqw); }
 }
 
-
-/* Mobile navigation: expand row spacing symmetrically, keeping surrounding artwork fixed. */
-@media (max-width:600px) {
-  .iphone-page nav { --row-shift: clamp(16.4px, 5.4325vw, 32.8px); position: relative; top: calc(-1 * var(--row-shift)); margin-bottom: calc(-2 * var(--row-shift)); padding-inline: clamp(12px, 4.1vw, 25px); }
-  .iphone-page nav ol { width: 100%; margin-inline: auto; gap: calc(.52rem + var(--row-shift) * 2 / 7); }
-}
 </style>
 </head>
 <body>
 <main class="page">
 <div class="scene">
   <img class="art" src="static/earth-wakens-landing-art.webp" alt="">
-  <img class="repair" src="static/earth-wakens-landing-backdrop.webp" alt="">
-  <img class="subtitle-art" src="static/earth-wakens-landing-art.webp" alt="">
+  <img class="repair" src="static/earth-wakens-desktop-final.webp" alt="">
   <img class="contact-art" src="static/earth-wakens-landing-art.webp" alt="">
-  <img class="subtitle-shade" src="data:image/png;base64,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" alt="">
   <div class="sky-shade" aria-hidden="true"></div>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="pill-cutouts" clipPathUnits="objectBoundingBox"><rect x="0.0266667" y="0.0290381" width="0.0775000" height="0.0435572"/>
 <rect x="0.1216667" y="0.0290381" width="0.0633333" height="0.0435572"/>
@@ -331,9 +346,9 @@ body { min-height: 100vh; background: #2b3a2e; }
 <rect x="0.6825000" y="0.0290381" width="0.1691667" height="0.0435572"/>
 <rect x="0.8700000" y="0.0290381" width="0.1050000" height="0.0435572"/><rect x="0" y=".072595" width="1" height=".185118"/><rect x=".029" y=".90" width=".191" height=".079"/><rect x=".569" y=".639" width=".177" height=".045"/></clipPath></defs></svg>
   <div class="hero">
-    <img class="phone-art" src="static/earth-wakens-landing-backdrop.webp" width="2048" height="941" alt="">
+    <img class="phone-art" src="static/earth-wakens-desktop-final.webp" width="2048" height="941" alt="">
     <header class="hero-title"><h1>Earth Wakens</h1><p>TO EXISTENCE AND THE SPIRITUAL REALM</p></header>
-    <a class="game" href="game.html" aria-label="The Card Game — Collect Spirit Cards, featuring the Paranormal card"><span class="game-caption"><strong>THE CARD GAME</strong></span></a>
+    <a class="game" href="game.html" aria-label="The Card Game — Collect Spirit Cards"><span class="game-caption"><strong>THE CARD GAME</strong><span class="spirit-caption">Collect Spirit Cards</span></span></a>
   </div>
   <a class="phone-game" href="game.html"><strong>The Card Game</strong><span>Collect Spirit Cards</span></a>
   <div class="prelude-container"><a class="prelude" href="story-introduction.html">Prelude to the Story</a></div>
