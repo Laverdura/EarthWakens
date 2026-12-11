@@ -189,7 +189,7 @@ html body.ew-site-theme.ew-prelude-page .prelude-artwork-callout .fissure-artwor
   white-space: normal;
 }
 </style>
-</head><body class="ew-site-theme ew-prelude-page"><div class="chapter-banner"><a class="preview-masthead" href="index.html" aria-label="Earth Wakens home"><strong>Earth Wakens</strong><span>TO EXISTENCE AND THE SPIRITUAL REALM</span></a><nav class="chapter-banner-nav" aria-label="Chapters"><a href="story-introduction.html">Prelude</a><a href="story.html#earth">Earth</a><a href="story.html#living-world">The Living World</a><a href="story.html#earth-spirit">The Earth Spirit</a><a href="story.html#emergence">The Emergence</a><a href="angels.html">What About Angels?</a><a href="story.html#fissure">The Fissure</a></nav><a class="corner-home" href="index.html">Home</a></div><script>
+</head><body class="ew-site-theme ew-prelude-page"><div class="chapter-banner"><a class="preview-masthead" href="index.html" aria-label="Earth Wakens home"><strong>Earth Wakens</strong><span>The Prelude</span><img class="portrait-shared-art" src="static/portrait-prelude.webp" width="1130" height="768" alt=""></a><nav class="chapter-banner-nav" aria-label="Chapters"><a href="story-introduction.html">Prelude</a><a href="story.html#earth">Earth</a><a href="story.html#living-world">The Living World</a><a href="story.html#earth-spirit">The Earth Spirit</a><a href="story.html#emergence">The Emergence</a><a href="angels.html">What About Angels?</a><a href="story.html#fissure">The Fissure</a></nav><a class="corner-home" href="index.html">Home</a></div><script>
 (() => {
   const links = document.querySelectorAll(".chapter-banner-nav a");
   function markChapter() {
@@ -484,4 +484,25 @@ html#earth-wakens-chapter-preview[data-sky-page="chapter"] body.ew-site-theme .c
 @media(max-width:600px){html#earth-wakens-chapter-preview[data-sky-page="chapter"] body.ew-site-theme .chapter-banner .preview-masthead strong {font-size:11.44vw!important;} }
 </style>
 <style id="ew-chapter-masthead-offset">html#earth-wakens-chapter-preview[data-sky-page="chapter"] body.ew-site-theme .chapter-banner .preview-masthead {transform:translateY(-5px)!important;}</style>
-</body></html>
+<link rel="stylesheet" href="static/portrait-preview.css"><script>
+(() => {
+ const masthead=document.querySelector('.preview-masthead');
+ const image=masthead.querySelector('.portrait-shared-art');
+ const shell=masthead.parentElement;
+ const deck=document.createElement('a');
+ deck.href='game.html'; deck.className='portrait-shared-deck'; deck.setAttribute('aria-label','The Card Game');
+ shell.append(deck);
+ function place() { deck.style.top=(image.offsetTop+image.offsetHeight*.57)+'px'; }
+ new ResizeObserver(place).observe(image);
+ const labels={"earth": "Earth and Water", "living-world": "To the Living World", "earth-spirit": "The Earth Spirit", "emergence": "To Emergence", "fissure": "To the Fissure"};
+ function pick() {
+   let key=location.hash.slice(1);
+   if(key==='earth-wakens'||key==='spiritual-realm') key='emergence';
+   if(key==='waking-of-humanity'||key==='ai-humanity') key='fissure';
+   if(!labels[key]) key='earth';
+   image.src='static/portrait-'+key+'.webp';
+   masthead.querySelector('span').textContent=labels[key];
+ }
+ if(false) { window.addEventListener('hashchange',pick); pick(); }
+})();
+</script></body></html>

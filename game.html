@@ -231,7 +231,7 @@
 #playing-deck .deck-grid figure > a { display: block; width: 100%; }
 #playing-deck .deck-grid figure > a > img { display: block !important; position: static !important; width: 100% !important; height: auto !important; opacity: 1 !important; visibility: visible !important; }
 #playing-deck button.card-enlarge { background: transparent !important; background-image: none !important; box-shadow: none !important; border: 0 !important; }
-</style><style>.unified-deck .gallery-number{display:block;color:#a8c9ca;font-size:.8rem;margin-bottom:.35rem}.unified-deck>li{min-width:0}.unified-deck .deck-slot{min-height:0;aspect-ratio:63/88;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:.5rem;box-sizing:border-box}.unified-deck{grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))}@media(max-width:480px){.unified-deck{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head><body class="ew-site-theme"><a class="preview-masthead" href="index.html" aria-label="Earth Wakens home"><strong>Earth Wakens</strong><span>TO EXISTENCE AND THE SPIRITUAL REALM</span></a><header><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="game.html">Game</a></nav></header><main id="collectible-cards">
+</style><style>.unified-deck .gallery-number{display:block;color:#a8c9ca;font-size:.8rem;margin-bottom:.35rem}.unified-deck>li{min-width:0}.unified-deck .deck-slot{min-height:0;aspect-ratio:63/88;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:.5rem;box-sizing:border-box}.unified-deck{grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))}@media(max-width:480px){.unified-deck{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head><body class="ew-site-theme"><div class="gallery-portrait-shell"><a class="preview-masthead" href="index.html" aria-label="Earth Wakens home"><strong>Earth Wakens</strong><span>To the Card Game</span><img class="portrait-shared-art" src="static/portrait-cards.webp" width="1130" height="768" alt=""></a></div><header><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="game.html">Game</a></nav></header><main id="collectible-cards">
 <section id="playing-deck" class="playing-deck" aria-labelledby="playing-deck-title"><h1 id="playing-deck-title">52-Card Gallery</h1><p>A working collection inspired by the story of Earth Wakens. Illustrated cards and planned artwork appear together in a single sequence.</p><ul class="deck-grid unified-deck"><li><span class="gallery-number">01</span><div class="deck-slot"><strong>Existence</strong><span>Artwork pending</span></div></li>
 <li><span class="gallery-number">02</span><figure><a href="https://raw.githubusercontent.com/Laverdura/EarthWakens/750edaec7ae5cce30e606fa666f0e3244bf64141/static/cards/playing-deck/power-restored.webp" aria-label="View Power artwork"><img src="https://raw.githubusercontent.com/Laverdura/EarthWakens/750edaec7ae5cce30e606fa666f0e3244bf64141/static/cards/playing-deck/power-restored.webp" alt="Power card artwork" loading="eager" decoding="async"></a><figcaption>Power</figcaption></figure></li>
 <li><span class="gallery-number">03</span><div class="deck-slot"><strong>Chemistry</strong><span>Artwork pending</span></div></li>
@@ -512,4 +512,25 @@ body.ew-site-theme footer a:has(img[src*="earth-wakens-silver-wordmark"]) {
 @media (max-width: 600px) {
  .preview-masthead { background-size: auto, auto 245%; background-position: center, center top; }
 }
-</style></body></html>
+</style><link rel="stylesheet" href="static/portrait-preview.css"><script>
+(() => {
+ const masthead=document.querySelector('.preview-masthead');
+ const image=masthead.querySelector('.portrait-shared-art');
+ const shell=masthead.parentElement;
+ const deck=document.createElement('a');
+ deck.href='game.html'; deck.className='portrait-shared-deck'; deck.setAttribute('aria-label','The Card Game');
+ shell.append(deck);
+ function place() { deck.style.top=(image.offsetTop+image.offsetHeight*.57)+'px'; }
+ new ResizeObserver(place).observe(image);
+ const labels={"earth": "Earth and Water", "living-world": "To the Living World", "earth-spirit": "The Earth Spirit", "emergence": "To Emergence", "fissure": "To the Fissure"};
+ function pick() {
+   let key=location.hash.slice(1);
+   if(key==='earth-wakens'||key==='spiritual-realm') key='emergence';
+   if(key==='waking-of-humanity'||key==='ai-humanity') key='fissure';
+   if(!labels[key]) key='earth';
+   image.src='static/portrait-'+key+'.webp';
+   masthead.querySelector('span').textContent=labels[key];
+ }
+ if(false) { window.addEventListener('hashchange',pick); pick(); }
+})();
+</script></body></html>
