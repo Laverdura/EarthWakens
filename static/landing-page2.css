@@ -1,0 +1,132 @@
+
+.portrait-shared-art, .portrait-shared-deck, .phone-intro-copy { display:none; }
+@media (max-width: 760px) {
+  html#earth-wakens-chapter-preview[data-sky-page] .chapter-banner {
+    display:block; min-height:0; padding:0; background:#151a17;
+  }
+  html#earth-wakens-chapter-preview[data-sky-page] .chapter-banner .preview-masthead,
+  html#earth-wakens-chapter-preview[data-sky-page="gallery"] .preview-masthead {
+    display:block; padding:0; min-height:0; background:none; transform:none;
+  }
+  html#earth-wakens-chapter-preview[data-sky-page] .preview-masthead :is(strong,span) {
+    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+  }
+  html#earth-wakens-chapter-preview[data-sky-page] .preview-masthead .portrait-shared-art {
+    display:block; width:100%; height:auto; max-width:none; margin:0; mask-image:none;
+  }
+  html#earth-wakens-chapter-preview[data-sky-page] .chapter-banner .corner-home { top:auto; bottom:.55rem; z-index:2; }
+  html#earth-wakens-chapter-preview[data-sky-page] .chapter-banner .chapter-banner-nav {
+    transform:none; margin:0; padding:.2rem .75rem 2.65rem; background:#151a17;
+  }
+  html#earth-wakens-chapter-preview[data-sky-page="chapter"] body main { margin-top:0 !important; }
+  .chapter-banner, .gallery-portrait-shell { position:relative; }
+  .portrait-shared-deck {
+    display:block; position:absolute; left:55%; top:0; width:34%; height:44px;
+    transform:translateY(-50%);
+  }
+}
+@media (max-width:600px) {
+  .iphone-header img { mask-image:none; }
+  .phone-intro-copy {
+    display:grid; gap:.3rem; padding:.55rem 1rem .8rem;
+    text-align:center; font-size:clamp(.85rem,3.4vw,1.05rem);
+    line-height:1.35; color:#fff; font-style:italic;
+  }
+}
+
+@media (max-width: 600px) {
+  .iphone-page { background: #1a1c18; }
+  .iphone-page > nav { background: #111815; }
+  .iphone-contact {
+    padding-top: 1.1rem;
+    background: linear-gradient(180deg, #111815 0%, #181c17 45%, #1a1c18 100%);
+  }
+}
+
+@media (max-width: 600px) {
+  .iphone-page nav li { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); }
+  .iphone-page nav .pill {
+    white-space: nowrap;
+    font-size: clamp(.58rem, 2.78vw, .93rem);
+    padding-inline: .64em;
+    text-shadow: 0 1px 2px #000, 0 2px 3px #000b;
+  }
+  .iphone-page nav .pill::before {
+    height: 1.94em;
+    border-color: #dce9e4bd;
+    background: linear-gradient(180deg, #f4fffc35 0%, #afc4bc16 30%, #07211919 51%, #09151070 70%, #e9fff441 100%);
+    box-shadow: inset 0 1px 2px #ffffffe8, inset 0 -2px 3px #dcfff489,
+      0 2px 3px #000c, 0 3px 6px #0007;
+  }
+  .iphone-page nav .pill::after {
+    content: ""; position: absolute; pointer-events: none; z-index: -1;
+    inset: calc(50% - .78em) .50em auto; height: .62em; border-radius: 999px;
+    background: linear-gradient(#ffffffa8, #f5fffb06);
+  }
+}
+
+:root {
+  --glass-pill-fill: linear-gradient(180deg, #ffffff55 0%, #dce8df2e 24%, #ffffff05 47%,
+    #070c0a28 65%, #a7c6b640 91%, #e7fff472 100%);
+  --glass-pill-shading: inset 0 1px 2px #ffffffd9, inset 0 -2px 3px #dbf9e790,
+    0 2px 3px #000b, 0 4px 8px #0006;
+}
+html:root :is(.page nav .pill, .prelude, .chapter-banner-nav a, a.corner-home,
+  .ew-prelude-chapter-link, .page-back, .ew-info-links a, .menu-toggle) {
+  display:inline-flex; align-items:center; justify-content:center;
+  border:1px solid #e1eee5a0 !important; border-radius:999px !important;
+  background:var(--glass-pill-fill) !important; box-shadow:var(--glass-pill-shading) !important;
+  color:#fff !important; text-align:center; text-decoration:none;
+  text-shadow:0 1px 2px #000;
+}
+html:root .chapter-banner-nav a { padding:.25em .7em; }
+html:root .chapter-banner-nav a[aria-current="page"] { border-color:#fff !important; }
+html:root a.corner-home { padding-inline:.75em; }
+@media (max-width: 600px) {
+  .iphone-page .iphone-contact {
+    padding-top: 1.4rem;
+    background:
+      radial-gradient(ellipse at 20% 105%, #a76d322e, transparent 76%),
+      linear-gradient(180deg, #111815, #24281c 52%, #38301e 100%);
+  }
+}
+
+@media (max-width:600px) {
+  .iphone-page .iphone-contact {
+    background: linear-gradient(180deg,#111815 0%,#11181528 60%,transparent 100%),
+      url("portrait-footer-v2.webp") center bottom / cover no-repeat;
+  }
+}
+
+/* The darker glass center and rounded silver-green bevel share one finish. */
+:root {
+  --glass-pill-fill: linear-gradient(180deg,
+    #b8cfc3bb 0%, #61948655 12%, #0a1512cc 32%, #050a08e6 48%,
+    #050a08e6 58%, #203932b3 74%, #a8c3b9b3 100%);
+  --glass-pill-shading: inset 0 1px 1px #f3fff3b3,
+    inset 0 -1px 2px #d6f8ebc9, inset 1px 0 3px #d6f8eb75,
+    inset -1px 0 3px #d6f8eb75, 0 2px 4px #000c;
+}
+html:root :is(.page nav .pill, .prelude, .chapter-banner-nav a, a.corner-home,
+  .ew-prelude-chapter-link, .page-back, .ew-info-links a, .menu-toggle) {
+  border-color: #d4e3d9b8 !important;
+  text-shadow: 0 1px 2px #000, 0 2px 3px #000a;
+}
+@media (max-width: 600px) {
+  .iphone-page nav .pill::before {
+    height: 1.84em; border-color: #d4e3d9b8;
+    background: var(--glass-pill-fill); box-shadow: var(--glass-pill-shading);
+  }
+  .iphone-page nav .pill::after { content: none; }
+}
+
+@media (max-width: 600px) {
+  .iphone-header img {
+    mask-image: linear-gradient(to bottom, #000 0%, #000 77%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 77%, transparent 100%);
+  }
+}
+
+@media (max-width: 600px) {
+  .iphone-page .iphone-header { background: #111815; }
+}
