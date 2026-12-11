@@ -9,7 +9,6 @@ const files=[
   "angels.html",
   "assets/final-master-background.png",
   "assets/final-master-door-front.png",
-  "assets/latest/front-left-lock.png",
   "assets/latest/front-right-lock.png",
   "assets/latest/layer-5.png",
   "assets/original-left-door-back.png",
