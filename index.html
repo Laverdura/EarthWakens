@@ -8,411 +8,74 @@
 <link rel="icon" href="favicon.svg">
 <style>
 * { box-sizing: border-box; }
-html { color-scheme: dark; --backdrop: url("static/earth-wakens-desktop-final.webp"); }
-body { margin: 0; background: #171912; color: #fff5eb; font-family: Arial, sans-serif; }
+html { color-scheme: dark; background: #161815; }
+body { margin: 0; color: #fff; font-family: Arial, sans-serif; }
 a { color: inherit; }
-a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.scene { position: relative; aspect-ratio: 2048 / 941; container-type: inline-size; }
-.art, .repair, .contact-art { position: absolute; inset: 0; width: 100%; height: 100%; }
-.repair { clip-path: url(#pill-cutouts); }
-.art, .repair, .contact-art { pointer-events: none; }
-.subtitle-shade { position: absolute; left: 57.03125%; top: 68.11902%; width: 17.52930%; height: 4.25080%; pointer-events: none; }
-.contact-art { clip-path: inset(90% 78% 2.1% 2.9%); transform: translate(-5px, -10px); }
-.sky-shade {
-  position: absolute; inset: 0 0 auto; height: 32%;
-  background: linear-gradient(180deg, #221b225c 0%, #2d20264d 36%, #321e2621 72%, transparent 100%);
-  pointer-events: none;
+a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.landing {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column;
+  width: min(100%, 952px); min-height: 100vh; min-height: 100svh;
+  margin-inline: auto; background: #1b1c18;
 }
-.phone-art { display: none; }
-nav ol { margin: 0; padding: 0; list-style: none; }
-nav li { position: absolute; left: var(--left); width: var(--width); top: calc(1.1% + 5px); }
-.pill, .prelude {
-  --glass-fill: linear-gradient(180deg, #fff4db77 0%, #ffecd324 23%, #fff2d215 53%, #7a321920 57%, #ffdb9122 90%, #fff0bd7a 100%);
+.landing-art {
+  position: absolute; z-index: -1; inset: 0 0 auto;
+  display: block; width: 100%; height: auto; pointer-events: none;
 }
-.pill {
-  display: flex; align-items: center; justify-content: center;
-  border: 1px solid #ffeed194; border-radius: 999px; text-decoration: none;
-  height: 1.94cqw; color: #fff8ee;
-  background: var(--glass-fill);
-  backdrop-filter: blur(.55px) saturate(1.08);
-  box-shadow: inset 0 1px 1px #fff9, inset 0 -1px 2px #421a1640, 0 1px 2px #29150c45;
-  font-size: 1.27cqw; letter-spacing: .11em; font-weight: 800;
-  text-transform: uppercase; white-space: nowrap;
-  text-shadow: 0 1px 3px #10140c;
-}
-.pill:hover { filter: brightness(1.16); }
-nav p {
-  margin: .48cqw 0 0 .84cqw; width: max-content;
-  font-size: 1.04cqw; line-height: 1.19; letter-spacing: .095em; font-weight: 700;
-  color: #261810; text-shadow: 0 0 3px #ffdb9bb3, 0 1px 1px #ffdfa26e;
-}
-.hero-title, footer span, footer small {
+.hero { position: relative; flex: none; aspect-ratio: 952 / 651; }
+.accessible {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap; margin: 0;
 }
-.prelude {
-  position: absolute; left: calc(3.65% - 5px); top: calc(83.7% - 60px); min-height: 1.94cqw; transform: translateY(5px);
-  display: inline-flex; align-items: center; color: #fff8ee;
-  padding: 0 .8em; border: 1px solid #ffeed194; border-radius: 999px;
-  background: var(--glass-fill); backdrop-filter: blur(.55px) saturate(1.08);
-  box-shadow: inset 0 1px 1px #fff9, inset 0 -1px 2px #421a1640, 0 1px 2px #29150c45;
-  text-decoration: none; text-transform: uppercase;
-  font-weight: 700; font-size: clamp(10px, 1.02cqw, 17px); letter-spacing: .09em;
-  text-shadow: 0 1px 3px #10140c;
+/* Transparent, accessible hyperlink over the lettering in Larry's image. */
+.game-link {
+  position: absolute; left: 69%; top: 57.15%; width: 24%;
+  min-width: 44px; height: max(44px, 8%); transform: translate(-50%, -50%);
+  border-radius: 4px;
 }
-.prelude:hover { background-color: #fff5d42b; }
-.game, footer a[href^="mailto:"] { position: absolute; border-radius: 4px; }
-.game { inset: 57.3% 15.15% 13.45% 57%; text-decoration: none; }
-.game-caption {
-  position: absolute; top: 3.16cqw; left: .22cqw; display: block;
-  color: #fff8ee; white-space: nowrap; text-shadow: 0 1px 4px #223123;
+nav { padding: .5rem clamp(10px, 4vw, 32px) 1rem; }
+nav ol { display: grid; grid-template-columns: 1fr; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+nav li { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); align-items: center; column-gap: clamp(8px, 3vw, 20px); min-width: 0; }
+.pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  position: relative; isolation: isolate; justify-self: center;
+  min-height: 44px; max-width: 100%; padding-inline: .6em;
+  color: #fff; text-decoration: none; text-transform: uppercase; text-align: center;
+  font-size: clamp(.56rem, 2.76vw, .84rem); font-weight: 800;
+  letter-spacing: .015em; white-space: nowrap;
+  text-shadow: 0 1px 2px #000, 0 2px 3px #000b;
 }
-.game-caption strong { font-size: 1.5cqw; letter-spacing: .11em; }
-.game-caption strong, .phone-game strong {
-  text-shadow: 0 1px 2px #202b23e0, 0 0 4px #fff9e9a8, 0 0 10px #fff9e955;
+.pill::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: 50% 0 auto; height: 1.94em; transform: translateY(-50%);
+  border: 1px solid #d4e3d9b8; border-radius: 999px;
+  background: linear-gradient(180deg,#b8cfc3bb 0%,#61948655 12%,#0a1512cc 32%,#050a08e6 48%,#050a08e6 58%,#203932b3 74%,#a8c3b9b3 100%);
+  box-shadow: inset 0 1px 1px #f3fff3b3,inset 0 -1px 2px #d6f8ebc9,inset 1px 0 3px #d6f8eb75,inset -1px 0 3px #d6f8eb75,0 2px 4px #000c;
 }
-footer a[href^="mailto:"] { inset: calc(89.8% - 10px) calc(79.1% + 5px) calc(5.9% + 10px) calc(3.65% - 5px); }
-@media (max-width: 760px) {
-  .scene { display: flex; flex-direction: column; aspect-ratio: auto; }
-  .art, .repair, .contact-art, .subtitle-shade { display: none; }
-  .sky-shade { display: none; }
-  .hero::before {
-    content: ""; position: absolute; inset: 0 0 64%; pointer-events: none;
-    background: linear-gradient(#221b225c, #2d20264d 36%, transparent);
-  }
-  nav {
-    order: 2; background: linear-gradient(#28362c, #1c271f);
-    color: #f6e9d9; padding: calc(1rem + 5px) 1rem 1rem;
-  }
-  nav ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem .75rem; max-width: 52rem; margin: auto; }
-  nav li { position: static; width: auto; min-width: 0; }
-  .pill {
-    height: auto; min-height: 44px; padding: .35rem .5rem; font-size: .8rem;
-    white-space: normal; text-align: center;
-  }
-  nav p, .hero-title, footer span, footer small {
-    position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
-  }
-  nav p { margin: .38rem .2rem 0; font-size: .875rem; line-height: 1.3; letter-spacing: normal; font-weight: 500; color: #f6e9d9; text-shadow: none; }
-  nav p br { display: none; }
-  .phone-art { display: block; width: 100%; height: auto; }
-  .hero { position: relative; order: 0; }
-  .hero-title { position: absolute; inset: 26.9% 4% auto 13%; margin: 0; text-align: center; text-shadow: 0 2px 5px #21120e; }
-  .hero-title h1 { margin: 0; font-size: 8.6cqw; line-height: 1.04; letter-spacing: .08em; }
-  .hero-title p { margin: 1.05cqw 0 0; font-size: clamp(9px, 1.78cqw, 15px); font-weight: 700; letter-spacing: .1em; }
-  .game { inset: 57.5% 14.7% 12.7% auto; width: max(44px, 10.2%); }
-  .game-caption { display: none; }
-  .prelude { position: static; min-height: 44px; font-size: .875rem; }
-  .phone-game { order: 1; display: flex; justify-content: center; align-items: center; gap: .5rem; min-height: 44px; padding: .5rem; background: #28362c; text-underline-offset: .2em; }
-  .phone-game span { color: color-mix(in srgb, currentColor 90%, black); }
-  footer { order: 3; padding: calc(.85rem - 10px) 1rem .85rem calc(1rem - 5px); }
-  footer a[href^="mailto:"] { position: static; display: flex; width: max-content; min-height: 44px; align-items: center; }
-  footer small { display: block; }
-}
-@media (width > 760px) {
-  .phone-game { display: none; }
-  .pill[href$="angels.html"] { letter-spacing: .075em; }
-  .pill::after { content: ""; position: absolute; inset: -3px 0 -4px; }
-}
-@media (max-width: 580px) { nav ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-body { min-height: 100vh; background: #2b3a2e; }
-.page { min-height: 100vh; }
-.art { display: none; }
-.repair { clip-path: none; }
-.subtitle-art {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  clip-path: inset(68.4% 25.5% 27.1% 56.9%); pointer-events: none;
-}
-.hero-title {
-  position: absolute; inset: 12% 4% auto 13%;
-  width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
-  margin: 0; text-align: center; text-shadow: 0 .26cqw .6cqw #20150fd9;
-}
-.hero-title h1 { margin: 0; font-size: 10.32cqw; line-height: 1.02; letter-spacing: .065em; }
-.hero-title p {
-  display: flex; align-items: center; justify-content: center; gap: .85em;
-  margin: 1.4cqw 0 0; color: #fff5eb; font-size: 2.13cqw;
-  font-weight: 700; letter-spacing: .11em;
-}
-@media (width > 760px) { .hero { display: contents; } }
-.page nav {
-  padding: 1.1rem clamp(14px, 2.3vw, 36px) 1.8rem;
-  background: linear-gradient(transparent, #2b3a2e 105px), linear-gradient(90deg,
-    #1a1d1c, #191a17 18%, #24231e 35%, #272927 50%, #282a26 63%, #41544b 79%, #1e2b1e);
-}
-.page nav ol {
-  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(.6rem, 1.6vw, 1.6rem); margin: 0 auto; max-width: 106rem;
-}
-.page nav li { position: static; width: auto; min-width: 0; }
-.page nav .pill {
-  position: relative; min-height: 38px; height: auto; padding: .32rem .4rem;
-  white-space: normal; text-align: center; font-size: clamp(.68rem, 1.05vw, 1rem);
-}
-.page nav p {
-  width: auto; margin: .6rem .15rem 0; color: #fff8ee;
-  font-size: clamp(.81rem, 1.01vw, 1rem); font-weight: 500; line-height: 1.42;
-  letter-spacing: normal; text-shadow: none;
-}
-.page nav p br { display: none; }
-@media (max-width: 760px) {
-  .subtitle-art { display: none; }
-  .hero-title { inset: 12% 4% auto 7%; }
-  .hero-title p { font-size: clamp(9px, 2.13cqw, 1rem); }
-  .phone-game { background: #272e27; }
-  .page nav ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .page nav .pill { min-height: 44px; }
-}
-@media (max-width: 580px) {
-  .page nav ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (width > 760px) {
-  .page nav { padding-inline: 1.6853vw; }
-  .page nav ol {
-    max-width: none;
-    grid-template-columns: minmax(0,120fr) minmax(0,282fr) minmax(0,274fr)
-      minmax(0,273fr) minmax(0,292fr) minmax(0,202fr);
-    gap: 1.6853vw;
-  }
-  .page nav .pill {
-    height: 1.94vw; min-height: 0; padding: 0;
-    font-size: 1.27vw; white-space: nowrap;
-  }
-}
-.hero-title { transform: translate(-25px, 18px); }
-.prelude {
-  font-size: clamp(.68rem, 1.05vw, 1rem);
-  font-weight: 800;
-  letter-spacing: .11em;
-}
-@media (width > 760px) {
-  .prelude { font-size: 1.27vw; }
-}
-
-.contact-art { display: none; }
-.page { display: flex; flex-direction: column; }
-.contact {
-  margin-top: auto; padding: .75rem 1rem 1rem;
-  color: #fff8ee; letter-spacing: .055em;
-}
-.contact a[href^="mailto:"] {
-  position: static; display: inline-block; font-size: clamp(15px, 1.55vw, 24px);
-  text-decoration: none;
-}
-.contact a:hover { text-decoration: underline; }
-.contact span, .contact small {
-  position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
-}
-.contact small { display: block; margin-top: .22rem; font-size: clamp(12px, 1.05vw, 17px); }
-.game-caption strong, .phone-game strong {
-  text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px;
-}
-@media (max-width: 760px) {
-  .page > .prelude-container { padding: .45rem 1rem; }
-  .phone-game { text-decoration: none; }
-}
-.below-chapter-art {
-  flex: 1 0 0; position: relative; overflow: hidden;
-}
-.below-chapter-art::before {
-  content: ""; position: absolute; inset: 0;
-  background: url("static/earth-wakens-other-pages.webp") center 48% / cover no-repeat;
-  opacity: .32;
-  mask-image: linear-gradient(transparent, #000 30%, #000 65%, transparent);
-}
-
-.sky-shade {
-  background: linear-gradient(180deg, #221b221a 0%, #2d20263a 40%, #321e2621 72%, transparent 100%);
-}
-@media (max-width: 760px) {
-  .hero::before { background: linear-gradient(#221b221a, #2d202633 50%, transparent); }
-  .hero-title { transform: translate(-25px, 13px); }
-}
-
-
-.iphone-page { display: none; }
-@media (max-width: 600px) {
-  body { background: #111815; }
-  main.page { display: none; }
-  .iphone-page { display: block; min-height: 100vh; color: #fff; background: #111815; }
-  .iphone-header { position: relative; }
-  .iphone-header img, .iphone-contact img { display: block; width: 100%; height: auto; }
-  .iphone-header img { mask-image: linear-gradient(#000 91%, transparent); }
-  .iphone-accessible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .iphone-page nav { background: none; color: #fff; padding: calc(.25rem + 10px) clamp(12px, 4.1vw, 25px) .65rem; }
-  .iphone-page nav ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: .52rem; margin: 0; }
-  .iphone-page nav li {
-    display: grid; grid-template-columns: minmax(0, 35%) minmax(0, 1fr);
-    align-items: center; column-gap: clamp(9px, 3vw, 20px);
-  }
-  .iphone-page .pill {
-    min-height: 44px; height: auto; padding: .3rem .28rem; color: #fff;
-    font-size: clamp(.67rem, 2.98vw, 1rem); line-height: 1.1; letter-spacing: .015em;
-    position: relative; isolation: isolate; border: 0;
-    justify-self: center; width: fit-content; min-width: 72%; max-width: 100%; padding-inline: .65em;
-    white-space: normal; text-shadow: 0 1px 2px #000;
-    background: none; box-shadow: none; backdrop-filter: none;
-  }
-  .iphone-page .pill::before {
-    content: ""; position: absolute; z-index: -1; inset: 19.3% 0;
-    border: 1px solid #fff9; border-radius: inherit; pointer-events: none;
-    background: linear-gradient(180deg,#fff6 0%,#fff2 21%,#0000 46%,#0002 58%,#fff1 85%,#fff5 100%);
-    box-shadow: inset 0 1px 2px #fffc, inset 0 -1px 2px #fffa, 0 1px 3px #0007;
-  }
-  .iphone-page nav p {
-    margin: 0; color: #fff; font-size: clamp(.76rem, 3.13vw, 1.085rem);
-    line-height: 1.25; font-weight: 500; letter-spacing: normal; text-shadow: none;
-  }
-  .iphone-contact { padding: 0; background: #252624; }
-  .iphone-contact img { mask-image: linear-gradient(transparent, #000 19%, #000 87%, transparent); }
-  .iphone-contact div { padding: .1rem max(12px, env(safe-area-inset-left)) max(15px, env(safe-area-inset-bottom)); }
-  .iphone-contact a[href^="mailto:"] {
-    position: static; display: inline-flex; min-height: 44px; align-items: center;
-    color: #fff; font-size: clamp(.9rem, 3.2vw, 1.1rem);
-  }
-  .iphone-contact small {
-    position: static; width: auto; height: auto; overflow: visible; clip-path: none;
-    color: #fff; font-size: .79rem;
-  }
-}
-@media (width > 600px) {
-  body, main.page, .page nav, .page > .contact, .page .phone-game {
-    background: #1a1c18;
-  }
-  .below-chapter-art::before { content: none; }
-}
-@media (width > 760px) {
-}
-
-@media (width > 600px) {
-  .game-caption strong, .phone-game strong {
-    text-decoration: none;
-    text-shadow: 0 .13em .04em #141d19, 0 .21em .3em #101712, 0 0 .45em #fff7db75;
-  }
-}
-@media (width > 760px) {
-  .game { inset: 63.8% auto auto 57.2%; min-width: 26.5%; padding: .12cqw 1cqw .72cqw 0; }
-  .game-caption { position: relative; inset: auto; }
-  .game-caption strong { position: relative; display: block; width: max-content; }
-  .spirit-caption {
-    position: relative; isolation: isolate; display: block; width: max-content;
-    margin-top: calc(.3cqw + 5px); font-size: 1.95cqw; font-weight: 400; letter-spacing: .13em;
-    line-height: 1.12; color: #effaf1; text-shadow: 0 1px 3px #1e3830, 0 0 .65em #daffedaf;
-  }
-  .spirit-caption::before {
-    content: ""; position: absolute; z-index: -1; inset: -1.05cqw -2.3cqw;
-    background:
-      radial-gradient(ellipse at 31% 49%, #deffeb68, transparent 57%),
-      radial-gradient(ellipse at 63% 62%, #95d8c060, transparent 62%),
-      radial-gradient(ellipse at 76% 34%, #d9ffe958, transparent 53%);
-    filter: blur(.43cqw); transform: rotate(-5deg); pointer-events: none;
-  }
-}
-@media (600px < width <= 760px) {
-  .page .game { display: none; }
-  .phone-game span { color: #effaf1; text-shadow: 0 0 .5em #d9ffe99c; }
-}
-/* Clear glass reference: slim visible bevel, full touch target. */
-@media (max-width: 600px) {
-  .iphone-page .pill { min-width: 0; width: fit-content; padding-inline: .72em; }
-  .iphone-page .pill::before {
-    inset: 50% 0 auto; height: 1.72em; transform: translateY(-50%);
-    border: 1px solid #ffffff85;
-    background: linear-gradient(180deg, #ffffff24, transparent 29%, transparent 76%, #ffffff12);
-    box-shadow: inset 0 1px 2px #ffffffb0, inset 0 -1px 2px #ffffff80, 0 1px 2px #0006;
-  }
-}
-@media (width > 760px) {
-  .page nav { padding-top: calc(1.1rem + 20px); }
-  .page nav .pill {
-    transform: translateY(-10px);
-    border: 1px solid #ffffff85;
-    background: linear-gradient(180deg, #ffffff30, transparent 34%, transparent 72%, #ffffff20);
-    box-shadow: inset 0 1px 2px #ffffffb0, inset 0 -1px 2px #ffffff80, 0 1px 2px #0006;
-  }
-  .hero-title p::before, .hero-title p::after {
-    content: ""; flex: none; width: 4.3cqw; height: .27cqw;
-    background: linear-gradient(90deg, #ffffff26, #fff);
-    clip-path: polygon(0 50%, 100% 0, 100% 100%);
-  }
-  .hero-title p::after { transform: scaleX(-1); }
-  .page .game-caption strong { transform: translateX(2.2cqw); }
-  .page .spirit-caption { transform: translate(13cqw, 1.15cqw); }
-}
-
-
-.desktop-hero-intro { display: none; }
-@media (width > 760px) {
-  .desktop-hero-intro {
-    display: grid; justify-items: center; gap: .14em;
-    margin: .95cqw auto 0; color: #fff;
-    font-size: 1.43cqw; line-height: 1.15; font-style: italic;
-    font-weight: 650; letter-spacing: .025em; text-shadow: inherit;
-  }
-}
-/* Mobile: seamless footer artwork and single-line Earth Spirit label. */
-@media (max-width:600px) {
-  .iphone-page .pill[href$="#earth-spirit"] { white-space: nowrap; }
-  .iphone-page .iphone-contact { background: #111815; }
-  .iphone-page .iphone-contact img {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.15) 12%, rgba(0,0,0,.75) 32%, #000 48%, #000 58%, rgba(0,0,0,.55) 78%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.15) 12%, rgba(0,0,0,.75) 32%, #000 48%, #000 58%, rgba(0,0,0,.55) 78%, transparent 100%);
-  }
+.pill:hover::before { filter: brightness(1.3); }
+nav p { margin: 0; font-size: clamp(.76rem, 3.13vw, 1.085rem); line-height: 1.28; text-shadow: 0 1px 3px #000; }
+footer { display: flex; align-items: flex-end; flex-wrap: wrap; gap: .25rem 1rem; justify-content: space-between; margin-top: auto; padding: .8rem clamp(12px, 4vw, 32px) max(15px, env(safe-area-inset-bottom)); text-shadow: 0 1px 2px #000; }
+footer a { min-height: 44px; display: inline-flex; align-items: center; margin-left: auto; font-size: clamp(.9rem, 3vw, 1.05rem); text-underline-offset: .15em; order: 1; }
+footer small { font-size: .78rem; padding-block: 12px; }
+@media (min-width: 641px) {
+  nav ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem 1rem; }
+  nav li { display: flex; align-items: center; flex-direction: column; text-align: center; }
+  .pill { font-size: clamp(.65rem, 1.45vw, .875rem); }
+  nav p { font-size: clamp(.8rem, 1.35vw, .95rem); }
 }
 </style>
 </head>
 <body>
-<main class="page">
-<div class="scene">
-  <img class="art" src="static/earth-wakens-landing-art.webp" alt="">
-  <img class="repair" src="static/earth-wakens-desktop-final.webp" alt="">
-  <img class="contact-art" src="static/earth-wakens-landing-art.webp" alt="">
-  <div class="sky-shade" aria-hidden="true"></div>
-  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="pill-cutouts" clipPathUnits="objectBoundingBox"><rect x="0.0266667" y="0.0290381" width="0.0775000" height="0.0435572"/>
-<rect x="0.1216667" y="0.0290381" width="0.0633333" height="0.0435572"/>
-<rect x="0.2025000" y="0.0290381" width="0.1458333" height="0.0435572"/>
-<rect x="0.3658333" y="0.0290381" width="0.1408333" height="0.0435572"/>
-<rect x="0.5241667" y="0.0290381" width="0.1408333" height="0.0435572"/>
-<rect x="0.6825000" y="0.0290381" width="0.1691667" height="0.0435572"/>
-<rect x="0.8700000" y="0.0290381" width="0.1050000" height="0.0435572"/><rect x="0" y=".072595" width="1" height=".185118"/><rect x=".029" y=".90" width=".191" height=".079"/><rect x=".569" y=".639" width=".177" height=".045"/></clipPath></defs></svg>
-  <div class="hero">
-    <img class="phone-art" src="static/earth-wakens-desktop-final.webp" width="2048" height="941" alt="">
-    <header class="hero-title"><h1>Earth Wakens</h1><p>TO EXISTENCE AND THE SPIRITUAL REALM</p><div class="desktop-hero-intro">
-      <span>Play the <strong>Card Game</strong> after reading the story.</span>
-      <span>The Spiritual Realm and Existence are one and the same.</span>
-      <span>Everything that exists has a spirit, even a rock. Spirit does not depend on life.</span>
-    </div></header>
-    <a class="game" href="game.html" aria-label="The Card Game — Collect Spirit Cards"><span class="game-caption"><strong>THE CARD GAME</strong><span class="spirit-caption">Collect Spirit Cards</span></span></a>
-  </div>
-  <a class="phone-game" href="game.html"><strong>The Card Game</strong><span>Collect Spirit Cards</span></a>
-  <div class="prelude-container"><a class="prelude" href="story-introduction.html">Prelude to the Story</a></div>
-</div>
-  <nav aria-label="Story chapters"><ol><li style="--left:1.68530%; --width:7.33496%"><a class="pill" href="story.html#earth">Earth</a><p>Spirit does<br> not depend<br> on life.</p></li>
-<li style="--left:10.70555%; --width:17.23716%"><a class="pill" href="story.html#living-world">The Living World</a><p>Once a lifeless rock. Life<br> began on earth over 3.5<br> billion years ago.</p></li>
-<li style="--left:29.62801%; --width:16.74817%"><a class="pill" href="story.html#earth-spirit">The Earth Spirit</a><p>The Living world<br> emerges as The Earth<br> Spirit when it becomes<br> cognizant and aware of<br> existence and its need to<br> merge with The Spiritual<br> Realm.</p></li>
-<li style="--left:48.06147%; --width:16.68704%"><a class="pill" href="story.html#emergence">The Emergence</a><p>Earth Spirit becomes<br> immortal and infinit. It<br> realizes it is trapped to<br> The Living World and its<br> physical form forever.</p></li>
-<li style="--left:66.43381%; --width:17.84841%"><a class="pill" href="angels.html">What About Angels?</a><p>Angels transend both The<br> Physical Realm and The<br> Spiritual realm. They are the<br> cohesive force that makes<br> existence posible.</p></li>
-<li style="--left:85.96752%; --width:12.34719%"><a class="pill" href="story.html#fissure">The Fissure</a><p>The Earth Spirit<br> divides in two,<br> carrying its union<br> with the Spiritual<br> Realm onto<br> humanity.</p></li></ol></nav>
-  <div class="below-chapter-art" aria-hidden="true"></div>
-  <footer class="contact"><a href="mailto:EarthWakens@gmail.com"><span>EarthWakens@gmail.com</span></a><small>© Copyright 2026, all Rights Reserved</small></footer>
-</main>
-<script>
-const narrowLayout = window.matchMedia("(max-width: 760px)");
-const page = document.querySelector(".page");
-const scene = document.querySelector(".scene");
-const footer = document.querySelector(".prelude-container");
-function placeFooter() {
-  if (narrowLayout.matches) page.querySelector(".below-chapter-art").before(footer);
-  else scene.append(footer);
-}
-placeFooter();
-narrowLayout.addEventListener("change", placeFooter);
-</script>
-<main class="iphone-page">
-  <header class="iphone-header">
-    <img src="static/portrait-landing-v2.webp" width="1130" height="768" alt="">
-    <div class="iphone-accessible"><h1>Earth Wakens</h1><p>To Existence</p></div><div class="phone-intro-copy"><span>Play the <strong>Card Game</strong> after reading the story.</span><span>The Spiritual Realm and Existence are one and the same.</span><span>Everything that exists has a spirit, even a rock. Spirit does not depend on life.</span></div>
+<main class="landing">
+  <img class="landing-art" src="static/landing-page-final.png" width="952" height="2048" alt="" fetchpriority="high">
+  <header class="hero">
+    <div class="accessible">
+      <h1>Earth Wakens</h1>
+      <p>Existence</p>
+      <p>Evolution created the “Earth Spirit”.</p>
+      <p>Read the story and play the card game, as it becomes one with The Spiritual Realm.</p>
+    </div>
+    <a class="game-link" href="game.html" aria-label="The Card Game"><span class="accessible">The Card Game</span></a>
   </header>
   <nav aria-label="Chapters and card game"><ol>
 <li><a class="pill" href="story-introduction.html">Prelude</a><p>The Origin of the Earth Spirit and the Beginning of Existence.</p></li>
@@ -424,11 +87,10 @@ narrowLayout.addEventListener("change", placeFooter);
 <li><a class="pill" href="story.html#fissure">The Fissure</a><p>The Divide That Transforms the Living World and Opens the Way to the Spiritual Realm.</p></li>
 <li><a class="pill" href="game.html">The Cards</a><p>A Collector Card Game of the Story Earth Wakens, Where the Earth Spirit Joins the Spiritual Realm.</p></li>
   </ol></nav>
-  <footer class="iphone-contact">
-    <div><a href="mailto:EarthWakens@gmail.com">EarthWakens@gmail.com</a><small>© All rights reserved 2026</small></div>
+  <footer>
+    <a href="mailto:EarthWakens@gmail.com">EarthWakens@gmail.com</a>
+    <small>© All rights reserved 2026</small>
   </footer>
 </main>
-<link rel="stylesheet" href="static/portrait-preview.css">
-<link rel="stylesheet" href="static/landing-page2.css" media="(max-width:600px)">
 </body>
 </html>
