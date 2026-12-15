@@ -29,6 +29,7 @@ const files=[
   "static/landing-page2.css",
   "static/portrait-landing-v2.webp",
   "static/landing-page-final.png",
+  "static/landing-final-intro-sky.webp",
   "static/portrait-footer-v2.webp",
   "layered-art.css",
   "reference-entrance.css",

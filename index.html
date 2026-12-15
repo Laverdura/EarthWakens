@@ -22,7 +22,11 @@ a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
   position: absolute; z-index: -1; inset: 0 0 auto;
   display: block; width: 100%; height: auto; pointer-events: none;
 }
-.hero { position: relative; flex: none; aspect-ratio: 952 / 651; }
+.hero { position: relative; flex: none; aspect-ratio: 952 / 651; container-type: inline-size; }
+/* Only the original baked subtitle pixels are replaced; all other art remains intact. */
+.intro-sky { position: absolute; inset: 27.34255% 0 auto; display: block; width: 100%; height: auto; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom,transparent,#000 8%,#000 83%,transparent); mask-image: linear-gradient(to bottom,transparent,#000 8%,#000 83%,transparent); }
+.hero-copy { position: absolute; top: 29.5%; left: 2%; right: 2%; margin: 0; display: grid; gap: 0; text-align: center; color: #fff; font-size: clamp(10px,2.76cqw,26.3px); line-height: 1.12; font-style: italic; font-weight: 700; text-shadow: 0 1px 2px #000, 0 3px 4px #000b; }
+.hero-copy span { display: block; white-space: nowrap; }
 .accessible {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap; margin: 0;
@@ -72,9 +76,9 @@ footer small { font-size: .78rem; padding-block: 12px; }
     <div class="accessible">
       <h1>Earth Wakens</h1>
       <p>Existence</p>
-      <p>Evolution created the “Earth Spirit”.</p>
-      <p>Read the story and play the card game, as it becomes one with The Spiritual Realm.</p>
     </div>
+    <img class="intro-sky" src="static/landing-final-intro-sky.webp" width="952" height="125" alt="" aria-hidden="true">
+    <p class="hero-copy"><span>Evolution created Earth Spirit.</span><span>Read the story and play the game.</span><span>As it becomes joined and one with the Spiritual Realm.</span></p>
     <a class="game-link" href="game.html" aria-label="The Card Game"><span class="accessible">The Card Game</span></a>
   </header>
   <nav aria-label="Chapters and card game"><ol>
