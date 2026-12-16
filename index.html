@@ -47,7 +47,7 @@ nav li { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); al
 }
 .pill::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
-  inset: 50% 0 auto; height: 1.94em; transform: translateY(-50%);
+  inset: 50% 0 auto; height: 1.64em; transform: translateY(-50%);
   border: 1px solid #d4e3d9b8; border-radius: 999px;
   background: linear-gradient(180deg,#b8cfc3bb 0%,#61948655 12%,#0a1512cc 32%,#050a08e6 48%,#050a08e6 58%,#203932b3 74%,#a8c3b9b3 100%);
   box-shadow: inset 0 1px 1px #f3fff3b3,inset 0 -1px 2px #d6f8ebc9,inset 1px 0 3px #d6f8eb75,inset -1px 0 3px #d6f8eb75,0 2px 4px #000c;
@@ -61,7 +61,12 @@ footer small { font-size: .78rem; padding-block: 12px; }
   .landing { min-height:max(100svh,calc(100vw * 2048 / 889)); }
   /* Start where the old Earth row began and distribute the entries over the roots. */
   .landing > nav { flex:1; display:flex; flex-direction:column; padding-top:calc(.5rem + clamp(52px,14vw,64px)); }
-  .landing > nav ol { flex:0 0 auto; align-content:start; gap:clamp(.38rem,1.73vw,.7rem); }
+  .landing > nav ol {
+    flex:1 0 auto;
+    grid-template-rows:repeat(8,minmax(min-content,1fr));
+    align-content:stretch;
+    row-gap:clamp(.28rem,1.2vw,.55rem);
+  }
 }
 @media (min-width: 641px) {
   nav ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem 1rem; }
