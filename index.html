@@ -22,18 +22,14 @@ a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
   position: absolute; z-index: -1; inset: 0 0 auto;
   display: block; width: 100%; height: auto; pointer-events: none;
 }
-.hero { position: relative; flex: none; aspect-ratio: 952 / 651; container-type: inline-size; }
-/* Only the original baked subtitle pixels are replaced; all other art remains intact. */
-.intro-sky { position: absolute; inset: 27.34255% 0 auto; display: block; width: 100%; height: auto; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom,transparent,#000 8%,#000 83%,transparent); mask-image: linear-gradient(to bottom,transparent,#000 8%,#000 83%,transparent); }
-.hero-copy { position: absolute; top: 29.5%; left: 2%; right: 2%; margin: 0; display: grid; gap: 0; text-align: center; color: #fff; font-size: clamp(10px,2.76cqw,26.3px); line-height: 1.12; font-style: italic; font-weight: 700; text-shadow: 0 1px 2px #000, 0 3px 4px #000b; }
-.hero-copy span { display: block; white-space: nowrap; }
+.hero { position: relative; flex: none; aspect-ratio: 889 / 700; }
 .accessible {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap; margin: 0;
 }
 /* Transparent, accessible hyperlink over the lettering in Larry's image. */
 .game-link {
-  position: absolute; left: 69%; top: 57.15%; width: 24%;
+  position: absolute; left: 71%; top: 68.5%; width: 25%;
   min-width: 44px; height: max(44px, 8%); transform: translate(-50%, -50%);
   border-radius: 4px;
 }
@@ -61,6 +57,7 @@ nav p { margin: 0; font-size: clamp(.76rem, 3.13vw, 1.085rem); line-height: 1.28
 footer { display: flex; align-items: flex-end; flex-wrap: wrap; gap: .25rem 1rem; justify-content: space-between; margin-top: auto; padding: .8rem clamp(12px, 4vw, 32px) max(15px, env(safe-area-inset-bottom)); text-shadow: 0 1px 2px #000; }
 footer a { min-height: 44px; display: inline-flex; align-items: center; margin-left: auto; font-size: clamp(.9rem, 3vw, 1.05rem); text-underline-offset: .15em; order: 1; }
 footer small { font-size: .78rem; padding-block: 12px; }
+@media (max-width: 640px) { .landing { min-height:max(100svh,calc(100vw * 2048 / 889)); } }
 @media (min-width: 641px) {
   nav ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem 1rem; }
   nav li { display: flex; align-items: center; flex-direction: column; text-align: center; }
@@ -71,14 +68,13 @@ footer small { font-size: .78rem; padding-block: 12px; }
 </head>
 <body>
 <main class="landing">
-  <img class="landing-art" src="static/landing-page-final.png" width="952" height="2048" alt="" fetchpriority="high">
+  <img class="landing-art" src="static/landing-page-locked.webp" width="889" height="2048" alt="" fetchpriority="high">
   <header class="hero">
     <div class="accessible">
       <h1>Earth Wakens</h1>
-      <p>Existence</p>
+      <p>To Existence</p>
+      <p>Discover all the fun facts you’ll find reading the story and playing the card game Earth Wakens. Take a creative journey exploring your own spirituality as it relates to the earth and creation. Imagine how the total embodiment of our planet emerges after billions of years of evolution as The Earth Spirit. From dead rock and sea to a Living World. Everything that exists has a spirit. Existence and The Spiritual Realm are exactly the same. Spirit does not depend on life.</p>
     </div>
-    <img class="intro-sky" src="static/landing-final-intro-sky.webp" width="952" height="125" alt="" aria-hidden="true">
-    <p class="hero-copy"><span>Evolution created Earth Spirit.</span><span>Read the story and play the game.</span><span>As it becomes joined and one with the Spiritual Realm.</span></p>
     <a class="game-link" href="game.html" aria-label="The Card Game"><span class="accessible">The Card Game</span></a>
   </header>
   <nav aria-label="Chapters and card game"><ol>
@@ -86,7 +82,7 @@ footer small { font-size: .78rem; padding-block: 12px; }
 <li><a class="pill" href="story.html#earth">Earth</a><p>From a Rock With a Spirit to a World of Expanding Life.</p></li>
 <li><a class="pill" href="story.html#living-world">Living World</a><p>The Emergence of Complex Life and the intelligence Within It.</p></li>
 <li><a class="pill" href="story.html#earth-spirit">The Earth Spirit</a><p>A Growing Awareness That It Exists, and Its Place in the Ecosystem.</p></li>
-<li><a class="pill" href="story.html#emergence">Emergence</a><p>The Rise of the Earth Spirit From the Living World.</p></li>
+<li><a class="pill" href="story.html#emergence">The Emergence</a><p>The Rise of the Earth Spirit From the Living World.</p></li>
 <li><a class="pill" href="angels.html">Angels Exist</a><p>The Angels That Exist Within All Spirits and Hold the Spiritual Realm Together.</p></li>
 <li><a class="pill" href="story.html#fissure">The Fissure</a><p>The Divide That Transforms the Living World and Opens the Way to the Spiritual Realm.</p></li>
 <li><a class="pill" href="game.html">The Cards</a><p>A Collector Card Game of the Story Earth Wakens, Where the Earth Spirit Joins the Spiritual Realm.</p></li>
