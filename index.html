@@ -67,6 +67,8 @@ footer small { font-size: .78rem; padding-block: 12px; }
     grid-template-rows:none;
     align-content:start;
     row-gap:clamp(24px,6.7vw,32px);
+    /* Move the whole locked block, without altering any row or column spacing. */
+    transform:translateX(var(--nav-nudge, -2vw));
   }
   .landing > nav li { position:relative; }
   .landing > nav li > p { grid-column:2; grid-row:1; }
@@ -112,5 +114,33 @@ footer small { font-size: .78rem; padding-block: 12px; }
     <small>© All rights reserved 2026</small>
   </footer>
 </main>
+<script>
+/* Center the actual visible button and copy bounds, not the grid's empty tracks. */
+(function () {
+  const nav = document.querySelector(".landing > nav");
+  const list = nav.querySelector("ol");
+  const mobile = window.matchMedia("(max-width: 640px)");
+  function centerChapterBlock() {
+    list.style.setProperty("--nav-nudge", "0px");
+    if (!mobile.matches) return;
+    const bounds = [];
+    for (const link of list.querySelectorAll(".pill")) bounds.push(link.getBoundingClientRect());
+    for (const copy of list.querySelectorAll("li > p")) {
+      const range = document.createRange();
+      range.selectNodeContents(copy);
+      bounds.push(...range.getClientRects());
+    }
+    if (!bounds.length) return;
+    const left = Math.min(...bounds.map(r => r.left));
+    const right = Math.max(...bounds.map(r => r.right));
+    const frame = nav.getBoundingClientRect();
+    const shift = (frame.left + frame.right - left - right) / 2;
+    list.style.setProperty("--nav-nudge", shift + "px");
+  }
+  centerChapterBlock();
+  window.addEventListener("resize", centerChapterBlock);
+  if (document.fonts) document.fonts.ready.then(centerChapterBlock);
+})();
+</script>
 </body>
 </html>
