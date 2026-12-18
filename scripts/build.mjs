@@ -24,7 +24,7 @@ const files=[
   "game.html",
   "index.html",
   "static/landing-page2.css",
-  "static/landing-page-locked.webp",
+  "static/landing-art-dec18.webp",
   "static/portrait-footer-v2.webp",
   "layered-art.css",
   "reference-entrance.css",
