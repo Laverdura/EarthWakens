@@ -1,0 +1,13 @@
+#wakens{display:block;position:relative;container-type:inline-size;width:100%;margin:auto;max-width:680px;background:#090706 url(roots-0868.jpg) center top/100% auto no-repeat;color:#fff;text-align:center;text-shadow:0 2px 5px #120301,0 0 10px #170000}
+#wakens .sky{height:83cqw;position:relative;box-sizing:border-box;padding-top:5cqw}
+#wakens a{color:ivory;text-decoration:none}
+#wakens .brand{display:block;font:bold 9.9cqw/1.1 Georgia,serif;letter-spacing:-.035em;text-transform:uppercase}
+#wakens .sub{display:flex;justify-content:center;align-items:center;gap:3cqw;font:italic 6cqw/1.2 Georgia,serif;text-transform:none;letter-spacing:normal}
+#wakens .sub:before,#wakens .sub:after{content:'';width:15cqw;height:1cqw;background:linear-gradient(90deg,transparent,ivory);clip-path:polygon(0 50%,100% 0,100% 100%)}
+#wakens .sub:after{transform:rotate(180deg)}
+#wakens .hand{position:absolute;top:50cqw;left:52%;width:28%;height:12cqw}
+#wakens .intro{background:linear-gradient(transparent,#05030188 12%,#05030155);padding:4cqw 4cqw 5cqw}
+#wakens .intro p{margin:0 auto;font:clamp(19px,5.15cqw,27px)/1.23 Arial,sans-serif;color:white;text-align:center;text-wrap:balance;max-width:36em}
+#wakens .intro p+p:before{display:block;content:'';background:linear-gradient(90deg,transparent,ivory,transparent);height:1px;width:65%;margin:2.3cqw auto}
+#wakens .chapter{display:block;font:bold 7cqw/1.2 Georgia,serif;color:#ffe6bb;padding:2cqw 0 4cqw}
+@media(max-width:640px){html body.ew-site-theme main p:not(nav p){font-size:max(18px,1.125rem)!important;line-height:1.45!important}}

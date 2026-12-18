@@ -6,36 +6,9 @@
 <title>Earth Wakens</title>
 <meta name="description" content="Explore the Earth Wakens story and its illustrated card game.">
 <link rel="icon" href="favicon.svg">
-<style>
-* { box-sizing: border-box; }
-html { color-scheme: dark; background: #161815; }
-body { margin: 0; color: #fff; font-family: Arial, sans-serif; }
-a { color: inherit; }
-a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-.landing {
-  position: relative; isolation: isolate; overflow: hidden;
-  display: flex; flex-direction: column;
-  width: min(100%, 952px); min-height: 100vh; min-height: 100svh;
-  margin-inline: auto; background: #1b1c18;
-}
-.landing-art {
-  position: absolute; z-index: -1; inset: 0 0 auto;
-  display: block; width: 100%; height: auto; pointer-events: none;
-}
-.hero { position: relative; flex: none; aspect-ratio: 889 / 700; }
-.accessible {
-  position: absolute; width: 1px; height: 1px; overflow: hidden;
-  clip-path: inset(50%); white-space: nowrap; margin: 0;
-}
-/* Transparent, accessible hyperlink over the lettering in Larry's image. */
-.game-link {
-  position: absolute; left: 71%; top: 68.5%; width: 25%;
-  min-width: 44px; height: max(44px, 8%); transform: translate(-50%, -50%);
-  border-radius: 4px;
-}
-nav { padding: .5rem clamp(10px, 4vw, 32px) 1rem; }
-nav ol { display: grid; grid-template-columns: 1fr; gap: .55rem; margin: 0; padding: 0; list-style: none; }
-nav li { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); align-items: center; column-gap: clamp(8px, 3vw, 20px); min-width: 0; }
+<link rel="stylesheet" href="wakens-0868.css"><style>*{box-sizing:border-box}body{margin:0;background:#090706;font-family:Arial,sans-serif}
+nav{padding:0 3%;background:#05030155}nav ol{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+nav li{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:3%}nav p{margin:0;text-align:left;font:clamp(15px,3.95vw,19px)/1.2 Arial;text-shadow:0 1px 4px black}
 .pill {
   display: inline-flex; align-items: center; justify-content: center;
   position: relative; isolation: isolate; justify-self: center;
@@ -53,53 +26,10 @@ nav li { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); al
   box-shadow: inset 0 1px 1px #f3fff3b3,inset 0 -1px 2px #d6f8ebc9,inset 1px 0 3px #d6f8eb75,inset -1px 0 3px #d6f8eb75,0 2px 4px #000c;
 }
 .pill:hover::before { filter: brightness(1.3); }
-nav p { margin: 0; font-size: clamp(.76rem, 3.13vw, 1.085rem); line-height: 1.28; text-shadow: 0 1px 3px #000; }
-footer { display: flex; align-items: flex-end; flex-wrap: wrap; gap: .25rem 1rem; justify-content: space-between; margin-top: auto; padding: .8rem clamp(12px, 4vw, 32px) max(15px, env(safe-area-inset-bottom)); text-shadow: 0 1px 2px #000; }
-footer a { min-height: 44px; display: inline-flex; align-items: center; margin-left: auto; font-size: clamp(.9rem, 3vw, 1.05rem); text-underline-offset: .15em; order: 1; }
-footer small { font-size: .78rem; padding-block: 12px; }
-@media (max-width: 640px) {
-  .landing { min-height:max(100svh,calc(100vw * 2048 / 889)); }
-  /* Start where the old Earth row began and distribute the entries over the roots. */
-  .landing > nav { flex:1; display:flex; flex-direction:column; padding-top:calc(.5rem + clamp(52px,14vw,64px)); }
-  /* Space the actual descriptions equally, regardless of how many lines each wraps to. */
-  .landing > nav ol {
-    flex:0 0 auto;
-    grid-template-rows:none;
-    align-content:start;
-    row-gap:clamp(24px,6.7vw,32px);
-    /* Move the whole locked block, without altering any row or column spacing. */
-    transform:translateX(var(--nav-nudge, -2vw));
-  }
-  .landing > nav li { position:relative; }
-  .landing > nav li > p { grid-column:2; grid-row:1; }
-  .landing > nav li > .pill {
-    /* Natural grid placement centers the link in its own left column. */
-    position:relative; grid-column:1; grid-row:1;
-    justify-self:center; align-self:center; width:max-content; max-width:100%;
-    /* Retain the 44px tap target without changing the paragraph's row height. */
-    margin-block:-22px;
-  }
-}
-@media (min-width: 641px) {
-  nav ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem 1rem; }
-  nav li { display: flex; align-items: center; flex-direction: column; text-align: center; }
-  .pill { font-size: clamp(.65rem, 1.45vw, .875rem); }
-  nav p { font-size: clamp(.8rem, 1.35vw, .95rem); }
-}
-</style>
-</head>
-<body>
-<main class="landing">
-  <img class="landing-art" src="static/landing-page-locked.webp" width="889" height="2048" alt="" fetchpriority="high">
-  <header class="hero">
-    <div class="accessible">
-      <h1>Earth Wakens</h1>
-      <p>To Existence</p>
-      <p>Discover all the fun facts you’ll find reading the story and playing the card game Earth Wakens. Take a creative journey exploring your own spirituality as it relates to the earth and creation. Imagine how the total embodiment of our planet emerges after billions of years of evolution as The Earth Spirit. From dead rock and sea to a Living World. Everything that exists has a spirit. Existence and The Spiritual Realm are exactly the same. Spirit does not depend on life.</p>
-    </div>
-    <a class="game-link" href="game.html" aria-label="The Card Game"><span class="accessible">The Card Game</span></a>
-  </header>
-  <nav aria-label="Chapters and card game"><ol>
+
+.pill{font-size:clamp(12px,3.18vw,17px);white-space:normal;width:100%;line-height:1.1}.pill:before{height:2.5em}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px;padding:25px 3%}footer small{font-size:inherit}
+</style></head><body><main id="wakens"><div class="sky"><a class="brand" role="heading" aria-level="1" href="index.html">Earth Wakens<span class="sub">to existence</span></a><a class="hand" href="game.html" aria-label="The Card Game"></a></div><div class="intro"><p>Everything that exists has a spirit.</p><p>The Earth Spirit is The Living World and all that is non-living in one entity.</p><p>It becomes cognizant of its own existence and wakens to The Spiritual Realm and existence.</p></div><nav aria-label="Chapters and card game"><ol>
 <li><a class="pill" href="story-introduction.html">Prelude</a><p>The Origin of the Earth Spirit and the Beginning of Existence.</p></li>
 <li><a class="pill" href="story.html#earth">Earth</a><p>From a Rock With a Spirit to a World of Expanding Life.</p></li>
 <li><a class="pill" href="story.html#living-world">Living World</a><p>The Emergence of Complex Life and the intelligence Within It.</p></li>
@@ -113,34 +43,4 @@ footer small { font-size: .78rem; padding-block: 12px; }
     <a href="mailto:EarthWakens@gmail.com">EarthWakens@gmail.com</a>
     <small>© All rights reserved 2026</small>
   </footer>
-</main>
-<script>
-/* Center the actual visible button and copy bounds, not the grid's empty tracks. */
-(function () {
-  const nav = document.querySelector(".landing > nav");
-  const list = nav.querySelector("ol");
-  const mobile = window.matchMedia("(max-width: 640px)");
-  function centerChapterBlock() {
-    list.style.setProperty("--nav-nudge", "0px");
-    if (!mobile.matches) return;
-    const bounds = [];
-    for (const link of list.querySelectorAll(".pill")) bounds.push(link.getBoundingClientRect());
-    for (const copy of list.querySelectorAll("li > p")) {
-      const range = document.createRange();
-      range.selectNodeContents(copy);
-      bounds.push(...range.getClientRects());
-    }
-    if (!bounds.length) return;
-    const left = Math.min(...bounds.map(r => r.left));
-    const right = Math.max(...bounds.map(r => r.right));
-    const frame = nav.getBoundingClientRect();
-    const shift = (frame.left + frame.right - left - right) / 2;
-    list.style.setProperty("--nav-nudge", shift + "px");
-  }
-  centerChapterBlock();
-  window.addEventListener("resize", centerChapterBlock);
-  if (document.fonts) document.fonts.ready.then(centerChapterBlock);
-})();
-</script>
-</body>
-</html>
+</main></body></html>
