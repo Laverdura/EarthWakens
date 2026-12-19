@@ -96,6 +96,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-s
 #wakens .art-game{top:47cqw;left:54%;width:24%;height:max(44px,9cqw)}
 #wakens .art-invitation{top:82cqw;left:6%;width:88%;height:max(44px,12cqw)}
 #wakens .art-copy{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#wakens{isolation:isolate}
+#wakens::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--art) center -8.1cqw/100% auto no-repeat;filter:contrast(1.13) brightness(.94);mask-image:linear-gradient(transparent 69cqw,black 75cqw,black 95cqw,transparent 116cqw)}
+#wakens::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(transparent 68cqw,#0002 76cqw,#0002 188cqw,transparent 230cqw)}
+#wakens .art-invitation{top:73.9cqw}
 </style></head><body><main id="wakens"><header class="landing-hero">
 <div class="art-copy">
 <h1>Earth Wakens to Existence</h1>
