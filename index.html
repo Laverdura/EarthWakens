@@ -110,6 +110,11 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-s
 #spiritual-realm h1{font-size:clamp(27px,7vw,42px);margin:2rem 0 0}
 #spiritual-realm p{max-width:32ch;font:italic 1.3rem/1.5 Georgia,serif;text-wrap:balance}
 #spiritual-realm a{color:#ffe5b1;display:inline-block;padding:14px 10px;font-weight:bold}
+/* Fit only the roots to the height of the chapter list and footer. */
+main#wakens{aspect-ratio:auto}
+#wakens .lower{position:relative;isolation:isolate;min-height:134.37cqw;display:flex;flex-direction:column}
+#wakens .lower::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(transparent 60%,rgba(14,4,0,.48) 100%),var(--art) center bottom/100% 171.45% no-repeat;-webkit-mask-image:linear-gradient(transparent,black 22cqw);mask-image:linear-gradient(transparent,black 22cqw)}
+#wakens footer{margin-top:auto;text-shadow:0 1px 3px #000,0 0 6px #000}
 </style></head><body><article id="spiritual-realm" tabindex="-1"><a href="index.html">EARTH WAKENS</a><h1>The Spiritual Realm</h1><p>The Earth Spirit becomes aware of a realm beyond its physical existence and contemplates immortality and&nbsp;infinity.</p><div><a href="story.html#emergence">‹ The Emergence</a><a href="story.html#fissure">The Fissure ›</a></div></article><main id="wakens"><header class="landing-hero">
 <div class="art-copy">
 <h1>Earth Wakens to Existence</h1>
