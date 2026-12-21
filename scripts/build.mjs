@@ -72,7 +72,21 @@ const files=[
   "static/portrait-emergence.webp",
   "static/portrait-fissure.webp",
   "static/portrait-living-world.webp",
-  "static/prelude-locked.webp",
+  "chapter-earth.html",
+  "chapter-living-world.html",
+  "chapter-earth-spirit.html",
+  "chapter-emergence.html",
+  "spiritual-realm.html",
+  "chapter-fissure.html",
+  "static/ew-Home.webp",
+  "static/ew-Prelude.webp",
+  "static/ew-Earth.webp",
+  "static/ew-Living.webp",
+  "static/ew-Spirit.webp",
+  "static/ew-Emergence.webp",
+  "static/ew-Realm.webp",
+  "static/ew-Fissure.webp",
+  "story-long-form.html",
   "static/portrait-preview.css",
   "story-introduction.html",
   "story.html",
@@ -87,5 +101,5 @@ for(const file of files){const destination=path.join(output,file);await mkdir(pa
 const htaccess=path.join(output,'.htaccess');
 await writeFile(htaccess,(await readFile(htaccess,'utf8'))+'\n<IfModule mod_headers.c>\n<FilesMatch "\\.(html|json)$">\nHeader set Cache-Control "no-cache, must-revalidate"\n</FilesMatch>\n</IfModule>\n');
 hashes['.htaccess']=createHash('sha256').update(await readFile(htaccess)).digest('hex');
-await writeFile(path.join(output,'version.json'),JSON.stringify({brand:'Earth Wakens',release:'earth-wakens-landing-refresh',files:hashes},null,2)+'\n');
+await writeFile(path.join(output,'version.json'),JSON.stringify({brand:'Earth Wakens',release:'earth-wakens-chapters',files:hashes},null,2)+'\n');
 console.log('Built '+files.length+' files; '+(bytes/1000000).toFixed(2)+' MB, below IONOS quota.');
