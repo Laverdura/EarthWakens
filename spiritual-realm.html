@@ -6,10 +6,41 @@
 #spiritual-realm h1{font-size:clamp(27px,7vw,42px);margin:2rem 0 0}
 #spiritual-realm p{max-width:32ch;font:italic 1.3rem/1.5 Georgia,serif;text-wrap:balance}
 #spiritual-realm a{color:#ffe5b1;display:inline-block;padding:14px 10px;font-weight:bold}
-main{position:relative;max-width:827px;margin:auto}img{width:100%;height:auto;display:block}main a{position:absolute}main a:focus-visible{outline:3px solid gold;outline-offset:-4px}
-</style></head><body><main id="wakens">
+#wakens{position:relative;max-width:827px;margin:auto}img{width:100%;height:auto;display:block}#wakens a{position:absolute}main a:focus-visible{outline:3px solid gold;outline-offset:-4px}
+</style><style>
+body{background:#0d0c0a;color:#f8f1e5;margin:0}
+.opening,.end-menu{overflow:hidden;max-width:827px;margin:auto;position:relative}
+.opening{aspect-ratio:827/1085}
+.opening #wakens,.end-menu .bottom{aspect-ratio:827/2230;position:relative;width:100%}
+.opening #wakens{mask-image:linear-gradient(#000 47.6%,transparent 48.7%)}
+.end-menu{aspect-ratio:827/1145}
+.end-menu .bottom{position:absolute;bottom:0;background:url(static/ew-Prelude.webp) center/100% 100% no-repeat;mask-image:linear-gradient(transparent 48.65%,#000 49.35%)}
+.bottom a{position:absolute}
+.opening a:focus-visible,.bottom a:focus-visible{outline:3px solid #ffd689;outline-offset:-4px}
+.story{margin:auto;max-width:680px;padding:0 clamp(20px,5vw,36px) 1.6em;font:clamp(19px,2.7vw,22px)/1.56 Georgia,serif;overflow-wrap:anywhere}
+.story img{display:block;width:100%;height:auto;border-radius:4px}
+.story a{color:#a9d6db;text-underline-offset:4px}
+.story h1,.story h2,.story h3{font-family:Arial,sans-serif;text-wrap:balance;line-height:1.18;color:#ffdfa7;margin:1.65em 0 .65em}
+.story h1{font-size:1.75em;text-align:center;margin:.7em auto}
+.story h2{font-size:1.36em}.story h3{font-size:1.12em}
+.story p{margin:.9em 0}.story figure{margin:1.4em auto}
+.story figcaption,.story small,.ew-earth-sources,.story .ew-story-card-reference{font: .85em/1.48 Arial,sans-serif;color:#d5cebe}
+.story figcaption{margin-top:.65em}.story .image-reading{font:inherit;color:inherit}
+.story blockquote{margin:1.6em 0;text-align:center;font-style:italic;color:#ffdfa7;font-size:1.14em}
+.story .fissure-artwork-line span,.image-reading-label{display:block}
+.image-reading-label{font: bold .8em Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#b2d6d7}
+.story .ew-origins{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:10px;font: .94em/1.35 Arial,sans-serif}
+.story .ew-origin h2{font-size:1.1em}.story .ew-origin-date{color:#ffdfa7;font-weight:bold}
+.story ol{padding-left:1.25em}.story li{margin:1em 0}.story li p{margin:.2em 0}
+.story [id],.story:target{scroll-margin-top:18px}
+.tools{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:16px 8px;margin:auto;max-width:700px}
+.tools a{font:bold 16px/1.25 Arial,sans-serif;text-align:center;color:white;text-decoration:none;padding:9px 22px;border:1px solid #a7b9b9;background:linear-gradient(#687c80,#273537 48%,#10191a 51%,#465c60);border-radius:40px;text-shadow:0 1px 3px black}
+.tools a.next{border-color:#ffd68e;background:linear-gradient(#c79045,#91511d 48%,#613008 51%,#aa662d)}
+.story .ew-story-card-reference{font-size:.9em}.jump{font:16px/1.6 Arial,sans-serif;text-align:center;margin:12px auto 1.6em}
+.jump a{display:inline-block;padding:6px 10px}
+</style></head><body><div class="opening"><div id="wakens">
 <img width="827" height="2230" alt="Earth Wakens. The Spiritual Realm. Everything that exists has a spirit. Spirit does not depend on life. The Spiritual Realm is Existence itself—everything that exists, from a lifeless rock to a living being. If it exists, it has a spirit with no location or spatial dimension. What happens when The Earth Spirit becomes aware of a realm beyond its physical existence?" src="static/ew-Prelude.webp"><img alt="" style="position:absolute;inset:0" src="static/ew-Realm.webp"><script>
-const [base,overlay]=document.querySelectorAll('main img');
+const [base,overlay]=document.querySelectorAll('#wakens img');
 Promise.all([base.decode(),overlay.decode()]).then(()=>{
 const canvas=document.createElement('canvas');
 canvas.width=827;canvas.height=2230;canvas.style.cssText="width:100%;height:auto;display:block";
@@ -17,11 +48,18 @@ canvas.setAttribute('role','img');canvas.setAttribute('aria-label',base.alt);
 const ctx=canvas.getContext('2d');ctx.drawImage(base,0,0);ctx.drawImage(overlay,0,0);
 base.replaceWith(canvas);overlay.remove();
 }).catch(()=>{});
-</script><span aria-hidden="true" class="stone-art" style="position:absolute;pointer-events:none;left:42.32164449818622%;top:20%;width:42.32164449818622%;height:6.457399103139013%;background:url('static/Stone-Final.svg') 87.05035971223022% 49.45054945054945% / 60.285714285714285% 36.80555555555556% no-repeat,url('static/Prelude-clear.webp') center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(transparent 2.7777777777777777%,black 6.25%,black 92%,transparent);mask-image:linear-gradient(transparent 2.7777777777777777%,black 6.25%,black 92%,transparent),linear-gradient(90deg,transparent,black 7%,black 96%,transparent);mask-composite:intersect"></span><nav aria-label="Chapters"><a href="index.html" aria-label="Home" style="inset:0 0 93%"></a><a href="game.html" aria-label="The Card Game" style="top:22%;left:52%;width:34%;height:4%"></a><a href="index.html" aria-label="Home" style="left:0%;top:48.87892376681614%;width:49.93954050785973%;height:10.22421524663677%"></a><a href="game.html" aria-label="The Card Game" style="left:49.93954050785973%;top:48.87892376681614%;width:50.06045949214027%;height:10.22421524663677%"></a>
+</script><span aria-hidden="true" class="stone-art" style="position:absolute;pointer-events:none;left:42.32164449818622%;top:20%;width:42.32164449818622%;height:6.457399103139013%;background:url('static/Stone-Final.svg') 87.05035971223022% 49.45054945054945% / 60.285714285714285% 36.80555555555556% no-repeat,url('static/Prelude-clear.webp') center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(transparent 2.7777777777777777%,black 6.25%,black 92%,transparent);mask-image:linear-gradient(transparent 2.7777777777777777%,black 6.25%,black 92%,transparent),linear-gradient(90deg,transparent,black 7%,black 96%,transparent);mask-composite:intersect"></span><a href="index.html" aria-label="Home" style="inset:0 0 93%"></a><a href="game.html" aria-label="The Card Game" style="top:21%;left:51%;width:35%;height:5%"></a></div></div><nav class="tools" aria-label="Reading shortcuts"><a href="index.html">Home</a><a href="#chapters">Chapters ↓</a></nav><main class="story" id="story"><h1>The Spiritual Realm</h1><p>The very fabric of reality is animated. So is everything woven into it, living and nonliving.</p><p>Nothing that exists is ever without spirit.</p><p>Spirit is motion. Spirit is animation. It moves through the physical and the nonphysical alike.</p><section id="longing-for-immortality"><h2>Earth and The Spiritual Realm</h2>
+<p>Its growing awareness reaches beyond what its hands can grasp. The Earth Spirit recognizes The Spiritual Realm as existence itself and experiences union with it while remaining alive. In essence, it becomes pure existence, yet it still has a physical form.</p>
+<p>The relationship between physical form and boundless spiritual existence unfolds throughout the story.</p>
+<p>The Earth Spirit has reached its nirvana. There is nothing more it could want, only the desire never to lose what it has found. It wants to remain this amazing living being while experiencing the infinite and eternity. Its longing for immortality grows from wanting to preserve both.</p>
+<p>Yet the earthly part of itself, which it loves, remains something it does not fully understand. A root can wither. A limb can break. Its living form must eventually die. What becomes of their union then? This uncertainty gives rise to insecurity: the fear of losing the completeness it experiences within The Spiritual Realm.</p>
+<p>In The Emergence, the changing illustrations carry that experience forward. Wooden doors give way to iron-reinforced doors as The Earth Spirit’s awareness grows. Its reaching hands express the longing to preserve a boundless experience through a living body that cannot last forever.</p>
+<p><a class="ew-prelude-chapter-link" href="chapter-emergence.html">Experience The Emergence →</a></p></section>
+</main><nav class="tools" aria-label="Continue reading"><a href="chapter-emergence.html">‹ The Emergence</a><a class="next" href="chapter-fissure.html">The Fissure ›</a></nav><footer id="chapters"><div class="tools"><a href="#wakens">Back to top ↑</a><a href="story-introduction.html">Prelude</a></div><div class="end-menu"><div class="bottom"><nav aria-label="Chapter list"><a href="index.html" aria-label="Home" style="left:0%;top:48.87892376681614%;width:49.93954050785973%;height:10.22421524663677%"></a><a href="game.html" aria-label="The Card Game" style="left:49.93954050785973%;top:48.87892376681614%;width:50.06045949214027%;height:10.22421524663677%"></a>
 <a href="chapter-earth.html" aria-label="Earth" style="left:0%;top:59.10313901345292%;width:100%;height:6.053811659192825%"></a>
 <a href="chapter-living-world.html" aria-label="The Living World" style="left:0%;top:65.15695067264573%;width:100%;height:6.053811659192825%"></a>
 <a href="chapter-earth-spirit.html" aria-label="The Earth Spirit" style="left:0%;top:71.21076233183857%;width:100%;height:6.053811659192825%"></a>
 <a href="chapter-emergence.html" aria-label="The Emergence" style="left:0%;top:77.26457399103138%;width:100%;height:6.053811659192825%"></a>
 <a href="spiritual-realm.html" aria-label="The Spiritual Realm" style="left:0%;top:83.31838565022422%;width:100%;height:6.053811659192825%"></a>
 <a href="chapter-fissure.html" aria-label="The Fissure" style="left:0%;top:89.37219730941705%;width:100%;height:6.053811659192825%"></a>
-</nav><a href="mailto:EarthWakens@gmail.com" aria-label="Email Larry Holtzman at EarthWakens@gmail.com" style="left:15%;width:70%;bottom:0;height:4%"></a></main></body></html>
+</nav><a href="mailto:EarthWakens@gmail.com" aria-label="Email Larry Holtzman at EarthWakens@gmail.com" style="left:15%;width:70%;bottom:0;height:4%"></a></div></div></footer></body></html>

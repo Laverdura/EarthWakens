@@ -6,10 +6,41 @@
 #spiritual-realm h1{font-size:clamp(27px,7vw,42px);margin:2rem 0 0}
 #spiritual-realm p{max-width:32ch;font:italic 1.3rem/1.5 Georgia,serif;text-wrap:balance}
 #spiritual-realm a{color:#ffe5b1;display:inline-block;padding:14px 10px;font-weight:bold}
-main{position:relative;max-width:827px;margin:auto}img{width:100%;height:auto;display:block}main a{position:absolute}main a:focus-visible{outline:3px solid gold;outline-offset:-4px}
-</style></head><body><main id="wakens">
+#wakens{position:relative;max-width:827px;margin:auto}img{width:100%;height:auto;display:block}#wakens a{position:absolute}main a:focus-visible{outline:3px solid gold;outline-offset:-4px}
+</style><style>
+body{background:#0d0c0a;color:#f8f1e5;margin:0}
+.opening,.end-menu{overflow:hidden;max-width:827px;margin:auto;position:relative}
+.opening{aspect-ratio:827/1085}
+.opening #wakens,.end-menu .bottom{aspect-ratio:827/2230;position:relative;width:100%}
+.opening #wakens{mask-image:linear-gradient(#000 47.6%,transparent 48.7%)}
+.end-menu{aspect-ratio:827/1145}
+.end-menu .bottom{position:absolute;bottom:0;background:url(static/ew-Prelude.webp) center/100% 100% no-repeat;mask-image:linear-gradient(transparent 48.65%,#000 49.35%)}
+.bottom a{position:absolute}
+.opening a:focus-visible,.bottom a:focus-visible{outline:3px solid #ffd689;outline-offset:-4px}
+.story{margin:auto;max-width:680px;padding:0 clamp(20px,5vw,36px) 1.6em;font:clamp(19px,2.7vw,22px)/1.56 Georgia,serif;overflow-wrap:anywhere}
+.story img{display:block;width:100%;height:auto;border-radius:4px}
+.story a{color:#a9d6db;text-underline-offset:4px}
+.story h1,.story h2,.story h3{font-family:Arial,sans-serif;text-wrap:balance;line-height:1.18;color:#ffdfa7;margin:1.65em 0 .65em}
+.story h1{font-size:1.75em;text-align:center;margin:.7em auto}
+.story h2{font-size:1.36em}.story h3{font-size:1.12em}
+.story p{margin:.9em 0}.story figure{margin:1.4em auto}
+.story figcaption,.story small,.ew-earth-sources,.story .ew-story-card-reference{font: .85em/1.48 Arial,sans-serif;color:#d5cebe}
+.story figcaption{margin-top:.65em}.story .image-reading{font:inherit;color:inherit}
+.story blockquote{margin:1.6em 0;text-align:center;font-style:italic;color:#ffdfa7;font-size:1.14em}
+.story .fissure-artwork-line span,.image-reading-label{display:block}
+.image-reading-label{font: bold .8em Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#b2d6d7}
+.story .ew-origins{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:10px;font: .94em/1.35 Arial,sans-serif}
+.story .ew-origin h2{font-size:1.1em}.story .ew-origin-date{color:#ffdfa7;font-weight:bold}
+.story ol{padding-left:1.25em}.story li{margin:1em 0}.story li p{margin:.2em 0}
+.story [id],.story:target{scroll-margin-top:18px}
+.tools{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:16px 8px;margin:auto;max-width:700px}
+.tools a{font:bold 16px/1.25 Arial,sans-serif;text-align:center;color:white;text-decoration:none;padding:9px 22px;border:1px solid #a7b9b9;background:linear-gradient(#687c80,#273537 48%,#10191a 51%,#465c60);border-radius:40px;text-shadow:0 1px 3px black}
+.tools a.next{border-color:#ffd68e;background:linear-gradient(#c79045,#91511d 48%,#613008 51%,#aa662d)}
+.story .ew-story-card-reference{font-size:.9em}.jump{font:16px/1.6 Arial,sans-serif;text-align:center;margin:12px auto 1.6em}
+.jump a{display:inline-block;padding:6px 10px}
+</style></head><body><div class="opening"><div id="wakens">
 <img width="827" height="2230" alt="THE EARTH SPIRIT. A colony of aspens can look like a forest and share a single system of roots. Imagine the whole Earth as one being. Its oceans, its mountains, every living thing and every grain of sand belong to it. The Earth Spirit is the embodiment of all that is living and nonliving on Earth. For billions of years, the Earth existed. Now it begins to know that it exists. What form will it take?" src="static/ew-Prelude.webp"><img alt="" style="position:absolute;inset:0" src="static/ew-Spirit.webp"><script>
-const [base,overlay]=document.querySelectorAll('main img');
+const [base,overlay]=document.querySelectorAll('#wakens img');
 Promise.all([base.decode(),overlay.decode()]).then(()=>{
 const canvas=document.createElement('canvas');
 canvas.width=827;canvas.height=2230;canvas.style.cssText="width:100%;height:auto;display:block";
@@ -17,11 +48,42 @@ canvas.setAttribute('role','img');canvas.setAttribute('aria-label',base.alt);
 const ctx=canvas.getContext('2d');ctx.drawImage(base,0,0);ctx.drawImage(overlay,0,0);
 base.replaceWith(canvas);overlay.remove();
 }).catch(()=>{});
-</script><span aria-hidden="true" class="stone-art" style="position:absolute;pointer-events:none;left:42.32164449818622%;top:20%;width:42.32164449818622%;height:6.457399103139013%;background:url('static/Stone-Final.svg') 87.05035971223022% 49.45054945054945% / 60.285714285714285% 36.80555555555556% no-repeat,url('static/Prelude-clear.webp') center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(transparent 2.7777777777777777%,black 6.25%,black 92%,transparent);mask-image:linear-gradient(transparent 2.7777777777777777%,black 6.25%,black 92%,transparent),linear-gradient(90deg,transparent,black 7%,black 96%,transparent);mask-composite:intersect"></span><nav aria-label="Chapters"><a href="index.html" aria-label="Home" style="inset:0 0 93%"></a><a href="game.html" aria-label="The Card Game" style="top:22%;left:52%;width:34%;height:4%"></a><a href="index.html" aria-label="Home" style="left:0%;top:48.87892376681614%;width:49.93954050785973%;height:10.22421524663677%"></a><a href="game.html" aria-label="The Card Game" style="left:49.93954050785973%;top:48.87892376681614%;width:50.06045949214027%;height:10.22421524663677%"></a>
+</script><span aria-hidden="true" class="stone-art" style="position:absolute;pointer-events:none;left:42.32164449818622%;top:20%;width:42.32164449818622%;height:6.457399103139013%;background:url('static/Stone-Final.svg') 87.05035971223022% 49.45054945054945% / 60.285714285714285% 36.80555555555556% no-repeat,url('static/Prelude-clear.webp') center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(transparent 2.7777777777777777%,black 6.25%,black 92%,transparent);mask-image:linear-gradient(transparent 2.7777777777777777%,black 6.25%,black 92%,transparent),linear-gradient(90deg,transparent,black 7%,black 96%,transparent);mask-composite:intersect"></span><a href="index.html" aria-label="Home" style="inset:0 0 93%"></a><a href="game.html" aria-label="The Card Game" style="top:21%;left:51%;width:35%;height:5%"></a></div></div><nav class="tools" aria-label="Reading shortcuts"><a href="index.html">Home</a><a href="#chapters">Chapters ↓</a></nav><main class="story" id="story"><h1>The Earth Spirit</h1><nav class="jump" aria-label="In this chapter"><a href="#roots">Root photographs</a><a href="#ants">Argentine ants</a><a href="#forest">Pando</a></nav><p>The Earth Spirit evolves out of The Living World, wakening to its own existence and The Spiritual Realm.</p><div><p class="ew-story-card-reference"><a style="color:#9ed9d5" href="game.html#conscious-earth-card">Explore the Conscious Earth playing card →</a></p></div><div class="reading"><div><section class="ant-earth-spirit-section ew-root-story" id="ant-earth-spirit">
+<section class="ew-nature-forms" aria-labelledby="ew-nature-forms-title">
+<h2 id="ew-nature-forms-title">One Life, Many Forms</h2>
+<figure id="roots" class="earth-spirit-original-photo"><img src="static/earth-spirit-root-selected.jpg" alt="Tree roots that resemble a seated human body" width="1430" height="1440" loading="lazy"><figcaption>A REAL tree root photograph</figcaption></figure>
+<p>When The Fissure opens, the first thing to catch the light will be the underside of a root. A red glow from the Earth’s core will run the length of it, branching into a thousand glowing threads. Then the ground will burst open. For one instant, in the fire of that explosion, we will see how far the fingers of The Earth Spirit reach.</p>
+<p>We so easily forget what comes out of the ground. Turn over a stone. A cricket springs away. A worm draws itself into the damp earth. We brush the dirt from our hands and leave half the story under that stone.</p>
+<p>Leave it turned over a little longer. A pale shoot bends toward the light. Below it, the tip of a root works its way around a grain of sand. Speed up the passing of the days and watch the vegetation reach, twist, cling and climb. Life is animated. Some of it moves so slowly that we have to change the way we look at time to see it.</p>
+<p>What kind of blood could run through a body like this? Sap rises in its trees. Water seeps through its limestone. A tide draws back across miles of sand. The Earth Spirit feels the pull of the sea and the weight of the mountain with the same intimacy with which we feel the weight of our own arms.</p>
+<p>Imagine a queen bee who could feel the touch of every foot on the comb and direct the flight of every bee beyond the hive. Now imagine every colony, every forest, every sea gathered into one awareness. For the first time, the Earth could command all its countless parts to serve one purpose.</p>
+<p>To rise.</p>
+<p>Roots took hold of the banks of The Fissure. As the fingers tightened, the Earth felt itself grasp the ground. And in the very same instant, it felt itself being grasped.</p>
+<p>The Earth had a spirit long before the first living thing stirred. Now The Living World and all that had never lived were cognizant of their existence in one unique being. As The Earth Spirit pulled itself upright, it looked out over the mountains and the seas and knew, “All of this is me.”</p>
+<figure id="ants"><img src="static/cards/waken-ant-face.webp" alt="A human face formed by a colony of ants"></figure><p>The shared roots of Utah’s aspens and a queen ant within its colony offer two images for imagining The Earth Spirit’s connection to The Living World. Many visible parts belong to a greater living whole. In southern Europe, the largest recorded continuous ant colony extends about 3,700 miles. Researchers estimate that billions of Argentine worker ants cooperate across millions of nests. <a href="https://doi.org/10.1073/pnas.092694199">Read the study</a>.</p>
+<p>Pando’s shared roots sustain thousands of trunks, and an ant colony’s workers and queens sustain life across its nests. In Earth Wakens, The Earth Spirit has that kind of reach on the scale of a planet. It can direct the life of Earth through the countless connections that bind The Living World together.</p>
+<p>A root spreads like a hand. Smaller roots gather like fingers. The Earth Spirit can take different forms up until The Fissure. This is its polymorphism. It shapes and reshapes the soil and roots of which it is made. The Spiritual Realm acts through the angels, transforming humanity and its experience of life in these forms. Before it can climb out of the earth, it must form the limbs and hands that will allow it to pull itself free. These images suggest that unfinished becoming: a body taking shape before it emerges.</p>
+<div class="ew-root-pictures ew-nature-pictures" aria-label="Two natural root forms, suggesting hands and fingers">
+<figure class="ew-nature-root-base"><div class="ew-root-base-crop"><img src="static/nature-root-hand-base-20261024.jpeg" alt="The broad roots at the base of a tree resemble a hand planted in the earth" width="1300" height="956" loading="lazy"></div><figcaption>Another REAL tree root photograph</figcaption></figure>
+<figure class="ew-nature-fingers"><img src="static/nature-root-fingers-20261024.png" alt="Slender exposed tree roots resemble fingers reaching through the soil" width="480" height="639" loading="lazy"></figure>
+</div>
+</section>
+<h2 id="forest">A Living World Beneath the Surface</h2>
+<p>In Utah, a grove of quaking aspens called Pando offers a remarkable image of connection. Thousands of trunks grow from a shared root system, forming a single organism across about 106 acres. What appears above ground as many trees belongs to a greater living whole beneath the soil.</p>
+<p>In Oregon’s Malheur National Forest, an underground fungal network known as the Humongous Fungus extends across an estimated 2,385 acres. Its root-like strands belong to one organism. Together, these natural examples offer an image of living unity beneath what appears to be many separate things.</p>
+<p>A network of roots is only one of many examples of the organisms and complex connections that fill The Living World before it becomes cognizant of its own existence. Life already grows, adapts, and interacts in countless ways. These hidden connections offer a beginning for imagining The Earth Spirit’s growing awareness of the living whole to which it belongs.</p>
+<h2 class="fissure-callout earth-spirit-form-callout"><span class="fissure-artwork-line"><span>The Living World Gives Itself a Form</span></span></h2>
+<p>In the mythology of Earth Wakens, a vast root mass becomes a united living organism, spreading across thousands of acres. As the story unfolds, it is no longer recognizable as separate roots. It becomes a living substance capable of shaping itself into a body, limbs, and reaching hands. Through this substance, The Living World yields a physical form through which The Earth Spirit’s growing awareness can find expression.</p>
+<p>The natural shape of the stump suggests a face, giving the imagination a beginning for this transformation. Moss suggests living tissue, while the finest rootlets recall vessels and the branching of nerve cells. The Earth Spirit has no gender. Its spirit was present through Earth’s existence long before this form emerged; now it is becoming cognizant of that existence.</p>
+<h2>Emerging to Walk the Earth</h2>
+<p>Across the long evolution imagined in the story, that awareness seeks a form that can emerge from the ground, stand, and walk. The Earth Spirit wants to reach beyond the place where it is rooted, to touch and shape the world through which it lives.</p>
+<p>Its <strong>physical living form</strong> remains part of the earth that yielded it. As this sentient being begins to walk the earth, it carries The Living World with it: its growth, its beauty, its changing forms, and its inevitable decay.</p>
+<p class="ew-root-source"><a href="https://science.nasa.gov/earth/earth-observatory/saving-a-forest-of-one-151022/" target="_blank" rel="noopener noreferrer">Read about Pando, Utah’s shared-root aspen grove — NASA Earth Observatory</a></p>
+</section></div><blockquote>From The Living World, a form begins to emerge.</blockquote><section><h2>Living and Existing</h2><p>The Earth Spirit has no death in the sense of ceasing to exist. Its living form may decay and return to the earth. It may become something very different from the sentient being that once reached beyond the soil. Even if only a rock remains, that rock still exists and, within the mythology of Earth Wakens, still has spirit.</p><p>This does not mean that the rock is biologically alive, or that it retains the awareness of a sentient being. The Earth Spirit’s continued existence and its conscious experience of that existence are different questions. What it longs to preserve is its living awareness and its conscious union with The Spiritual Realm. Existence itself never goes away.</p></section></div></main><nav class="tools" aria-label="Continue reading"><a href="chapter-living-world.html">‹ The Living World</a><a class="next" href="chapter-emergence.html">The Emergence ›</a></nav><footer id="chapters"><div class="tools"><a href="#wakens">Back to top ↑</a><a href="story-introduction.html">Prelude</a></div><div class="end-menu"><div class="bottom"><nav aria-label="Chapter list"><a href="index.html" aria-label="Home" style="left:0%;top:48.87892376681614%;width:49.93954050785973%;height:10.22421524663677%"></a><a href="game.html" aria-label="The Card Game" style="left:49.93954050785973%;top:48.87892376681614%;width:50.06045949214027%;height:10.22421524663677%"></a>
 <a href="chapter-earth.html" aria-label="Earth" style="left:0%;top:59.10313901345292%;width:100%;height:6.053811659192825%"></a>
 <a href="chapter-living-world.html" aria-label="The Living World" style="left:0%;top:65.15695067264573%;width:100%;height:6.053811659192825%"></a>
 <a href="chapter-earth-spirit.html" aria-label="The Earth Spirit" style="left:0%;top:71.21076233183857%;width:100%;height:6.053811659192825%"></a>
 <a href="chapter-emergence.html" aria-label="The Emergence" style="left:0%;top:77.26457399103138%;width:100%;height:6.053811659192825%"></a>
 <a href="spiritual-realm.html" aria-label="The Spiritual Realm" style="left:0%;top:83.31838565022422%;width:100%;height:6.053811659192825%"></a>
 <a href="chapter-fissure.html" aria-label="The Fissure" style="left:0%;top:89.37219730941705%;width:100%;height:6.053811659192825%"></a>
-</nav><a href="mailto:EarthWakens@gmail.com" aria-label="Email Larry Holtzman at EarthWakens@gmail.com" style="left:15%;width:70%;bottom:0;height:4%"></a></main></body></html>
+</nav><a href="mailto:EarthWakens@gmail.com" aria-label="Email Larry Holtzman at EarthWakens@gmail.com" style="left:15%;width:70%;bottom:0;height:4%"></a></div></div></footer></body></html>
