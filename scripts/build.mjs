@@ -94,6 +94,7 @@ const files=[
   "chapter-emergence.html",
   "spiritual-realm.html",
   "chapter-fissure.html",
+  "chapter-eternity.html",
   "static/ew-Home.webp",
   "static/landing-original-roots-dec21.jpeg",
   "static/ew-Prelude.webp",
