@@ -5,6 +5,8 @@ import {createHash} from 'node:crypto';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const output=path.join(root,'dist');
 const files=[
+  "static/chapters-glass.css",
+  "static/chapter-roots.webp",
   "static/ant-form.webp",
   "static/iron-doors.webp",
   "static/Home-clear.webp",
