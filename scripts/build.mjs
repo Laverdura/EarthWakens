@@ -8,6 +8,8 @@ const files=[
   "static/ew-7743544d990f.png",
   "static/ew-2882f8969292.jpeg",
   "static/landing-hand.webp",
+  "static/play-hand29.webp",
+  "static/tale-hand29.webp",
   "static/cards/playing-deck/card-11.webp",
   "static/cards/playing-deck/card-7.webp",
   "static/cards/playing-deck/card-1.webp",
